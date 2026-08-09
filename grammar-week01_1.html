@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Grammar Prep · Week 1</title>
+<style>
+:root{
+  --bg:#f0f4ff; --card:#ffffff; --ink:#1e2a4a; --sub:#5b6b8c;
+  --blue:#3b5bdb; --blue2:#4c6ef5; --green:#2f9e44; --red:#e03131;
+  --amber:#f08c00; --purple:#7048e8; --line:#dbe4ff;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink);}
+#topbar{position:sticky; top:0; z-index:50; background:var(--blue); color:#fff; padding:10px 14px;
+  display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(59,91,219,.3);}
+#topbar .title{font-weight:800; font-size:16px;}
+#topbar .badge{background:rgba(255,255,255,.2); border-radius:20px; padding:4px 12px; font-weight:700; font-size:14px; cursor:pointer;}
+#app{max-width:760px; margin:0 auto; padding:16px 14px 60px;}
+.card{background:var(--card); border-radius:16px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(30,42,74,.06);}
+h1{font-size:22px; margin:8px 0 4px;} h2{font-size:18px; margin:0 0 10px;} h3{font-size:16px; margin:14px 0 6px;}
+.sub{color:var(--sub); font-size:14px;}
+.btn{display:inline-block; border:none; border-radius:12px; padding:12px 18px; font-size:16px; font-weight:700;
+  background:var(--blue2); color:#fff; cursor:pointer; margin:4px 4px 4px 0;}
+.btn.green{background:var(--green);} .btn.red{background:var(--red);} .btn.amber{background:var(--amber);}
+.btn.purple{background:var(--purple);} .btn.ghost{background:#eef2ff; color:var(--blue);}
+.btn.small{padding:8px 12px; font-size:14px;}
+.btn:disabled{opacity:.4;}
+.menu-item{display:flex; align-items:center; gap:14px; background:var(--card); border-radius:16px; padding:16px;
+  margin-bottom:12px; cursor:pointer; box-shadow:0 2px 10px rgba(30,42,74,.06); border:2px solid transparent;}
+.menu-item:active{border-color:var(--blue2);}
+.menu-item .emoji{font-size:32px;}
+.menu-item .info{flex:1;}
+.menu-item .info b{font-size:17px;}
+.menu-item .info span{display:block; color:var(--sub); font-size:13px; margin-top:2px;}
+.menu-item .tick{font-size:20px;}
+.player-card{text-align:center; padding:26px; font-size:18px;}
+.player-card .big{font-size:54px;}
+.opt{display:block; width:100%; text-align:left; background:#f6f8ff; border:2px solid var(--line);
+  border-radius:12px; padding:13px 14px; font-size:16px; margin:8px 0; cursor:pointer; color:var(--ink);}
+.opt.sel{border-color:var(--blue2); background:#e7ecff; font-weight:700;}
+.opt.correct{border-color:var(--green); background:#e6fcf0; font-weight:700;}
+.opt.wrong{border-color:var(--red); background:#ffe9e9;}
+.passage-box{background:#fffbeb; border:1.5px solid #fde68a; border-radius:12px; padding:14px; margin-bottom:12px;
+  font-size:15.5px; line-height:1.65; max-height:340px; overflow-y:auto; -webkit-overflow-scrolling:touch;}
+.passage-box h3{margin-top:0;}
+.passage-box p{margin:0 0 10px;}
+.qnum{font-weight:800; color:var(--blue); font-size:14px; letter-spacing:.5px;}
+.qtext{font-size:17px; line-height:1.5; margin:6px 0 4px; font-weight:600;}
+.timer{font-weight:800; font-variant-numeric:tabular-nums;}
+.timer.low{color:#ffd43b;}
+.progressbar{height:6px; background:var(--line); border-radius:3px; margin:10px 0;}
+.progressbar>div{height:6px; background:var(--blue2); border-radius:3px; transition:width .2s;}
+.explain{background:#f3f0ff; border-left:4px solid var(--purple); border-radius:8px; padding:10px 12px;
+  font-size:14.5px; line-height:1.6; margin-top:8px;}
+.zh{background:#fff4e6; border-left:4px solid var(--amber); border-radius:8px; padding:10px 12px;
+  font-size:14.5px; line-height:1.7; margin-top:8px;}
+.tag{display:inline-block; background:#e7ecff; color:var(--blue); border-radius:8px; padding:2px 8px;
+  font-size:12px; font-weight:700; margin-left:6px;}
+.word-card{border:2px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px;}
+.word-card .w{font-size:20px; font-weight:800; color:var(--blue);}
+.word-card .ipa{color:var(--purple); font-size:15px; margin-left:8px;}
+.word-card .cn{font-size:15px; color:var(--red); font-weight:700; margin-left:8px;}
+.word-card .pos{color:var(--sub); font-size:13px; font-style:italic; margin-left:6px;}
+.word-card .def{margin-top:6px; font-size:15px;}
+.word-card .eg{margin-top:4px; font-size:14.5px; color:var(--sub); font-style:italic;}
+.speak{background:var(--amber); border:none; border-radius:50%; width:34px; height:34px; font-size:16px;
+  cursor:pointer; vertical-align:middle; margin-left:8px;}
+.review-item{border-bottom:1px solid var(--line); padding:12px 0;}
+.review-item .ok{color:var(--green); font-weight:800;} .review-item .no{color:var(--red); font-weight:800;}
+table{width:100%; border-collapse:collapse; font-size:14.5px;}
+th,td{border:1px solid var(--line); padding:8px; text-align:left;}
+th{background:#eef2ff;}
+.model-essay{font-size:16px; line-height:1.8;}
+.model-essay b{background:#fff3bf; padding:0 2px; border-radius:3px;}
+.anno{font-size:14.5px; line-height:1.7;}
+.anno b{background:#fff3bf; padding:0 2px; border-radius:3px;}
+.bigTimer{font-size:52px; font-weight:800; text-align:center; font-variant-numeric:tabular-nums; color:var(--blue); margin:10px 0;}
+select,input[type=text],textarea{font-size:16px; padding:8px; border:2px solid var(--line); border-radius:10px; width:100%;}
+.scorebox{display:flex; gap:10px; flex-wrap:wrap;}
+.scorebox>div{flex:1; min-width:130px;}
+.pill{display:inline-block; border-radius:20px; padding:3px 10px; font-size:13px; font-weight:700;}
+.pill.g{background:#e6fcf0; color:var(--green);} .pill.r{background:#ffe9e9; color:var(--red);}
+.pill.a{background:#fff4e6; color:var(--amber);}
+.center{text-align:center;}
+.footer-note{color:var(--sub); font-size:12.5px; text-align:center; margin-top:20px;}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div class="title">🎓 Grammar Prep · Week 1</div>
+  <div class="badge" id="playerBadge" onclick="showPlayers()">choose player</div>
+</div>
+<div id="app"></div>
+<script>
+/* ============================================================
+   GRAMMAR PREP — Week 1  (Sydney Grammar Year 5 entry training)
+   Set A: English (Reading x2 + Vocabulary) · Set B: Maths
+   Writing task with model essay · Mistake bank with redo
+   ============================================================ */
+
+const WEEK = 1;
+
+/* ---------------- PASSAGES ---------------- */
+const PASSAGES = {
+p1: {
+ title: "The Lighthouse Keeper's Secret",
+ text: [
+"Marina had always thought her grandfather's lighthouse was the loneliest place on Earth. It stood on a rocky headland where the wind never rested, and the path leading up to it was so steep and treacherous that visitors rarely bothered to make the climb.",
+"\"Storm's coming,\" Grandpa Joe announced on the first evening of her stay, squinting at the horizon. \"A big one. You'd best stay inside tonight.\"",
+"But that night, long after the great lamp began sweeping its golden beam across the waves, Marina heard something strange — a thin, scratchy cry coming from the storeroom at the bottom of the tower. It was not the wind. It was not the sea. Her heart hammered like a woodpecker as she tiptoed down the spiral staircase, one cold step at a time.",
+"The storeroom door stood slightly open. Inside, by the light of a small lantern, sat Grandpa Joe — and on his arm perched an enormous sea eagle, its injured wing wrapped in a makeshift bandage made from an old shirt.",
+"\"You weren't supposed to see this,\" Grandpa said quietly, though he didn't sound angry. \"I found her three weeks ago, tangled in fishing line on the rocks. Her wing was badly torn.\"",
+"\"Why keep her a secret?\" Marina whispered, hardly daring to move.",
+"\"Because of the rules,\" he sighed. \"By law, injured wild animals must be reported and sent to the city. But this old girl would never survive that journey — she would hurt herself trying to escape the cage. So I decided to heal her myself, right here, and let her go the moment she is strong.\"",
+"Marina studied the bird. The eagle glared back with fierce yellow eyes, looking rather indignant, as if being rescued was an insult she had only just decided to forgive.",
+"For the rest of the week, Marina became the eagle's second nurse. She learned to cut fish into thin strips, to move cautiously, and to speak in a low, calm voice.",
+"On her last morning, they carried the eagle to the cliff top. Grandpa Joe unwrapped the bandage and hoisted his arm high. For a moment the great bird simply stood there, a dark silhouette against the pale dawn sky. Then she spread her enormous wings and lifted into the air, circling the lighthouse once — twice — before gliding out over the silver sea.",
+"\"She's saying thank you,\" Marina said.",
+"Grandpa Joe smiled. \"No, lass. She's saying goodbye. There's a difference — and both are worth learning.\"",
+"Marina decided the lighthouse wasn't the loneliest place on Earth after all. It was simply a place that kept its friendships secret."
+ ],
+ zh: "【中文大意】玛丽娜一直觉得爷爷的灯塔是世上最孤独的地方——它立在礁石岬角上，山路陡峭危险，几乎没有访客。住下的第一晚，爷爷提醒她暴风雨要来了，让她待在屋里。夜里她听到楼下储藏室传来细弱沙哑的叫声，心跳如啄木鸟般狂跳，蹑手蹑脚下楼查看。原来爷爷藏着一只受伤的白腹海雕：三周前它被渔线缠住、翅膀撕裂。爷爷之所以保密，是因为法律规定受伤野生动物必须上报送去城里，但这只老鹰经不起运输，会在笼中挣扎自伤，所以他决定自己在灯塔里治好它再放飞。那一周玛丽娜成了海雕的“第二护士”，学会切鱼条、放轻动作、低声说话。最后一天清晨，他们把海雕带上崖顶放飞，它绕灯塔盘旋两圈后滑翔向大海。玛丽娜说它在道谢，爷爷说：“不，它在道别。这两者不同——都值得学会。”玛丽娜明白了：灯塔并不孤独，它只是把友谊藏了起来。"
+},
+p2: {
+ title: "The Ocean's Great Escape Artist",
+ text: [
+"A STRANGE BODY — The octopus may be the strangest animal in the ocean. It has three hearts, blue blood, and eight arms lined with hundreds of suckers that can taste whatever they touch. Strangest of all, an octopus has no bones. Because its body is completely soft, a full-grown octopus can squeeze itself through a gap no bigger than a coin.",
+"MASTERS OF DISGUISE — Octopuses are also the ocean's champions of camouflage. Their skin contains thousands of special colour-changing cells called chromatophores. By stretching or squeezing these cells, an octopus can change its colour and pattern in less than one second, melting into the rocks, sand or coral around it. This helps it hide from predators — and sneak up on its dinner.",
+"SURPRISINGLY SMART — For a long time, scientists believed that only animals with backbones could be truly intelligent. The octopus has proved them wrong. In laboratory tests, octopuses have learned to unscrew the lids of jars to reach food inside. In the wild, some octopuses collect coconut shells, carry them across the sea floor, and use them as portable armour when danger appears — one of the few known examples of an animal without a backbone using tools.",
+"THE GREAT ESCAPE — Perhaps the most famous octopus of all was Inky, who lived in the National Aquarium of New Zealand. One night in 2016, Inky discovered that the lid of his tank had been left slightly open. He slipped out, slid across the floor, and squeezed his body down a narrow drainpipe that led straight to the sea. By morning, he was gone. Staff found his damp trail — but Inky was never seen again.",
+"Octopuses live alone, hunt alone, and solve problems alone. Scientists continue to study these solitary geniuses because their intelligence developed along a completely different path from our own. Understanding how an octopus thinks may one day help us understand what intelligence really is."
+ ],
+ zh: "【中文大意】章鱼可能是海洋里最奇特的动物：三颗心脏、蓝色血液、八条布满吸盘（能“尝”出触碰之物）的腕足，而且全身无骨——成年章鱼能从硬币大小的缝隙钻过去。它们还是伪装大师：皮肤里有成千上万个变色细胞（chromatophores），能在一秒内改变颜色和花纹，融入岩石、沙地或珊瑚，既能躲避捕食者又便于偷袭猎物。科学家曾认为只有脊椎动物才有真正的智力，章鱼推翻了这一观点：实验室里它们会拧开罐盖取食；野外有的章鱼收集椰壳、随身携带当“移动盔甲”——这是无脊椎动物使用工具的罕见例子。最著名的是新西兰国家水族馆的章鱼 Inky：2016 年某夜它发现缸盖没盖严，溜出水缸、爬过地板、钻进一根直通大海的排水管，从此再没被看到。章鱼独居、独自捕猎、独自解决问题。科学家持续研究这些“孤独的天才”，因为它们的智力是沿着与人类完全不同的路径进化出来的——理解章鱼如何思考，或许有一天能帮我们理解智力的本质。"
+}
+};
+
+/* ---------------- ENGLISH QUESTIONS (Reading 1: 8, Reading 2: 7, Vocab: 10) ---------------- */
+const ENG_QS = [
+// Reading 1
+{p:"p1", t:"细节", q:"Why did visitors rarely climb up to the lighthouse?",
+ opts:["It was too far away from the town","The path was steep and dangerous","Grandpa Joe did not allow visitors","The lamp was too bright at night"], a:1,
+ ex:"答案在第一段：the path was “so steep and treacherous that visitors rarely bothered to make the climb”（山路又陡又险，所以很少有人爬上去）。A、C、D 文中都没有提到。"},
+{p:"p1", t:"词义", q:"In the first paragraph, the word “treacherous” is closest in meaning to:",
+ opts:["muddy","narrow","dangerous","long"], a:2,
+ ex:"treacherous = 危险的（尤指看起来还行、实际暗藏危险）。上下文说路“steep and treacherous”导致没人敢爬，说明是“危险”。这是本周重点词，词表里有。"},
+{p:"p1", t:"细节", q:"What FIRST made Marina go down the spiral staircase?",
+ opts:["The storm shook the tower","Grandpa Joe called her name","She heard a thin, scratchy cry","The great lamp stopped working"], a:2,
+ ex:"第三段：她听到 “a thin, scratchy cry coming from the storeroom”（细弱沙哑的叫声），确认不是风声不是海浪声，才下楼查看。"},
+{p:"p1", t:"推理", q:"Why did Grandpa Joe keep the eagle a secret?",
+ opts:["He wanted to keep her as a pet forever","He believed she would not survive being sent to the city","He was afraid Marina would be scared of the bird","He had stolen the eagle from the rangers"], a:1,
+ ex:"推理题。爷爷解释：按规定要上报送城里，但 “this old girl would never survive that journey”（她受不了那趟运输），会在笼中挣扎自伤，所以他决定自己治好再放飞。注意 A 是陷阱——他从一开始就打算 “let her go the moment she is strong”。"},
+{p:"p1", t:"技巧手法", q:"“Her heart hammered like a woodpecker.” What does this sentence tell us, and what technique does it use?",
+ opts:["She was angry — it is a metaphor","She was nervous and excited — it is a simile","She was ill — it is exaggeration","She was cold — it is personification"], a:1,
+ ex:"“像啄木鸟一样咚咚敲”是明喻（simile，标志词 like），形容心跳又快又响，表现她既紧张又好奇。Simile（明喻）用 like/as，metaphor（暗喻）不用——这是写作里也要会用的手法。"},
+{p:"p1", t:"词义", q:"The eagle looked “rather indignant”. This suggests the eagle seemed:",
+ opts:["grateful and calm","sleepy and weak","annoyed, as if treated unfairly","frightened of the lantern"], a:2,
+ ex:"indignant = 愤愤不平的（觉得受了委屈而恼火）。原文还补了一句：好像“被救”是一种侮辱，它才刚刚决定原谅——幽默地写出鹰的高傲。重点词表里有这个词。"},
+{p:"p1", t:"排序", q:"Which of these events happened FIRST?",
+ opts:["Marina heard a strange cry","The eagle flew out over the sea","Grandpa Joe found the eagle tangled in fishing line","Marina learned to cut fish into strips"], a:2,
+ ex:"排序题要看时间线索，不是看叙述顺序！爷爷说 “I found her three weeks ago”——发现海雕是三周前的事，发生在故事开始之前。叙述顺序 ≠ 事件顺序，这是常见陷阱。"},
+{p:"p1", t:"主旨", q:"What does the last line — the lighthouse “kept its friendships secret” — most likely mean?",
+ opts:["The lighthouse looked lonely, but warm bonds were hidden inside it","Grandpa Joe had many secret visitors every week","Marina promised never to tell anyone about her holiday","Lighthouses are good places for keeping treasure"], a:0,
+ ex:"主旨题。开头玛丽娜觉得灯塔是“最孤独的地方”，结尾她改变了看法：灯塔并不孤独，只是把友谊（爷爷与海雕、她与海雕）藏在里面。首尾呼应正是作者的写作技巧。"},
+// Reading 2
+{p:"p2", t:"细节", q:"According to the text, why can an octopus squeeze through a tiny gap?",
+ opts:["It has three hearts","It has no bones","Its blood is blue","Its suckers can taste things"], a:1,
+ ex:"第一段：“an octopus has no bones. Because its body is completely soft...” 无骨、全身柔软，所以能钻过硬币大小的缝。A、C、D 都是章鱼的特点，但不是“能钻缝”的原因——细节题要找因果对应。"},
+{p:"p2", t:"词义", q:"Chromatophores are best described as:",
+ opts:["tiny bones that help the octopus bend","special colour-changing cells in the skin","a type of coral the octopus hides in","the octopus's three hearts"], a:1,
+ ex:"定义就在词旁边：“special colour-changing cells called chromatophores”（皮肤里的变色细胞）。遇到科学名词，答案几乎总在它前后一句话里。"},
+{p:"p2", t:"篇章结构", q:"What is the main purpose of the section “MASTERS OF DISGUISE”?",
+ opts:["To explain how octopuses escape from aquariums","To describe how octopuses change colour to hide","To prove that octopuses are intelligent","To list the enemies of the octopus"], a:1,
+ ex:"结构题：问某一节的作用，就概括那一节的中心。这一节讲变色细胞如何让章鱼一秒变色、融入环境。A 是最后一节的内容，C 是第三节的内容——不要串段。"},
+{p:"p2", t:"细节", q:"Which fact from the text shows an octopus using a TOOL?",
+ opts:["Changing colour in less than a second","Unscrewing the lid of a jar","Carrying coconut shells as portable armour","Squeezing down a drainpipe"], a:2,
+ ex:"第三段明确说携带椰壳当“移动盔甲”是 “using tools”（使用工具）的例子。B 拧罐盖体现的是“聪明/解决问题”，文中没有称之为工具使用——这题考精确定位，很多孩子会选 B。"},
+{p:"p2", t:"推理", q:"Why did the author most likely include the story of Inky?",
+ opts:["To warn aquariums to lock their tanks","To give a real, famous example of how clever and slippery octopuses are","To make readers feel sorry for octopuses kept in tanks","To explain how drainpipes work"], a:1,
+ ex:"作者意图题。Inky 越狱是真实著名事件，生动印证了前文“身体柔软＋聪明”两大特点——举例是为了支撑观点。A、C 或许是读者的联想，但不是作者写这段的主要目的。"},
+{p:"p2", t:"词义", q:"In the last paragraph, “solitary” means:",
+ opts:["living and acting alone","very dangerous","extremely large","slow-moving"], a:0,
+ ex:"solitary = 独居的。前一句就是提示：“Octopuses live alone, hunt alone, and solve problems alone.” 词义题优先看上下文互释。重点词表里有。"},
+{p:"p2", t:"推理", q:"Why do scientists find octopus intelligence so interesting?",
+ opts:["Octopuses are the fastest learners of all animals","Octopus intelligence developed along a completely different path from human intelligence","Octopuses can teach other sea animals new skills","Octopuses have larger brains than humans"], a:1,
+ ex:"最后一段：“their intelligence developed along a completely different path from our own”——章鱼智力是独立进化出来的，研究它有助于理解“智力”本身。A、C、D 文中均未提及，不能脑补。"}
+];
+
+/* ---------------- VOCABULARY (15 words, audio + IPA + Chinese) ---------------- */
+const VOCAB = [
+{w:"treacherous", ipa:"/ˈtretʃərəs/", pos:"adj.", cn:"危险的；暗藏风险的", def:"very dangerous, especially when seeming safe", eg:"The mountain road was treacherous in the rain.", egcn:"雨中的山路暗藏危险。"},
+{w:"reluctant", ipa:"/rɪˈlʌktənt/", pos:"adj.", cn:"不情愿的", def:"not wanting to do something", eg:"He was reluctant to leave the party early.", egcn:"他不情愿早早离开聚会。"},
+{w:"silhouette", ipa:"/ˌsɪluˈet/", pos:"n.", cn:"剪影；轮廓", def:"a dark outline seen against a lighter background", eg:"The tree stood in silhouette against the sunset.", egcn:"那棵树在夕阳下映出剪影。"},
+{w:"makeshift", ipa:"/ˈmeɪkʃɪft/", pos:"adj.", cn:"临时凑合的", def:"made quickly using whatever is available", eg:"They built a makeshift shelter from branches.", egcn:"他们用树枝搭了个临时避难所。"},
+{w:"indignant", ipa:"/ɪnˈdɪɡnənt/", pos:"adj.", cn:"愤愤不平的", def:"angry because something seems unfair", eg:"She was indignant when she was blamed for the mess.", egcn:"被冤枉弄乱东西时，她愤愤不平。"},
+{w:"hoist", ipa:"/hɔɪst/", pos:"v.", cn:"举起；升起", def:"to lift something up, often with effort", eg:"The sailors hoisted the flag at dawn.", egcn:"水手们在黎明时升起旗帜。"},
+{w:"camouflage", ipa:"/ˈkæməflɑːʒ/", pos:"n./v.", cn:"伪装", def:"colours or patterns that help something hide", eg:"The lizard's camouflage made it invisible on the bark.", egcn:"蜥蜴的伪装让它在树皮上难以被发现。"},
+{w:"predator", ipa:"/ˈpredətə/", pos:"n.", cn:"捕食者", def:"an animal that hunts other animals for food", eg:"The eagle is a powerful predator.", egcn:"鹰是强大的捕食者。"},
+{w:"remarkable", ipa:"/rɪˈmɑːkəbl/", pos:"adj.", cn:"非凡的；引人注目的", def:"unusual and worth noticing", eg:"Her memory for numbers is remarkable.", egcn:"她对数字的记忆力非同寻常。"},
+{w:"solitary", ipa:"/ˈsɒlətri/", pos:"adj.", cn:"独居的；孤独的", def:"living or being alone", eg:"The octopus is a solitary creature.", egcn:"章鱼是独居动物。"},
+{w:"glimpse", ipa:"/ɡlɪmps/", pos:"n./v.", cn:"一瞥", def:"a very quick look at something", eg:"She caught a glimpse of the whale before it dived.", egcn:"鲸鱼下潜前她瞥见了它一眼。"},
+{w:"cautiously", ipa:"/ˈkɔːʃəsli/", pos:"adv.", cn:"小心翼翼地", def:"carefully, trying to avoid danger", eg:"He cautiously opened the creaky door.", egcn:"他小心翼翼地推开吱呀作响的门。"},
+{w:"astonished", ipa:"/əˈstɒnɪʃt/", pos:"adj.", cn:"大为惊讶的", def:"very surprised", eg:"They were astonished by the magician's final trick.", egcn:"魔术师的最后一个戏法让他们目瞪口呆。"},
+{w:"determined", ipa:"/dɪˈtɜːmɪnd/", pos:"adj.", cn:"下定决心的", def:"refusing to give up", eg:"She was determined to finish the race.", egcn:"她下定决心要跑完比赛。"},
+{w:"vanish", ipa:"/ˈvænɪʃ/", pos:"v.", cn:"消失", def:"to disappear suddenly", eg:"The ship vanished into the fog.", egcn:"船消失在雾中。"}
+];
+
+/* Vocab quiz questions (part of English Set 1) */
+const VOCAB_QS = [
+{t:"词汇", q:"Which word means “very dangerous, especially when seeming safe”?",
+ opts:["makeshift","treacherous","solitary","remarkable"], a:1,
+ ex:"treacherous /ˈtretʃərəs/ 危险的。记忆钩子：treacherous 里藏着 treachery（背叛）——看着安全其实“背叛”你，就是暗藏危险。"},
+{t:"词汇", q:"“Angry because something seems unfair” — which word matches this meaning?",
+ opts:["astonished","determined","indignant","reluctant"], a:2,
+ ex:"indignant /ɪnˈdɪɡnənt/ 愤愤不平的。astonished 是惊讶，determined 是坚决，reluctant 是不情愿——都和“因不公平而生气”不符。"},
+{t:"词汇", q:"The magician's rabbit seemed to ______ into thin air.",
+ opts:["hoist","glimpse","vanish","camouflage"], a:2,
+ ex:"vanish into thin air = 凭空消失（固定搭配）。hoist 是举起，glimpse 是瞥见，camouflage 是伪装。"},
+{t:"词汇", q:"Which word describes an animal that lives and hunts alone?",
+ opts:["solitary","indignant","treacherous","astonished"], a:0,
+ ex:"solitary /ˈsɒlətri/ 独居的，来自拉丁语 solus（独自）——solo（独奏）也是同一个词根。"},
+{t:"词汇", q:"“A very quick look” — which word matches?",
+ opts:["silhouette","glimpse","predator","shelter"], a:1,
+ ex:"glimpse /ɡlɪmps/ 一瞥。常用搭配：catch a glimpse of...（瞥见……）。silhouette 是剪影，predator 是捕食者。"},
+{t:"词汇", q:"The soldiers wore green ______ so they could hide in the jungle.",
+ opts:["silhouette","bandage","camouflage","armour"], a:2,
+ ex:"camouflage /ˈkæməflɑːʒ/ 伪装（这里作名词：迷彩/伪装物）。armour 是盔甲——protects you 但不 hides you，注意区别。"},
+{t:"词汇", q:"They slept under a ______ tent made from a bedsheet and two chairs.",
+ opts:["makeshift","remarkable","solitary","determined"], a:0,
+ ex:"makeshift /ˈmeɪkʃɪft/ 临时凑合的——用床单和椅子搭的帐篷正是“就地取材临时做的”。make + shift（凑合应付）。"},
+{t:"词汇", q:"Marina moved ______ so she would not frighten the injured bird.",
+ opts:["indignantly","cautiously","remarkably","reluctantly"], a:1,
+ ex:"cautiously /ˈkɔːʃəsli/ 小心翼翼地。reluctantly（不情愿地）语义不符——她是主动想照顾鸟，只是动作要轻。"},
+{t:"词汇", q:"“Refusing to give up” — which word matches?",
+ opts:["reluctant","astonished","determined","indignant"], a:2,
+ ex:"determined /dɪˈtɜːmɪnd/ 下定决心的。注意 reluctant（不想做）和 determined（一定要做）几乎是反义词。"},
+{t:"词汇", q:"At sunset, the camel was just a dark ______ against the orange sky.",
+ opts:["glimpse","silhouette","predator","camouflage"], a:1,
+ ex:"silhouette /ˌsɪluˈet/ 剪影——深色轮廓衬在亮背景前。法语来源词，重音在最后：sil-oo-ET。"}
+];
+
+/* ---------------- WRITING TASK ---------------- */
+const WRITING = {
+ title: "The Door in the Garden Wall",
+ timeMin: 25,
+ prompt: "You have played in your grandmother's garden a hundred times. You know every corner of it. But this morning, half-hidden behind the climbing roses, there is a small green door in the garden wall — a door that was never there before.\n\nWrite a story about what happens next. (Aim for at least 150 words.)",
+ checklist: [
+  "开头要抓人：用动作、声音或一个奇怪的细节开场，不要用 “One day I...”",
+  "至少 3 个自然段（开头 → 发展 → 结尾）",
+  "用上至少 3 个本周词表里的词（如 cautiously, astonished, vanish...）",
+  "至少一处比喻（simile: like / as ...）",
+  "句子开头要多样：不要连续用 I... I... I...",
+  "结尾要有回响：呼应开头，或留一个小悬念"
+ ],
+ model: {
+  paras: [
+"I had explored Granny's garden a hundred times — or so I thought. But on that drizzly Saturday morning, <b>half-hidden behind the climbing roses</b>, stood a small green door that had certainly not been there on Friday.",
+"I glanced back at the house. Granny was humming in the kitchen, safely out of sight. <b>Cautiously</b>, I reached out and pressed my palm against the wood. It was warm, <b>like the side of a sleeping animal</b>. The brass handle turned by itself.",
+"Beyond the door lay a garden that was the twin of Granny's — except everything was wrong. The roses were silver. The fountain poured upwards. And sitting on the bench, wearing a neat blue coat, was a fox <b>with eyes the colour of honey</b>.",
+"\"You're late,\" said the fox, checking a small golden watch. \"Your grandmother was never late. Not once in fifty years.\"",
+"<b>My mouth fell open, but no words came out.</b> Granny? Here? I thought of her humming in the kitchen, of the muddy boots she kept by the back door, of the stories she told that always seemed <b>a little too detailed to be invented</b>.",
+"\"Well,\" said the fox, hopping down from the bench, \"are you coming? The moon-garden doesn't water itself.\"",
+"I took one last look at the little green door behind me. Then, <b>heart hammering like a drum</b>, I followed the fox down the silver path.",
+"That evening, when I finally slipped back through the wall, Granny was waiting with two cups of cocoa. She didn't ask where I had been. She just smiled and said, <b>\"Tuesday next week. And don't be late.\"</b>"
+  ],
+  annos: [
+   ["<b>half-hidden behind the climbing roses</b>", "开场直接给画面细节，制造神秘感——比 “One day I found a door” 高级得多"],
+   ["<b>Cautiously</b>", "副词开头，改变句子节奏；也是本周词表词——把词表词用进作文是加分项"],
+   ["<b>like the side of a sleeping animal</b>", "明喻（simile）：把门的温度比作睡着的动物，一下子让门“活”了，暗示门后有生命"],
+   ["<b>with eyes the colour of honey</b>", "外貌描写不写 “beautiful eyes”，而是写具体颜色质感——show, don't tell（展示而非告知）"],
+   ["<b>My mouth fell open, but no words came out.</b>", "不写 “I was shocked”，而是写身体反应——这就是“展示情绪”而不是“报告情绪”"],
+   ["<b>a little too detailed to be invented</b>", "巧妙的伏笔回收：解释了奶奶讲的故事为何逼真——好故事的线索会互相呼应"],
+   ["<b>heart hammering like a drum</b>", "再次用明喻写紧张，与阅读文章里 “hammered like a woodpecker” 同款技巧——读到的好句要学着变形使用"],
+   ["<b>\"Tuesday next week. And don't be late.\"</b>", "结尾用对话收束：既呼应开头（奶奶早就知道秘密），又留下悬念（下周还会发生什么）——考官最喜欢的结尾类型之一"]
+  ],
+  zhNote: "【给妈妈的评分指引】按四个维度各 0–5 分：①结构（开头是否抓人/中间是否有发展/结尾是否有回响）②词汇（是否用了≥3个高级词，是否避免 nice/good/very）③句式（长短句交替，开头是否多样）④内容（想象力、细节是否具体）。写完先让孩子自评，再对照范文找出“我没想到的3个表达”，用荧光笔标出，然后重写一遍——重写才是提分的关键动作。"
+ }
+};
+
+/* ---------------- MATHS SET 1 (35 questions) ---------------- */
+const MATHS_QS = [
+{t:"位值", q:"What is the value of the digit 7 in 3,742?",
+ opts:["7","70","700","7,000"], a:2,
+ ex:"7 在百位（hundreds place），所以它的值是 7×100 = 700。位值口诀：从右往左依次是个、十、百、千。"},
+{t:"数感", q:"Which of these numbers is closest to 500?",
+ opts:["468","519","552","439"], a:1,
+ ex:"分别算与 500 的距离：468 差 32；519 差 19；552 差 52；439 差 61。519 最近。“最接近”问题一定要每个都算差，不能只看顺眼的。"},
+{t:"估算", q:"Round 3,861 to the nearest hundred.",
+ opts:["3,800","3,860","3,900","4,000"], a:2,
+ ex:"看十位：61 里的 6 ≥ 5，所以向上进：3,861 → 3,900。四舍五入到百位，只看十位那一个数字。"},
+{t:"组数", q:"Using the digits 2, 5 and 8 once each, how many different 3-digit numbers GREATER THAN 500 can you make?",
+ opts:["3","4","6","2"], a:1,
+ ex:"⚠️ 陷阱题（Lucas 专项）。首位必须让数大于 500 → 首位只能是 5 或 8。首位=5：剩 2,8 排后两位 → 528, 582（2个）；首位=8：→ 825, 852（2个）。共 4 个。直接答 6 的是忘了“大于500”这个条件——条件要圈出来！"},
+{t:"进位", q:"What number is 10 more than 2,995?",
+ opts:["2,905","3,005","2,999","3,015"], a:1,
+ ex:"2,995 + 10 = 3,005。十位 9+1=10 要向百位进位，百位又是 9 继续进到千位。竖式写一遍就不会错——心算容易在连环进位上翻车。"},
+{t:"比较", q:"Which list is ordered from SMALLEST to LARGEST?",
+ opts:["1,909 → 1,099 → 1,990","1,099 → 1,909 → 1,990","1,990 → 1,909 → 1,099","1,099 → 1,990 → 1,909"], a:1,
+ ex:"千位都是 1，比百位：1,099（百位0）< 1,909（百位9）；1,909 和 1,990 百位都是 9，比十位：0 < 9。所以 1,099 < 1,909 < 1,990。"},
+{t:"钱币", q:"Tom buys a book for $12.45 and pays with a $20 note. How much change does he get?",
+ opts:["$8.55","$7.55","$7.45","$8.45"], a:1,
+ ex:"找零 = 20 − 12.45。凑整法：12.45 + 0.55 = 13，13 + 7 = 20，所以找 7.55 元。凑整数往上加，比硬减快且不易错。"},
+{t:"加法", q:"356 + 287 = ?",
+ opts:["533","633","643","543"], a:2,
+ ex:"个位 6+7=13 写3进1；十位 5+8+1=14 写4进1；百位 3+2+1=6。答案 643。两次进位都不能丢。"},
+{t:"退位减法", q:"703 − 268 = ?",
+ opts:["435","445","535","465"], a:0,
+ ex:"个位 3−8 不够，向十位借——但十位是 0，要先向百位借：703 = 6百 + 9十 + 13个。13−8=5，9−6=3，6−2=4 → 435。“中间是0”的连环退位是最高频错点，务必竖式。"},
+{t:"两步应用", q:"Mia saves $15 every week. After 4 weeks, she spends $28 on a game. How much money does she have left?",
+ opts:["$28","$32","$60","$38"], a:1,
+ ex:"第一步：4 周共存 15×4 = 60 元。第二步：60 − 28 = 32 元。两步应用题先写出“步骤计划”再动笔，一步题直接选 60 的就是没读完题。"},
+{t:"巧算", q:"199 + 199 + 199 = ?",
+ opts:["597","587","697","577"], a:0,
+ ex:"巧算：199 接近 200，先算 200×3 = 600，再减多加的 3×1 = 3，得 597。“借来要还”——巧算思想在难题里处处用得上。"},
+{t:"两步应用", q:"A bus is carrying 47 people. At the station, 19 people get off and 8 people get on. How many people are on the bus now?",
+ opts:["36","20","28","44"], a:0,
+ ex:"47 − 19 = 28，28 + 8 = 36。也可以巧算：下车19上车8，净减少 11，47−11=36。"},
+{t:"乘法", q:"6 × 8 = ?",
+ opts:["42","48","54","56"], a:1,
+ ex:"6×8=48。口诀“六八四十八”。如果这题错了，说明乘法表还要每天过一遍——乘法表是后面所有难题的地基。"},
+{t:"除法", q:"72 ÷ 9 = ?",
+ opts:["7","8","9","6"], a:1,
+ ex:"想乘法：9 × ? = 72 → 9×8=72，所以商是 8。除法不熟就倒回乘法表找。"},
+{t:"乘法应用", q:"A hall has 4 rows of chairs with 7 chairs in each row. How many chairs are there altogether?",
+ opts:["11","21","28","24"], a:2,
+ ex:"4 行 × 每行 7 把 = 28 把。看到 “rows of ... each” 就是乘法阵列（array）。选 11 的是把乘法做成了加法。"},
+{t:"除法余数", q:"38 lollies are shared equally among 5 friends. How many lollies are LEFT OVER?",
+ opts:["7","3","5","2"], a:1,
+ ex:"38 ÷ 5 = 7 余 3（5×7=35，38−35=3）。⚠️ 问的是“剩下几颗”（余数），不是“每人几颗”（商）！选 7 的就是答错了问题——先圈出题目到底问什么。"},
+{t:"混合运算", q:"There are 3 boxes with 12 pencils in each box, plus 5 loose pencils. How many pencils in total?",
+ opts:["41","36","20","46"], a:0,
+ ex:"3×12 = 36，36 + 5 = 41。先乘后加。12×3 可拆：10×3=30，2×3=6，30+6=36——拆数乘法要熟练。"},
+{t:"分数", q:"A pizza is cut into 8 equal slices. Ben eats 3 slices. What fraction of the pizza did he eat?",
+ opts:["3/5","5/8","3/8","1/3"], a:2,
+ ex:"分母 = 总份数 8，分子 = 吃掉的 3 → 3/8。选 3/5 的是用“吃的/剩的”做分数——分母永远是“总数”。"},
+{t:"分数比较", q:"Which is MORE of the same cake: 1/2 or 1/4?",
+ opts:["1/4, because 4 is bigger than 2","1/2, because halves are bigger pieces than quarters","They are the same amount","It depends on the cake"], a:1,
+ ex:"同一个蛋糕，切成 2 份每份比切成 4 份的大 → 1/2 > 1/4。⚠️ 分母越大，每份越小——“4比2大所以1/4大”是最经典的分数误区。"},
+{t:"分数求量", q:"What is 1/4 of 20?",
+ opts:["4","5","10","16"], a:1,
+ ex:"1/4 of 20 = 20 ÷ 4 = 5。“几分之一 of 一个数”就是除以分母。"},
+{t:"时间", q:"“Quarter past 7” is the same as:",
+ opts:["7:15","7:45","6:45","7:25"], a:0,
+ ex:"quarter = 一刻钟 = 15 分钟。quarter past 7 = 7 点过一刻 = 7:15。对比：quarter to 7 = 6:45（差一刻到7点）。past 和 to 千万不要混。"},
+{t:"时间推算", q:"A movie starts at 2:40 pm and runs for 50 minutes. When does it finish?",
+ opts:["3:20 pm","3:30 pm","3:40 pm","3:10 pm"], a:1,
+ ex:"拆段法：2:40 先加 20 分钟到 3:00，还剩 50−20=30 分钟 → 3:30 pm。跨整点的时间加法用“先凑整点”最稳。"},
+{t:"日历", q:"Today is Wednesday the 9th. What day of the week will the 16th be?",
+ opts:["Tuesday","Wednesday","Thursday","Friday"], a:1,
+ ex:"16 − 9 = 7 天，正好一整周，星期数不变 → 还是 Wednesday。日历规律：同一星期几的日期相差 7 的倍数。"},
+{t:"时间换算", q:"How many minutes are there in 1 and a half hours?",
+ opts:["60","75","90","110"], a:2,
+ ex:"1 小时 = 60 分钟，半小时 = 30 分钟，共 90 分钟。"},
+{t:"3D图形", q:"How many faces does a rectangular prism (a box shape) have?",
+ opts:["4","6","8","12"], a:1,
+ ex:"长方体：6 个面、8 个顶点、12 条棱。可以看着纸巾盒数：上下 2 + 前后 2 + 左右 2 = 6。面(face)、顶点(vertex)、棱(edge)三件套要背熟。"},
+{t:"2D图形", q:"Which shape has exactly 5 sides?",
+ opts:["hexagon","octagon","pentagon","rhombus"], a:2,
+ ex:"pentagon 五边形（penta=5）。hexagon 六（hexa=6），octagon 八（octo=8，章鱼octopus八条腿同词根！），rhombus 菱形是 4 边。用词根记形状最牢。"},
+{t:"2D图形", q:"I am a shape with 4 equal sides, but I have NO right angles. What am I?",
+ opts:["square","rectangle","rhombus","trapezium"], a:2,
+ ex:"四边相等：square 或 rhombus；但“没有直角”排除 square → rhombus（菱形，像被压斜的正方形）。图形谜语用“排除法”：每读一个条件划掉不符合的。"},
+{t:"单位", q:"Which unit would you use to measure the mass of an apple?",
+ opts:["litres","metres","grams","kilometres"], a:2,
+ ex:"苹果的质量约 150–200 克，用 grams。litres 量液体容积，metres/kilometres 量长度。单位题先判断“量的是什么”：质量/长度/容积。"},
+{t:"周长", q:"A rectangle is 5 cm long and 3 cm wide. What is its perimeter?",
+ opts:["8 cm","15 cm","16 cm","30 cm"], a:2,
+ ex:"周长 = 绕一圈 = (5+3)×2 = 16 cm。选 8 的只加了一长一宽（半圈）；选 15 的算成了面积 5×3。周长(perimeter)和面积(area)是两回事。"},
+{t:"容量", q:"A jug holds 2 litres of water. A cup holds 250 mL. How many cups can the jug fill?",
+ opts:["4","6","8","10"], a:2,
+ ex:"先统一单位：2 L = 2000 mL。2000 ÷ 250 = 8 杯。数数法：250→500→750→1000 是 4 杯半壶，所以整壶 8 杯。"},
+{t:"规律", q:"What is the next number in this pattern?  3, 6, 12, 24, ___",
+ opts:["30","36","48","44"], a:2,
+ ex:"每个数 ×2：3→6→12→24→48。判断规律先试“加减”，差是 3,6,12 在变——差不恒定就试“乘除”。"},
+{t:"交替规律", q:"What is the next number in this pattern?  2, 3, 5, 6, 8, 9, 11, ___",
+ opts:["12","13","14","10"], a:0,
+ ex:"交替规律：+1, +2, +1, +2...（Carlos 专项）。11 是 9+2 得来，下一步是 +1 → 12。规律看不出来就把相邻差写下来：1,2,1,2,1,2 → 一目了然。"},
+{t:"谜语", q:"I am a 2-digit number. I am between 30 and 40. The sum of my digits is 8. I am an odd number. What am I?",
+ opts:["26","35","44","53"], a:1,
+ ex:"排除法三步走（Carlos 专项）：①30–40 之间 → 只剩 35（26太小，44、53超出）。验证：3+5=8 ✓，35 是奇数 ✓。多条件谜语：一次只用一个条件，逐个划掉选项，不要想“一步看出答案”。"},
+{t:"倒推", q:"Emma thinks of a number. She doubles it, then adds 4. The answer is 22. What was her number?",
+ opts:["13","9","8","11"], a:1,
+ ex:"倒推法：从结果往回走，每步做“反运算”。22 先“减4”→ 18，再“除以2”→ 9。正向验算：9×2=18，18+4=22 ✓。倒推题口诀：反着走、反着算。"},
+{t:"逻辑", q:"Four friends each shake hands with every other friend exactly once. How many handshakes happen altogether?",
+ opts:["4","12","6","8"], a:2,
+ ex:"压轴思维题。系统列举（设 A、B、C、D）：A-B, A-C, A-D, B-C, B-D, C-D → 6 次。⚠️ 答 12 的是算了 4×3 但忘了每次握手被两个人各数了一遍，要除以 2：4×3÷2=6。列举时按顺序写，不重不漏。"}
+];
+
+/* ================= APP ENGINE ================= */
+const TESTS = {
+  eng1:  {name:"English Set 1",  emoji:"📖", time:45*60, qs:[], desc:"2 reading passages + vocabulary · 25 questions · 45 min"},
+  maths1:{name:"Maths Set 1",    emoji:"🔢", time:45*60, qs:[], desc:"35 questions · 45 min"}
+};
+ENG_QS.concat(VOCAB_QS).forEach((q,i)=>{ q.qid="E"+(i+1); q.test="eng1"; TESTS.eng1.qs.push(q); });
+MATHS_QS.forEach((q,i)=>{ q.qid="M"+(i+1); q.test="maths1"; TESTS.maths1.qs.push(q); });
+const ALLQ = {};
+Object.values(TESTS).forEach(t=>t.qs.forEach(q=>ALLQ[q.qid]=q));
+
+const LSKEY="sgp_week"+WEEK;
+let store = loadStore();
+let player = store.lastPlayer || null;
+let session = null;
+let tickHandle = null;
+
+function loadStore(){
+  try{ const s=JSON.parse(localStorage.getItem(LSKEY)); if(s&&s.players) return s; }catch(e){}
+  return {lastPlayer:null, players:{
+    carlos:{results:{}, mistakes:{}, writing:{started:false,finished:false,scores:null}},
+    lucas: {results:{}, mistakes:{}, writing:{started:false,finished:false,scores:null}}
+  }};
+}
+function saveStore(){ localStorage.setItem(LSKEY, JSON.stringify(store)); }
+function P(){ return store.players[player]; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function app(){ return document.getElementById("app"); }
+function setBadge(){
+  document.getElementById("playerBadge").textContent = player ? (player==="carlos"?"🦖 Carlos":"🐉 Lucas") : "choose player";
+}
+function stopTimer(){ if(tickHandle){clearInterval(tickHandle); tickHandle=null;} }
+
+/* ---------- speech ---------- */
+let voices=[];
+function loadVoices(){ voices = speechSynthesis.getVoices(); }
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const pref = voices.find(v=>/en[-_]AU/i.test(v.lang)) || voices.find(v=>/en[-_]GB/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
+  if(pref) u.voice=pref;
+  u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- screens ---------- */
+function showPlayers(){
+  stopTimer(); session=null;
+  app().innerHTML = `
+   <div class="card player-card" onclick="pickPlayer('carlos')"><div class="big">🦖</div><b>Carlos</b></div>
+   <div class="card player-card" onclick="pickPlayer('lucas')"><div class="big">🐉</div><b>Lucas</b></div>
+   <p class="footer-note">Grammar Prep · Week ${WEEK} · progress is saved separately for each player</p>`;
+}
+function pickPlayer(p){ player=p; store.lastPlayer=p; saveStore(); setBadge(); showHome(); }
+
+function doneTick(id){ return P().results[id] ? "✅" : ""; }
+function mistakeCount(){ return Object.values(P().mistakes).filter(m=>!m.done).length; }
+
+function showHome(){
+  stopTimer(); session=null;
+  if(!player){ showPlayers(); return; }
+  const w=P().writing;
+  const wTick = w.finished ? "✅" : (w.started?"✏️":"");
+  app().innerHTML = `
+   <h1>Week ${WEEK} · ${player==="carlos"?"Carlos 🦖":"Lucas 🐉"}</h1>
+   <p class="sub">Set A on Saturday (English + Writing) · Set B on Sunday (Maths + Redo mistakes)</p>
+   <div class="menu-item" onclick="showVocabStudy()">
+     <div class="emoji">🔊</div><div class="info"><b>Word List</b><span>15 words · tap the speaker to hear each word · study BEFORE the English set</span></div></div>
+   <div class="menu-item" onclick="confirmStart('eng1')">
+     <div class="emoji">📖</div><div class="info"><b>English Set 1</b><span>${TESTS.eng1.desc}</span></div><div class="tick">${doneTick("eng1")}</div></div>
+   <div class="menu-item" onclick="showWritingIntro()">
+     <div class="emoji">✍️</div><div class="info"><b>Writing Task</b><span>${WRITING.title} · ${WRITING.timeMin} min on paper · model essay unlocks after</span></div><div class="tick">${wTick}</div></div>
+   <div class="menu-item" onclick="confirmStart('maths1')">
+     <div class="emoji">🔢</div><div class="info"><b>Maths Set 1</b><span>${TESTS.maths1.desc}</span></div><div class="tick">${doneTick("maths1")}</div></div>
+   <div class="menu-item" onclick="showMistakes()">
+     <div class="emoji">🔁</div><div class="info"><b>Mistake Bank 错题重做</b><span>answer each mistake correctly TWICE in a row to clear it</span></div>
+     <div class="tick">${mistakeCount()? '<span class="pill r">'+mistakeCount()+'</span>':'✨'}</div></div>
+   <div class="menu-item" onclick="showResults()">
+     <div class="emoji">📊</div><div class="info"><b>My Results</b><span>scores, review with explanations, copy results for Mum</span></div></div>
+   <div class="menu-item" onclick="parentGate()">
+     <div class="emoji">👩‍👦</div><div class="info"><b>Parent Zone 家长区</b><span>中文大意 · 写作评分 · 备份 · 数据管理</span></div></div>`;
+}
+
+/* ---------- vocab study ---------- */
+function showVocabStudy(){
+  let h = `<button class="btn ghost small" onclick="showHome()">← Back</button><h1>🔊 Word List · Week ${WEEK}</h1>
+    <p class="sub">Tap 🔊 to hear the word. Read the example aloud. These words appear in today's reading and quiz — and you should use some in your writing!</p>`;
+  VOCAB.forEach(v=>{
+    h+=`<div class="word-card">
+      <span class="w">${v.w}</span><button class="speak" onclick="speak('${v.w}')">🔊</button>
+      <span class="ipa">${v.ipa}</span><span class="pos">${v.pos}</span><span class="cn">${v.cn}</span>
+      <div class="def">💡 ${v.def}</div>
+      <div class="eg">“${v.eg}” <button class="speak" style="width:28px;height:28px;font-size:12px" onclick="speak('${v.eg.replace(/'/g,"\\'")}')">🔊</button><br>${v.egcn}</div>
+    </div>`;
+  });
+  h+=`<button class="btn ghost small" onclick="showHome()">← Back</button>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+
+/* ---------- test flow ---------- */
+function confirmStart(testId){
+  const t=TESTS[testId];
+  if(P().results[testId]){
+    app().innerHTML=`<div class="card center"><h2>${t.emoji} ${t.name}</h2>
+      <p>You have already completed this set (score ${P().results[testId].score}/${t.qs.length}).</p>
+      <button class="btn" onclick="showReview('${testId}')">Review my answers</button>
+      <button class="btn amber" onclick="startTest('${testId}')">Do it again</button>
+      <button class="btn ghost" onclick="showHome()">Back</button></div>`;
+    return;
+  }
+  app().innerHTML=`<div class="card center"><h2>${t.emoji} ${t.name}</h2>
+    <p class="sub">${t.desc}</p>
+    <p>⏱ The timer starts as soon as you press GO.<br>You can move back and forward and change answers before submitting.</p>
+    <button class="btn green" onclick="startTest('${testId}')">GO! 🚀</button>
+    <button class="btn ghost" onclick="showHome()">Not yet</button></div>`;
+}
+function startTest(testId){
+  const t=TESTS[testId];
+  session={testId, idx:0, answers:new Array(t.qs.length).fill(null), endsAt:Date.now()+t.time*1000, startedAt:Date.now()};
+  renderQ();
+  stopTimer();
+  tickHandle=setInterval(()=>{
+    const el=document.getElementById("timeLeft");
+    if(!session){stopTimer();return;}
+    const left=Math.max(0,Math.round((session.endsAt-Date.now())/1000));
+    if(el){el.textContent=fmt(left); el.className="timer"+(left<300?" low":"");}
+    if(left<=0){ submitTest(true); }
+  },500);
+}
+function fmt(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+function renderQ(){
+  const t=TESTS[session.testId]; const i=session.idx; const q=t.qs[i];
+  const answered=session.answers.filter(a=>a!==null).length;
+  let h=`<div class="card" style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+     <span>${t.emoji} <b>${t.name}</b></span><span>⏱ <span id="timeLeft" class="timer">${fmt(Math.max(0,Math.round((session.endsAt-Date.now())/1000)))}</span></span></div>
+   <div class="progressbar"><div style="width:${(answered/t.qs.length)*100}%"></div></div>`;
+  if(q.p){
+    const pas=PASSAGES[q.p];
+    h+=`<div class="passage-box"><h3>${pas.title}</h3>${pas.text.map(p=>"<p>"+p+"</p>").join("")}</div>`;
+  }
+  h+=`<div class="card"><div class="qnum">QUESTION ${i+1} of ${t.qs.length}</div>
+    <div class="qtext">${q.q}</div>`;
+  q.opts.forEach((o,oi)=>{
+    h+=`<button class="opt ${session.answers[i]===oi?'sel':''}" onclick="pickAns(${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`;
+  });
+  h+=`<div style="margin-top:10px; display:flex; justify-content:space-between;">
+    <button class="btn ghost" onclick="nav(-1)" ${i===0?"disabled":""}>← Prev</button>`;
+  if(i<t.qs.length-1) h+=`<button class="btn" onclick="nav(1)">Next →</button>`;
+  else h+=`<button class="btn green" onclick="submitTest(false)">Finish ✅</button>`;
+  h+=`</div></div>
+  <p class="footer-note">${answered}/${t.qs.length} answered · <a href="#" onclick="submitTest(false);return false;">submit now</a></p>`;
+  app().innerHTML=h;
+  if(!q.p) window.scrollTo(0,0);
+}
+function pickAns(oi){ session.answers[session.idx]=oi;
+  const q=TESTS[session.testId].qs[session.idx];
+  if(session.idx < TESTS[session.testId].qs.length-1){ session.idx++; }
+  renderQ();
+}
+function nav(d){ session.idx=Math.max(0,Math.min(TESTS[session.testId].qs.length-1,session.idx+d)); renderQ(); }
+
+function submitTest(auto){
+  if(!session) return;
+  const t=TESTS[session.testId];
+  const unanswered=session.answers.filter(a=>a===null).length;
+  if(!auto && unanswered>0 && !confirm(unanswered+" question(s) not answered yet. Submit anyway?")) return;
+  stopTimer();
+  let score=0; const wrong=[];
+  t.qs.forEach((q,i)=>{ if(session.answers[i]===q.a) score++; else wrong.push({qid:q.qid, given:session.answers[i]}); });
+  const timeUsed=Math.round((Date.now()-session.startedAt)/1000);
+  P().results[session.testId]={score, total:t.qs.length, date:new Date().toLocaleDateString(), timeUsed,
+    answers:session.answers.slice(), wrong:wrong.map(w=>w.qid)};
+  wrong.forEach(w=>{
+    const m=P().mistakes[w.qid]||{streak:0,done:false,wrongCount:0};
+    m.streak=0; m.done=false; m.wrongCount++;
+    P().mistakes[w.qid]=m;
+  });
+  saveStore();
+  const testId=session.testId; session=null;
+  const pct=Math.round(score/t.qs.length*100);
+  app().innerHTML=`<div class="card center"><h1>${pct>=85?"🌟":pct>=70?"💪":"📚"} ${score} / ${t.qs.length}</h1>
+    <p class="sub">${t.name} · time used ${fmt(timeUsed)}</p>
+    <p>${wrong.length? wrong.length+" question(s) went into your Mistake Bank. Review them now while your brain is warm!":"Perfect! Nothing for the Mistake Bank. 🎉"}</p>
+    <button class="btn purple" onclick="showReview('${testId}')">Review answers 🔍</button>
+    <button class="btn ghost" onclick="showHome()">Home</button></div>`;
+  window.scrollTo(0,0);
+}
+
+function showReview(testId){
+  const t=TESTS[testId]; const r=P().results[testId];
+  if(!r){ showHome(); return; }
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button>
+   <h1>🔍 Review · ${t.name}</h1><p class="sub">Score ${r.score}/${r.total} · ${r.date} · wrong answers show the full explanation.</p>`;
+  let lastP=null;
+  t.qs.forEach((q,i)=>{
+    if(q.p && q.p!==lastP){ lastP=q.p;
+      h+=`<div class="card"><b>📖 ${PASSAGES[q.p].title}</b>
+        <button class="btn ghost small" onclick="togglePassage('${q.p}')">show / hide passage</button>
+        <div id="pass-${q.p}" style="display:none" class="passage-box">${PASSAGES[q.p].text.map(p=>"<p>"+p+"</p>").join("")}</div></div>`;
+    }
+    const given=r.answers[i]; const ok=given===q.a;
+    h+=`<div class="card review-item">
+      <div class="qnum">Q${i+1} <span class="tag">${q.t}</span> ${ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</div>
+      <div class="qtext" style="font-size:15.5px">${q.q}</div>
+      <div style="font-size:14.5px; margin-top:4px;">
+        ${ok? "Your answer: <b>"+String.fromCharCode(65+given)+". "+q.opts[given]+"</b> ✓"
+            : "Your answer: <span class='no'>"+(given===null?"(blank)":String.fromCharCode(65+given)+". "+q.opts[given])+"</span><br>Correct: <b>"+String.fromCharCode(65+q.a)+". "+q.opts[q.a]+"</b>"}
+      </div>
+      ${ok? "" : `<div class="explain">💡 ${q.ex}</div>`}
+    </div>`;
+  });
+  h+=`<button class="btn ghost small" onclick="showHome()">← Home</button>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function togglePassage(pid){ const el=document.getElementById("pass-"+pid); el.style.display = el.style.display==="none"?"block":"none"; }
+
+/* ---------- mistake bank / redo ---------- */
+let redo=null;
+function showMistakes(){
+  const items=Object.entries(P().mistakes);
+  const open=items.filter(([id,m])=>!m.done);
+  const cleared=items.filter(([id,m])=>m.done);
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button><h1>🔁 Mistake Bank</h1>
+   <p class="sub">Answer a mistake correctly <b>twice in a row</b> to clear it. Cleared mistakes stay in the record for Mum.</p>`;
+  if(!items.length) h+=`<div class="card center">✨ No mistakes recorded yet. Do a set first!</div>`;
+  if(open.length){
+    h+=`<div class="card"><h2>To redo (${open.length})</h2>`;
+    open.forEach(([id,m])=>{ const q=ALLQ[id];
+      h+=`<div style="padding:6px 0; border-bottom:1px solid var(--line); font-size:14.5px;">
+        <b>${id}</b> <span class="tag">${q.t}</span> ${q.q.slice(0,70)}${q.q.length>70?"…":""}
+        <span class="pill ${m.streak===1?'a':'r'}">${m.streak===1?"1 more ✓ needed":"streak 0/2"}</span></div>`;
+    });
+    h+=`<div style="margin-top:12px"><button class="btn green" onclick="startRedo()">Start redo 🔁</button></div></div>`;
+  }
+  if(cleared.length){
+    h+=`<div class="card"><h2>Cleared 🎉 (${cleared.length})</h2>`;
+    cleared.forEach(([id,m])=>{ const q=ALLQ[id];
+      h+=`<div style="padding:4px 0; font-size:14px; color:var(--sub);">✅ <b>${id}</b> ${q.q.slice(0,60)}…（错过 ${m.wrongCount} 次）</div>`;});
+    h+=`</div>`;
+  }
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function startRedo(){
+  const ids=Object.entries(P().mistakes).filter(([id,m])=>!m.done).map(([id])=>id);
+  if(!ids.length){ showMistakes(); return; }
+  redo={ids, i:0};
+  renderRedo();
+}
+function renderRedo(){
+  if(redo.i>=redo.ids.length){
+    const left=Object.values(P().mistakes).filter(m=>!m.done).length;
+    app().innerHTML=`<div class="card center"><h1>🔁 Round finished!</h1>
+      <p>${left? left+" mistake(s) still need one more correct answer — do another round!" : "ALL mistakes cleared! 🎉🎉"}</p>
+      ${left?'<button class="btn green" onclick="startRedo()">Another round</button>':""}
+      <button class="btn ghost" onclick="showMistakes()">Mistake Bank</button>
+      <button class="btn ghost" onclick="showHome()">Home</button></div>`;
+    return;
+  }
+  const qid=redo.ids[redo.i]; const q=ALLQ[qid]; const m=P().mistakes[qid];
+  let h=`<div class="card" style="padding:12px 16px;"><b>🔁 Redo ${redo.i+1}/${redo.ids.length}</b>
+    <span class="pill ${m.streak===1?'a':'r'}" style="float:right">${m.streak===1?"1 more ✓ to clear!":"need 2 ✓ in a row"}</span></div>`;
+  if(q.p){ const pas=PASSAGES[q.p];
+    h+=`<div class="passage-box"><h3>${pas.title}</h3>${pas.text.map(p=>"<p>"+p+"</p>").join("")}</div>`; }
+  h+=`<div class="card"><div class="qnum">${qid} <span class="tag">${q.t}</span></div>
+    <div class="qtext">${q.q}</div><div id="redoOpts">`;
+  q.opts.forEach((o,oi)=>{ h+=`<button class="opt" id="ropt${oi}" onclick="redoAnswer(${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`; });
+  h+=`</div><div id="redoFb"></div></div>`;
+  app().innerHTML=h; if(!q.p) window.scrollTo(0,0);
+}
+function redoAnswer(oi){
+  const qid=redo.ids[redo.i]; const q=ALLQ[qid]; const m=P().mistakes[qid];
+  q.opts.forEach((_,k)=>{ const el=document.getElementById("ropt"+k); el.disabled=true;
+    if(k===q.a) el.classList.add("correct"); else if(k===oi) el.classList.add("wrong"); });
+  const fb=document.getElementById("redoFb");
+  if(oi===q.a){
+    m.streak++; if(m.streak>=2){ m.done=true; }
+    fb.innerHTML=`<div class="explain">✅ Correct! ${m.done?"<b>Cleared from the Mistake Bank! 🎉</b>":"One more correct answer (next round) and it's cleared."}</div>
+      <button class="btn green" onclick="redo.i++;renderRedo()">Next →</button>`;
+  }else{
+    m.streak=0;
+    fb.innerHTML=`<div class="explain">❌ Not yet. 正确答案：<b>${String.fromCharCode(65+q.a)}. ${q.opts[q.a]}</b><br><br>💡 ${q.ex}</div>
+      <button class="btn amber" onclick="redo.i++;renderRedo()">Got it, next →</button>`;
+  }
+  saveStore();
+}
+
+/* ---------- writing ---------- */
+let wTimer=null;
+function showWritingIntro(){
+  const w=P().writing;
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button>
+   <h1>✍️ Writing Task · ${WRITING.title}</h1>
+   <div class="card"><div class="qtext" style="white-space:pre-line">${WRITING.prompt}</div></div>
+   <div class="card"><h2>✅ Checklist（写之前读一遍）</h2>${WRITING.checklist.map(c=>`<div style="padding:4px 0; font-size:14.5px;">• ${c}</div>`).join("")}</div>`;
+  if(w.finished){
+    h+=`<div class="card center"><p>You have finished this task. 🎉</p>
+      <button class="btn purple" onclick="showModel()">Read the model essay again 📖</button></div>`;
+  }else{
+    h+=`<div class="card center">
+      <p><b>Write on paper.</b> Press start, write for ${WRITING.timeMin} minutes, pens down when the timer rings.</p>
+      <button class="btn green" onclick="startWriting()">Start ${WRITING.timeMin}-minute timer ⏱</button>
+      ${w.started?'<p class="sub" style="margin-top:8px">…or if you already wrote it:</p><button class="btn purple" onclick="finishWriting()">I finished — unlock model essay 🔓</button>':""}
+    </div>`;
+  }
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function startWriting(){
+  P().writing.started=true; saveStore();
+  let left=WRITING.timeMin*60;
+  app().innerHTML=`<h1 class="center">✍️ ${WRITING.title}</h1>
+   <div class="card center">
+     <div class="bigTimer" id="wClock">${fmt(left)}</div>
+     <p class="sub">Write on paper. Keep going — don't stop to erase too much!</p>
+     <div class="card" style="background:#fffbeb"><div class="qtext" style="font-size:15px; white-space:pre-line">${WRITING.prompt}</div></div>
+     <button class="btn purple" onclick="finishWriting()">I finished early 🔓</button>
+   </div>`;
+  if(wTimer) clearInterval(wTimer);
+  wTimer=setInterval(()=>{
+    left--;
+    const el=document.getElementById("wClock");
+    if(!el){ clearInterval(wTimer); return; }
+    el.textContent=fmt(Math.max(0,left));
+    if(left<=0){ clearInterval(wTimer); el.textContent="0:00 ⏰"; finishWriting(); }
+  },1000);
+}
+function finishWriting(){
+  if(wTimer){clearInterval(wTimer); wTimer=null;}
+  P().writing.finished=true; saveStore();
+  showModel();
+}
+function showModel(){
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button>
+   <h1>📖 Model Essay · ${WRITING.title}</h1>
+   <p class="sub">先自己读一遍 → 用荧光笔在你的作文上标出“范文里有、我没想到”的表达 → 然后重写一遍你的故事。</p>
+   <div class="card model-essay">${WRITING.model.paras.map(p=>"<p>"+p+"</p>").join("")}</div>
+   <div class="card"><h2>✨ 好句解析（黄色高亮处）</h2>
+   ${WRITING.model.annos.map(([ph,note])=>`<div class="anno" style="padding:6px 0; border-bottom:1px solid var(--line);">${ph}<br><span style="color:var(--sub)">→ ${note}</span></div>`).join("")}
+   </div>
+   <div class="card"><h2>👩‍👦 妈妈评分（四维 · 每项 0–5）</h2>
+   <div class="zh">${WRITING.model.zhNote}</div>
+   <div class="scorebox" style="margin-top:10px">
+     ${["结构","词汇","句式","内容"].map((d,i)=>`<div><b>${d}</b><select id="ws${i}">${[0,1,2,3,4,5].map(n=>`<option ${P().writing.scores&&P().writing.scores[i]===n?"selected":""}>${n}</option>`).join("")}</select></div>`).join("")}
+   </div>
+   <button class="btn green" style="margin-top:10px" onclick="saveWScores()">Save scores 💾</button>
+   <span id="wsMsg" class="sub"></span>
+   </div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function saveWScores(){
+  P().writing.scores=[0,1,2,3].map(i=>parseInt(document.getElementById("ws"+i).value));
+  saveStore();
+  document.getElementById("wsMsg").textContent=" 已保存 ✓ 总分 "+P().writing.scores.reduce((a,b)=>a+b,0)+"/20";
+}
+
+/* ---------- results & copy ---------- */
+function showResults(){
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button><h1>📊 My Results</h1>`;
+  const r=P().results;
+  h+=`<div class="card"><table><tr><th>Set</th><th>Score</th><th>Date</th><th>Time</th><th></th></tr>`;
+  Object.entries(TESTS).forEach(([id,t])=>{
+    const res=r[id];
+    h+=`<tr><td>${t.emoji} ${t.name}</td>
+      <td>${res? res.score+"/"+res.total+" ("+Math.round(res.score/res.total*100)+"%)":"—"}</td>
+      <td>${res? res.date:"—"}</td><td>${res? fmt(res.timeUsed):"—"}</td>
+      <td>${res? `<button class="btn ghost small" onclick="showReview('${id}')">review</button>`:""}</td></tr>`;
+  });
+  const w=P().writing;
+  h+=`<tr><td>✍️ Writing</td><td>${w.scores? w.scores.reduce((a,b)=>a+b,0)+"/20":(w.finished?"done, not scored":"—")}</td>
+    <td colspan="3">${w.scores? "结构 "+w.scores[0]+" · 词汇 "+w.scores[1]+" · 句式 "+w.scores[2]+" · 内容 "+w.scores[3]:""}</td></tr>`;
+  h+=`</table></div>
+  <div class="card center"><button class="btn purple" onclick="copyResults()">📋 Copy my results（发给妈妈→Claude）</button>
+  <div id="copyMsg" class="sub" style="margin-top:6px"></div>
+  <textarea id="copyBox" style="margin-top:10px; height:140px; display:none"></textarea></div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function buildResultsText(){
+  const name=player.charAt(0).toUpperCase()+player.slice(1);
+  let s=`=== Grammar Prep Week ${WEEK} · ${name} · ${new Date().toLocaleDateString()} ===\n`;
+  Object.entries(TESTS).forEach(([id,t])=>{
+    const res=P().results[id];
+    if(!res){ s+=`\n[${t.name}] not done yet\n`; return; }
+    s+=`\n[${t.name}] ${res.score}/${res.total} · time ${fmt(res.timeUsed)} · ${res.date}\n`;
+    if(res.wrong.length){
+      s+=`Wrong:\n`;
+      res.wrong.forEach(qid=>{ const q=ALLQ[qid];
+        s+=`  ${qid} [${q.t}] ${q.q.slice(0,60)}\n`; });
+    } else s+=`No mistakes! 🎉\n`;
+  });
+  const w=P().writing;
+  s+=`\n[Writing] ${w.finished?"finished":"not done"}${w.scores? " · scores 结构"+w.scores[0]+" 词汇"+w.scores[1]+" 句式"+w.scores[2]+" 内容"+w.scores[3]+" = "+w.scores.reduce((a,b)=>a+b,0)+"/20":""}\n`;
+  const open=Object.entries(P().mistakes).filter(([id,m])=>!m.done);
+  s+=`\n[Mistake Bank] ${open.length} open`;
+  if(open.length) s+=" → "+open.map(([id,m])=>id+"(streak "+m.streak+"/2, wrong x"+m.wrongCount+")").join(", ");
+  s+="\n";
+  return s;
+}
+function copyResults(){
+  const txt=buildResultsText();
+  const box=document.getElementById("copyBox");
+  box.style.display="block"; box.value=txt;
+  const done=()=>{ document.getElementById("copyMsg").textContent="Copied ✓ 微信/短信粘贴发给妈妈即可"; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>{ box.select(); document.execCommand("copy"); done(); });
+  }else{ box.select(); document.execCommand("copy"); done(); }
+}
+
+/* ---------- parent zone ---------- */
+function parentGate(){
+  const pairs=[[72,8],[63,7],[56,8],[81,9],[48,6],[54,9],[64,8],[42,7]];
+  const [prod,div]=pairs[Math.floor(Math.random()*pairs.length)];
+  const ans=prompt("家长区 · Parents only\n\n"+prod+" ÷ "+div+" = ?");
+  if(ans===null) return;
+  if(parseInt(ans)===prod/div) showParent();
+  else alert("Not quite! 😄");
+}
+function showParent(){
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button><h1>👩‍👦 家长区</h1>
+   <div class="card"><h2>📖 阅读文章中文大意（辅导用）</h2>
+     <h3>${PASSAGES.p1.title}</h3><div class="zh">${PASSAGES.p1.zh}</div>
+     <h3>${PASSAGES.p2.title}</h3><div class="zh">${PASSAGES.p2.zh}</div></div>
+   <div class="card"><h2>✍️ 写作辅导流程</h2><div class="zh">
+     ①孩子限时25分钟在纸上写完 → ②按范文页四维评分（0–5）并保存 → ③孩子朗读范文，荧光笔标出“我没想到的表达” → ④重写一遍（用上范文2–3个技巧）→ ⑤把两次作文拍照，连同 Copy my results 的文字一起发给 Claude，每5套复盘时会对比进步。</div></div>
+   <div class="card"><h2>📊 两兄弟本周进度</h2><table><tr><th></th><th>English</th><th>Maths</th><th>Writing</th><th>错题未清</th></tr>`;
+  ["carlos","lucas"].forEach(p=>{
+    const pd=store.players[p];
+    const e=pd.results.eng1, m=pd.results.maths1, w=pd.writing;
+    const open=Object.values(pd.mistakes).filter(x=>!x.done).length;
+    h+=`<tr><td><b>${p==="carlos"?"🦖 Carlos":"🐉 Lucas"}</b></td>
+      <td>${e? e.score+"/"+e.total:"—"}</td><td>${m? m.score+"/"+m.total:"—"}</td>
+      <td>${w.scores? w.scores.reduce((a,b)=>a+b,0)+"/20":(w.finished?"未评分":"—")}</td>
+      <td>${open||"0"}</td></tr>`;
+  });
+  h+=`</table></div>
+   <div class="card"><h2>💾 备份 / 恢复</h2>
+     <p class="sub">每周把备份码复制存到备忘录，防止 iPad 清缓存丢进度。</p>
+     <button class="btn small" onclick="exportBackup()">导出备份码</button>
+     <button class="btn small amber" onclick="importBackup()">粘贴恢复</button>
+     <textarea id="bkBox" style="margin-top:8px; height:80px;" placeholder="备份码出现在这里 / 或把备份码粘贴到这里再点恢复"></textarea></div>
+   <div class="card"><h2>⚠️ 数据管理</h2>
+     <button class="btn small red" onclick="resetPlayer('carlos')">重置 Carlos</button>
+     <button class="btn small red" onclick="resetPlayer('lucas')">重置 Lucas</button></div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function exportBackup(){
+  const box=document.getElementById("bkBox");
+  box.value=btoa(unescape(encodeURIComponent(JSON.stringify(store))));
+  box.select(); try{document.execCommand("copy");}catch(e){}
+  alert("备份码已生成并复制，请粘贴保存到备忘录。");
+}
+function importBackup(){
+  const box=document.getElementById("bkBox");
+  try{
+    const s=JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));
+    if(!s.players) throw 0;
+    store=s; saveStore(); alert("恢复成功 ✓"); showParent();
+  }catch(e){ alert("备份码无效，请检查是否完整粘贴。"); }
+}
+function resetPlayer(p){
+  if(!confirm("确定清空 "+p+" 的全部进度？此操作不可撤销。")) return;
+  store.players[p]={results:{}, mistakes:{}, writing:{started:false,finished:false,scores:null}};
+  saveStore(); showParent();
+}
+
+/* ---------- boot ---------- */
+setBadge();
+if(player) showHome(); else showPlayers();
+</script>
+</body>
+</html>
