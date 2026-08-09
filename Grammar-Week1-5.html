@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Grammar Prep · Weeks 1–5</title>
+<style>
+:root{
+  --bg:#f0f4ff; --card:#ffffff; --ink:#1e2a4a; --sub:#5b6b8c;
+  --blue:#3b5bdb; --blue2:#4c6ef5; --green:#2f9e44; --red:#e03131;
+  --amber:#f08c00; --purple:#7048e8; --line:#dbe4ff;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink);}
+#topbar{position:sticky; top:0; z-index:50; background:var(--blue); color:#fff; padding:10px 14px;
+  display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(59,91,219,.3);}
+#topbar .title{font-weight:800; font-size:16px;}
+#topbar .badge{background:rgba(255,255,255,.2); border-radius:20px; padding:4px 12px; font-weight:700; font-size:14px; cursor:pointer;}
+#app{max-width:760px; margin:0 auto; padding:16px 14px 60px;}
+.card{background:var(--card); border-radius:16px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(30,42,74,.06);}
+h1{font-size:22px; margin:8px 0 4px;} h2{font-size:18px; margin:0 0 10px;} h3{font-size:16px; margin:14px 0 6px;}
+.sub{color:var(--sub); font-size:14px;}
+.btn{display:inline-block; border:none; border-radius:12px; padding:12px 18px; font-size:16px; font-weight:700;
+  background:var(--blue2); color:#fff; cursor:pointer; margin:4px 4px 4px 0;}
+.btn.green{background:var(--green);} .btn.red{background:var(--red);} .btn.amber{background:var(--amber);}
+.btn.purple{background:var(--purple);} .btn.ghost{background:#eef2ff; color:var(--blue);}
+.btn.small{padding:8px 12px; font-size:14px;}
+.btn:disabled{opacity:.4;}
+.menu-item{display:flex; align-items:center; gap:14px; background:var(--card); border-radius:16px; padding:16px;
+  margin-bottom:12px; cursor:pointer; box-shadow:0 2px 10px rgba(30,42,74,.06); border:2px solid transparent;}
+.menu-item:active{border-color:var(--blue2);}
+.menu-item .emoji{font-size:32px;}
+.menu-item .info{flex:1;}
+.menu-item .info b{font-size:17px;}
+.menu-item .info span{display:block; color:var(--sub); font-size:13px; margin-top:2px;}
+.menu-item .tick{font-size:20px;}
+.player-card{text-align:center; padding:26px; font-size:18px;}
+.player-card .big{font-size:54px;}
+.opt{display:block; width:100%; text-align:left; background:#f6f8ff; border:2px solid var(--line);
+  border-radius:12px; padding:13px 14px; font-size:16px; margin:8px 0; cursor:pointer; color:var(--ink);}
+.opt.sel{border-color:var(--blue2); background:#e7ecff; font-weight:700;}
+.opt.correct{border-color:var(--green); background:#e6fcf0; font-weight:700;}
+.opt.wrong{border-color:var(--red); background:#ffe9e9;}
+.passage-box{background:#fffbeb; border:1.5px solid #fde68a; border-radius:12px; padding:14px; margin-bottom:12px;
+  font-size:15.5px; line-height:1.65; max-height:340px; overflow-y:auto; -webkit-overflow-scrolling:touch;}
+.passage-box h3{margin-top:0;}
+.passage-box p{margin:0 0 10px;}
+.qnum{font-weight:800; color:var(--blue); font-size:14px; letter-spacing:.5px;}
+.qtext{font-size:17px; line-height:1.5; margin:6px 0 4px; font-weight:600;}
+.timer{font-weight:800; font-variant-numeric:tabular-nums;}
+.timer.low{color:#ffd43b;}
+.progressbar{height:6px; background:var(--line); border-radius:3px; margin:10px 0;}
+.progressbar>div{height:6px; background:var(--blue2); border-radius:3px; transition:width .2s;}
+.explain{background:#f3f0ff; border-left:4px solid var(--purple); border-radius:8px; padding:10px 12px;
+  font-size:14.5px; line-height:1.6; margin-top:8px;}
+.zh{background:#fff4e6; border-left:4px solid var(--amber); border-radius:8px; padding:10px 12px;
+  font-size:14.5px; line-height:1.7; margin-top:8px;}
+.tag{display:inline-block; background:#e7ecff; color:var(--blue); border-radius:8px; padding:2px 8px;
+  font-size:12px; font-weight:700; margin-left:6px;}
+.word-card{border:2px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px;}
+.word-card .w{font-size:20px; font-weight:800; color:var(--blue);}
+.word-card .ipa{color:var(--purple); font-size:15px; margin-left:8px;}
+.word-card .cn{font-size:15px; color:var(--red); font-weight:700; margin-left:8px;}
+.word-card .pos{color:var(--sub); font-size:13px; font-style:italic; margin-left:6px;}
+.word-card .def{margin-top:6px; font-size:15px;}
+.word-card .eg{margin-top:4px; font-size:14.5px; color:var(--sub); font-style:italic;}
+.speak{background:var(--amber); border:none; border-radius:50%; width:34px; height:34px; font-size:16px;
+  cursor:pointer; vertical-align:middle; margin-left:8px;}
+.review-item{border-bottom:1px solid var(--line); padding:12px 0;}
+.review-item .ok{color:var(--green); font-weight:800;} .review-item .no{color:var(--red); font-weight:800;}
+table{width:100%; border-collapse:collapse; font-size:14.5px;}
+th,td{border:1px solid var(--line); padding:8px; text-align:left;}
+th{background:#eef2ff;}
+.model-essay{font-size:16px; line-height:1.8;}
+.model-essay b{background:#fff3bf; padding:0 2px; border-radius:3px;}
+.anno{font-size:14.5px; line-height:1.7;}
+.anno b{background:#fff3bf; padding:0 2px; border-radius:3px;}
+.bigTimer{font-size:52px; font-weight:800; text-align:center; font-variant-numeric:tabular-nums; color:var(--blue); margin:10px 0;}
+select,input[type=text],textarea{font-size:16px; padding:8px; border:2px solid var(--line); border-radius:10px; width:100%;}
+.scorebox{display:flex; gap:10px; flex-wrap:wrap;}
+.scorebox>div{flex:1; min-width:130px;}
+.pill{display:inline-block; border-radius:20px; padding:3px 10px; font-size:13px; font-weight:700;}
+.pill.g{background:#e6fcf0; color:var(--green);} .pill.r{background:#ffe9e9; color:var(--red);}
+.pill.a{background:#fff4e6; color:var(--amber);}
+.center{text-align:center;}
+.footer-note{color:var(--sub); font-size:12.5px; text-align:center; margin-top:20px;}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div class="title">🎓 Grammar Prep · Weeks 1–5</div>
+  <div class="badge" id="playerBadge" onclick="showPlayers()">choose player</div>
+</div>
+<div id="app"></div>
+<script>
+/* ============================================================
+   GRAMMAR PREP — Week 1  (Sydney Grammar Year 5 entry training)
+   Set A: English (Reading x2 + Vocabulary) · Set B: Maths
+   Writing task with model essay · Mistake bank with redo
+   ============================================================ */
+
+const WEEKS = {};
+WEEKS[1] = (function(){
+const WEEK = 1;
+
+/* ---------------- PASSAGES ---------------- */
+const PASSAGES = {
+p1: {
+ title: "The Lighthouse Keeper's Secret",
+ text: [
+"Marina had always thought her grandfather's lighthouse was the loneliest place on Earth. It stood on a rocky headland where the wind never rested, and the path leading up to it was so steep and treacherous that visitors rarely bothered to make the climb.",
+"\"Storm's coming,\" Grandpa Joe announced on the first evening of her stay, squinting at the horizon. \"A big one. You'd best stay inside tonight.\"",
+"But that night, long after the great lamp began sweeping its golden beam across the waves, Marina heard something strange — a thin, scratchy cry coming from the storeroom at the bottom of the tower. It was not the wind. It was not the sea. Her heart hammered like a woodpecker as she tiptoed down the spiral staircase, one cold step at a time.",
+"The storeroom door stood slightly open. Inside, by the light of a small lantern, sat Grandpa Joe — and on his arm perched an enormous sea eagle, its injured wing wrapped in a makeshift bandage made from an old shirt.",
+"\"You weren't supposed to see this,\" Grandpa said quietly, though he didn't sound angry. \"I found her three weeks ago, tangled in fishing line on the rocks. Her wing was badly torn.\"",
+"\"Why keep her a secret?\" Marina whispered, hardly daring to move.",
+"\"Because of the rules,\" he sighed. \"By law, injured wild animals must be reported and sent to the city. But this old girl would never survive that journey — she would hurt herself trying to escape the cage. So I decided to heal her myself, right here, and let her go the moment she is strong.\"",
+"Marina studied the bird. The eagle glared back with fierce yellow eyes, looking rather indignant, as if being rescued was an insult she had only just decided to forgive.",
+"For the rest of the week, Marina became the eagle's second nurse. She learned to cut fish into thin strips, to move cautiously, and to speak in a low, calm voice.",
+"On her last morning, they carried the eagle to the cliff top. Grandpa Joe unwrapped the bandage and hoisted his arm high. For a moment the great bird simply stood there, a dark silhouette against the pale dawn sky. Then she spread her enormous wings and lifted into the air, circling the lighthouse once — twice — before gliding out over the silver sea.",
+"\"She's saying thank you,\" Marina said.",
+"Grandpa Joe smiled. \"No, lass. She's saying goodbye. There's a difference — and both are worth learning.\"",
+"Marina decided the lighthouse wasn't the loneliest place on Earth after all. It was simply a place that kept its friendships secret."
+ ],
+ zh: "【中文大意】玛丽娜一直觉得爷爷的灯塔是世上最孤独的地方——它立在礁石岬角上，山路陡峭危险，几乎没有访客。住下的第一晚，爷爷提醒她暴风雨要来了，让她待在屋里。夜里她听到楼下储藏室传来细弱沙哑的叫声，心跳如啄木鸟般狂跳，蹑手蹑脚下楼查看。原来爷爷藏着一只受伤的白腹海雕：三周前它被渔线缠住、翅膀撕裂。爷爷之所以保密，是因为法律规定受伤野生动物必须上报送去城里，但这只老鹰经不起运输，会在笼中挣扎自伤，所以他决定自己在灯塔里治好它再放飞。那一周玛丽娜成了海雕的“第二护士”，学会切鱼条、放轻动作、低声说话。最后一天清晨，他们把海雕带上崖顶放飞，它绕灯塔盘旋两圈后滑翔向大海。玛丽娜说它在道谢，爷爷说：“不，它在道别。这两者不同——都值得学会。”玛丽娜明白了：灯塔并不孤独，它只是把友谊藏了起来。"
+},
+p2: {
+ title: "The Ocean's Great Escape Artist",
+ text: [
+"A STRANGE BODY — The octopus may be the strangest animal in the ocean. It has three hearts, blue blood, and eight arms lined with hundreds of suckers that can taste whatever they touch. Strangest of all, an octopus has no bones. Because its body is completely soft, a full-grown octopus can squeeze itself through a gap no bigger than a coin.",
+"MASTERS OF DISGUISE — Octopuses are also the ocean's champions of camouflage. Their skin contains thousands of special colour-changing cells called chromatophores. By stretching or squeezing these cells, an octopus can change its colour and pattern in less than one second, melting into the rocks, sand or coral around it. This helps it hide from predators — and sneak up on its dinner.",
+"SURPRISINGLY SMART — For a long time, scientists believed that only animals with backbones could be truly intelligent. The octopus has proved them wrong. In laboratory tests, octopuses have learned to unscrew the lids of jars to reach food inside. In the wild, some octopuses collect coconut shells, carry them across the sea floor, and use them as portable armour when danger appears — one of the few known examples of an animal without a backbone using tools.",
+"THE GREAT ESCAPE — Perhaps the most famous octopus of all was Inky, who lived in the National Aquarium of New Zealand. One night in 2016, Inky discovered that the lid of his tank had been left slightly open. He slipped out, slid across the floor, and squeezed his body down a narrow drainpipe that led straight to the sea. By morning, he was gone. Staff found his damp trail — but Inky was never seen again.",
+"Octopuses live alone, hunt alone, and solve problems alone. Scientists continue to study these solitary geniuses because their intelligence developed along a completely different path from our own. Understanding how an octopus thinks may one day help us understand what intelligence really is."
+ ],
+ zh: "【中文大意】章鱼可能是海洋里最奇特的动物：三颗心脏、蓝色血液、八条布满吸盘（能“尝”出触碰之物）的腕足，而且全身无骨——成年章鱼能从硬币大小的缝隙钻过去。它们还是伪装大师：皮肤里有成千上万个变色细胞（chromatophores），能在一秒内改变颜色和花纹，融入岩石、沙地或珊瑚，既能躲避捕食者又便于偷袭猎物。科学家曾认为只有脊椎动物才有真正的智力，章鱼推翻了这一观点：实验室里它们会拧开罐盖取食；野外有的章鱼收集椰壳、随身携带当“移动盔甲”——这是无脊椎动物使用工具的罕见例子。最著名的是新西兰国家水族馆的章鱼 Inky：2016 年某夜它发现缸盖没盖严，溜出水缸、爬过地板、钻进一根直通大海的排水管，从此再没被看到。章鱼独居、独自捕猎、独自解决问题。科学家持续研究这些“孤独的天才”，因为它们的智力是沿着与人类完全不同的路径进化出来的——理解章鱼如何思考，或许有一天能帮我们理解智力的本质。"
+}
+};
+
+/* ---------------- ENGLISH QUESTIONS (Reading 1: 8, Reading 2: 7, Vocab: 10) ---------------- */
+const ENG_QS = [
+// Reading 1
+{p:"p1", t:"细节", q:"Why did visitors rarely climb up to the lighthouse?",
+ opts:["It was too far away from the town","The path was steep and dangerous","Grandpa Joe did not allow visitors","The lamp was too bright at night"], a:1,
+ ex:"答案在第一段：the path was “so steep and treacherous that visitors rarely bothered to make the climb”（山路又陡又险，所以很少有人爬上去）。A、C、D 文中都没有提到。"},
+{p:"p1", t:"词义", q:"In the first paragraph, the word “treacherous” is closest in meaning to:",
+ opts:["muddy","narrow","dangerous","long"], a:2,
+ ex:"treacherous = 危险的（尤指看起来还行、实际暗藏危险）。上下文说路“steep and treacherous”导致没人敢爬，说明是“危险”。这是本周重点词，词表里有。"},
+{p:"p1", t:"细节", q:"What FIRST made Marina go down the spiral staircase?",
+ opts:["The storm shook the tower","Grandpa Joe called her name","She heard a thin, scratchy cry","The great lamp stopped working"], a:2,
+ ex:"第三段：她听到 “a thin, scratchy cry coming from the storeroom”（细弱沙哑的叫声），确认不是风声不是海浪声，才下楼查看。"},
+{p:"p1", t:"推理", q:"Why did Grandpa Joe keep the eagle a secret?",
+ opts:["He wanted to keep her as a pet forever","He believed she would not survive being sent to the city","He was afraid Marina would be scared of the bird","He had stolen the eagle from the rangers"], a:1,
+ ex:"推理题。爷爷解释：按规定要上报送城里，但 “this old girl would never survive that journey”（她受不了那趟运输），会在笼中挣扎自伤，所以他决定自己治好再放飞。注意 A 是陷阱——他从一开始就打算 “let her go the moment she is strong”。"},
+{p:"p1", t:"技巧手法", q:"“Her heart hammered like a woodpecker.” What does this sentence tell us, and what technique does it use?",
+ opts:["She was angry — it is a metaphor","She was nervous and excited — it is a simile","She was ill — it is exaggeration","She was cold — it is personification"], a:1,
+ ex:"“像啄木鸟一样咚咚敲”是明喻（simile，标志词 like），形容心跳又快又响，表现她既紧张又好奇。Simile（明喻）用 like/as，metaphor（暗喻）不用——这是写作里也要会用的手法。"},
+{p:"p1", t:"词义", q:"The eagle looked “rather indignant”. This suggests the eagle seemed:",
+ opts:["grateful and calm","sleepy and weak","annoyed, as if treated unfairly","frightened of the lantern"], a:2,
+ ex:"indignant = 愤愤不平的（觉得受了委屈而恼火）。原文还补了一句：好像“被救”是一种侮辱，它才刚刚决定原谅——幽默地写出鹰的高傲。重点词表里有这个词。"},
+{p:"p1", t:"排序", q:"Which of these events happened FIRST?",
+ opts:["Marina heard a strange cry","The eagle flew out over the sea","Grandpa Joe found the eagle tangled in fishing line","Marina learned to cut fish into strips"], a:2,
+ ex:"排序题要看时间线索，不是看叙述顺序！爷爷说 “I found her three weeks ago”——发现海雕是三周前的事，发生在故事开始之前。叙述顺序 ≠ 事件顺序，这是常见陷阱。"},
+{p:"p1", t:"主旨", q:"What does the last line — the lighthouse “kept its friendships secret” — most likely mean?",
+ opts:["The lighthouse looked lonely, but warm bonds were hidden inside it","Grandpa Joe had many secret visitors every week","Marina promised never to tell anyone about her holiday","Lighthouses are good places for keeping treasure"], a:0,
+ ex:"主旨题。开头玛丽娜觉得灯塔是“最孤独的地方”，结尾她改变了看法：灯塔并不孤独，只是把友谊（爷爷与海雕、她与海雕）藏在里面。首尾呼应正是作者的写作技巧。"},
+// Reading 2
+{p:"p2", t:"细节", q:"According to the text, why can an octopus squeeze through a tiny gap?",
+ opts:["It has three hearts","It has no bones","Its blood is blue","Its suckers can taste things"], a:1,
+ ex:"第一段：“an octopus has no bones. Because its body is completely soft...” 无骨、全身柔软，所以能钻过硬币大小的缝。A、C、D 都是章鱼的特点，但不是“能钻缝”的原因——细节题要找因果对应。"},
+{p:"p2", t:"词义", q:"Chromatophores are best described as:",
+ opts:["tiny bones that help the octopus bend","special colour-changing cells in the skin","a type of coral the octopus hides in","the octopus's three hearts"], a:1,
+ ex:"定义就在词旁边：“special colour-changing cells called chromatophores”（皮肤里的变色细胞）。遇到科学名词，答案几乎总在它前后一句话里。"},
+{p:"p2", t:"篇章结构", q:"What is the main purpose of the section “MASTERS OF DISGUISE”?",
+ opts:["To explain how octopuses escape from aquariums","To describe how octopuses change colour to hide","To prove that octopuses are intelligent","To list the enemies of the octopus"], a:1,
+ ex:"结构题：问某一节的作用，就概括那一节的中心。这一节讲变色细胞如何让章鱼一秒变色、融入环境。A 是最后一节的内容，C 是第三节的内容——不要串段。"},
+{p:"p2", t:"细节", q:"Which fact from the text shows an octopus using a TOOL?",
+ opts:["Changing colour in less than a second","Unscrewing the lid of a jar","Carrying coconut shells as portable armour","Squeezing down a drainpipe"], a:2,
+ ex:"第三段明确说携带椰壳当“移动盔甲”是 “using tools”（使用工具）的例子。B 拧罐盖体现的是“聪明/解决问题”，文中没有称之为工具使用——这题考精确定位，很多孩子会选 B。"},
+{p:"p2", t:"推理", q:"Why did the author most likely include the story of Inky?",
+ opts:["To warn aquariums to lock their tanks","To give a real, famous example of how clever and slippery octopuses are","To make readers feel sorry for octopuses kept in tanks","To explain how drainpipes work"], a:1,
+ ex:"作者意图题。Inky 越狱是真实著名事件，生动印证了前文“身体柔软＋聪明”两大特点——举例是为了支撑观点。A、C 或许是读者的联想，但不是作者写这段的主要目的。"},
+{p:"p2", t:"词义", q:"In the last paragraph, “solitary” means:",
+ opts:["living and acting alone","very dangerous","extremely large","slow-moving"], a:0,
+ ex:"solitary = 独居的。前一句就是提示：“Octopuses live alone, hunt alone, and solve problems alone.” 词义题优先看上下文互释。重点词表里有。"},
+{p:"p2", t:"推理", q:"Why do scientists find octopus intelligence so interesting?",
+ opts:["Octopuses are the fastest learners of all animals","Octopus intelligence developed along a completely different path from human intelligence","Octopuses can teach other sea animals new skills","Octopuses have larger brains than humans"], a:1,
+ ex:"最后一段：“their intelligence developed along a completely different path from our own”——章鱼智力是独立进化出来的，研究它有助于理解“智力”本身。A、C、D 文中均未提及，不能脑补。"}
+];
+
+/* ---------------- VOCABULARY (15 words, audio + IPA + Chinese) ---------------- */
+const VOCAB = [
+{w:"treacherous", ipa:"/ˈtretʃərəs/", pos:"adj.", cn:"危险的；暗藏风险的", def:"very dangerous, especially when seeming safe", eg:"The mountain road was treacherous in the rain.", egcn:"雨中的山路暗藏危险。"},
+{w:"reluctant", ipa:"/rɪˈlʌktənt/", pos:"adj.", cn:"不情愿的", def:"not wanting to do something", eg:"He was reluctant to leave the party early.", egcn:"他不情愿早早离开聚会。"},
+{w:"silhouette", ipa:"/ˌsɪluˈet/", pos:"n.", cn:"剪影；轮廓", def:"a dark outline seen against a lighter background", eg:"The tree stood in silhouette against the sunset.", egcn:"那棵树在夕阳下映出剪影。"},
+{w:"makeshift", ipa:"/ˈmeɪkʃɪft/", pos:"adj.", cn:"临时凑合的", def:"made quickly using whatever is available", eg:"They built a makeshift shelter from branches.", egcn:"他们用树枝搭了个临时避难所。"},
+{w:"indignant", ipa:"/ɪnˈdɪɡnənt/", pos:"adj.", cn:"愤愤不平的", def:"angry because something seems unfair", eg:"She was indignant when she was blamed for the mess.", egcn:"被冤枉弄乱东西时，她愤愤不平。"},
+{w:"hoist", ipa:"/hɔɪst/", pos:"v.", cn:"举起；升起", def:"to lift something up, often with effort", eg:"The sailors hoisted the flag at dawn.", egcn:"水手们在黎明时升起旗帜。"},
+{w:"camouflage", ipa:"/ˈkæməflɑːʒ/", pos:"n./v.", cn:"伪装", def:"colours or patterns that help something hide", eg:"The lizard's camouflage made it invisible on the bark.", egcn:"蜥蜴的伪装让它在树皮上难以被发现。"},
+{w:"predator", ipa:"/ˈpredətə/", pos:"n.", cn:"捕食者", def:"an animal that hunts other animals for food", eg:"The eagle is a powerful predator.", egcn:"鹰是强大的捕食者。"},
+{w:"remarkable", ipa:"/rɪˈmɑːkəbl/", pos:"adj.", cn:"非凡的；引人注目的", def:"unusual and worth noticing", eg:"Her memory for numbers is remarkable.", egcn:"她对数字的记忆力非同寻常。"},
+{w:"solitary", ipa:"/ˈsɒlətri/", pos:"adj.", cn:"独居的；孤独的", def:"living or being alone", eg:"The octopus is a solitary creature.", egcn:"章鱼是独居动物。"},
+{w:"glimpse", ipa:"/ɡlɪmps/", pos:"n./v.", cn:"一瞥", def:"a very quick look at something", eg:"She caught a glimpse of the whale before it dived.", egcn:"鲸鱼下潜前她瞥见了它一眼。"},
+{w:"cautiously", ipa:"/ˈkɔːʃəsli/", pos:"adv.", cn:"小心翼翼地", def:"carefully, trying to avoid danger", eg:"He cautiously opened the creaky door.", egcn:"他小心翼翼地推开吱呀作响的门。"},
+{w:"astonished", ipa:"/əˈstɒnɪʃt/", pos:"adj.", cn:"大为惊讶的", def:"very surprised", eg:"They were astonished by the magician's final trick.", egcn:"魔术师的最后一个戏法让他们目瞪口呆。"},
+{w:"determined", ipa:"/dɪˈtɜːmɪnd/", pos:"adj.", cn:"下定决心的", def:"refusing to give up", eg:"She was determined to finish the race.", egcn:"她下定决心要跑完比赛。"},
+{w:"vanish", ipa:"/ˈvænɪʃ/", pos:"v.", cn:"消失", def:"to disappear suddenly", eg:"The ship vanished into the fog.", egcn:"船消失在雾中。"}
+];
+
+/* Vocab quiz questions (part of English Set 1) */
+const VOCAB_QS = [
+{t:"词汇", q:"Which word means “very dangerous, especially when seeming safe”?",
+ opts:["makeshift","treacherous","solitary","remarkable"], a:1,
+ ex:"treacherous /ˈtretʃərəs/ 危险的。记忆钩子：treacherous 里藏着 treachery（背叛）——看着安全其实“背叛”你，就是暗藏危险。"},
+{t:"词汇", q:"“Angry because something seems unfair” — which word matches this meaning?",
+ opts:["astonished","determined","indignant","reluctant"], a:2,
+ ex:"indignant /ɪnˈdɪɡnənt/ 愤愤不平的。astonished 是惊讶，determined 是坚决，reluctant 是不情愿——都和“因不公平而生气”不符。"},
+{t:"词汇", q:"The magician's rabbit seemed to ______ into thin air.",
+ opts:["hoist","glimpse","vanish","camouflage"], a:2,
+ ex:"vanish into thin air = 凭空消失（固定搭配）。hoist 是举起，glimpse 是瞥见，camouflage 是伪装。"},
+{t:"词汇", q:"Which word describes an animal that lives and hunts alone?",
+ opts:["solitary","indignant","treacherous","astonished"], a:0,
+ ex:"solitary /ˈsɒlətri/ 独居的，来自拉丁语 solus（独自）——solo（独奏）也是同一个词根。"},
+{t:"词汇", q:"“A very quick look” — which word matches?",
+ opts:["silhouette","glimpse","predator","shelter"], a:1,
+ ex:"glimpse /ɡlɪmps/ 一瞥。常用搭配：catch a glimpse of...（瞥见……）。silhouette 是剪影，predator 是捕食者。"},
+{t:"词汇", q:"The soldiers wore green ______ so they could hide in the jungle.",
+ opts:["silhouette","bandage","camouflage","armour"], a:2,
+ ex:"camouflage /ˈkæməflɑːʒ/ 伪装（这里作名词：迷彩/伪装物）。armour 是盔甲——protects you 但不 hides you，注意区别。"},
+{t:"词汇", q:"They slept under a ______ tent made from a bedsheet and two chairs.",
+ opts:["makeshift","remarkable","solitary","determined"], a:0,
+ ex:"makeshift /ˈmeɪkʃɪft/ 临时凑合的——用床单和椅子搭的帐篷正是“就地取材临时做的”。make + shift（凑合应付）。"},
+{t:"词汇", q:"Marina moved ______ so she would not frighten the injured bird.",
+ opts:["indignantly","cautiously","remarkably","reluctantly"], a:1,
+ ex:"cautiously /ˈkɔːʃəsli/ 小心翼翼地。reluctantly（不情愿地）语义不符——她是主动想照顾鸟，只是动作要轻。"},
+{t:"词汇", q:"“Refusing to give up” — which word matches?",
+ opts:["reluctant","astonished","determined","indignant"], a:2,
+ ex:"determined /dɪˈtɜːmɪnd/ 下定决心的。注意 reluctant（不想做）和 determined（一定要做）几乎是反义词。"},
+{t:"词汇", q:"At sunset, the camel was just a dark ______ against the orange sky.",
+ opts:["glimpse","silhouette","predator","camouflage"], a:1,
+ ex:"silhouette /ˌsɪluˈet/ 剪影——深色轮廓衬在亮背景前。法语来源词，重音在最后：sil-oo-ET。"}
+];
+
+/* ---------------- WRITING TASK ---------------- */
+const WRITING = {
+ title: "The Door in the Garden Wall",
+ timeMin: 25,
+ prompt: "You have played in your grandmother's garden a hundred times. You know every corner of it. But this morning, half-hidden behind the climbing roses, there is a small green door in the garden wall — a door that was never there before.\n\nWrite a story about what happens next. (Aim for at least 150 words.)",
+ checklist: [
+  "开头要抓人：用动作、声音或一个奇怪的细节开场，不要用 “One day I...”",
+  "至少 3 个自然段（开头 → 发展 → 结尾）",
+  "用上至少 3 个本周词表里的词（如 cautiously, astonished, vanish...）",
+  "至少一处比喻（simile: like / as ...）",
+  "句子开头要多样：不要连续用 I... I... I...",
+  "结尾要有回响：呼应开头，或留一个小悬念"
+ ],
+ model: {
+  paras: [
+"I had explored Granny's garden a hundred times — or so I thought. But on that drizzly Saturday morning, <b>half-hidden behind the climbing roses</b>, stood a small green door that had certainly not been there on Friday.",
+"I glanced back at the house. Granny was humming in the kitchen, safely out of sight. <b>Cautiously</b>, I reached out and pressed my palm against the wood. It was warm, <b>like the side of a sleeping animal</b>. The brass handle turned by itself.",
+"Beyond the door lay a garden that was the twin of Granny's — except everything was wrong. The roses were silver. The fountain poured upwards. And sitting on the bench, wearing a neat blue coat, was a fox <b>with eyes the colour of honey</b>.",
+"\"You're late,\" said the fox, checking a small golden watch. \"Your grandmother was never late. Not once in fifty years.\"",
+"<b>My mouth fell open, but no words came out.</b> Granny? Here? I thought of her humming in the kitchen, of the muddy boots she kept by the back door, of the stories she told that always seemed <b>a little too detailed to be invented</b>.",
+"\"Well,\" said the fox, hopping down from the bench, \"are you coming? The moon-garden doesn't water itself.\"",
+"I took one last look at the little green door behind me. Then, <b>heart hammering like a drum</b>, I followed the fox down the silver path.",
+"That evening, when I finally slipped back through the wall, Granny was waiting with two cups of cocoa. She didn't ask where I had been. She just smiled and said, <b>\"Tuesday next week. And don't be late.\"</b>"
+  ],
+  annos: [
+   ["<b>half-hidden behind the climbing roses</b>", "开场直接给画面细节，制造神秘感——比 “One day I found a door” 高级得多"],
+   ["<b>Cautiously</b>", "副词开头，改变句子节奏；也是本周词表词——把词表词用进作文是加分项"],
+   ["<b>like the side of a sleeping animal</b>", "明喻（simile）：把门的温度比作睡着的动物，一下子让门“活”了，暗示门后有生命"],
+   ["<b>with eyes the colour of honey</b>", "外貌描写不写 “beautiful eyes”，而是写具体颜色质感——show, don't tell（展示而非告知）"],
+   ["<b>My mouth fell open, but no words came out.</b>", "不写 “I was shocked”，而是写身体反应——这就是“展示情绪”而不是“报告情绪”"],
+   ["<b>a little too detailed to be invented</b>", "巧妙的伏笔回收：解释了奶奶讲的故事为何逼真——好故事的线索会互相呼应"],
+   ["<b>heart hammering like a drum</b>", "再次用明喻写紧张，与阅读文章里 “hammered like a woodpecker” 同款技巧——读到的好句要学着变形使用"],
+   ["<b>\"Tuesday next week. And don't be late.\"</b>", "结尾用对话收束：既呼应开头（奶奶早就知道秘密），又留下悬念（下周还会发生什么）——考官最喜欢的结尾类型之一"]
+  ],
+  zhNote: "【给妈妈的评分指引】按四个维度各 0–5 分：①结构（开头是否抓人/中间是否有发展/结尾是否有回响）②词汇（是否用了≥3个高级词，是否避免 nice/good/very）③句式（长短句交替，开头是否多样）④内容（想象力、细节是否具体）。写完先让孩子自评，再对照范文找出“我没想到的3个表达”，用荧光笔标出，然后重写一遍——重写才是提分的关键动作。"
+ }
+};
+
+/* ---------------- MATHS SET 1 (35 questions) ---------------- */
+const MATHS_QS = [
+{t:"位值", q:"What is the value of the digit 7 in 3,742?",
+ opts:["7","70","700","7,000"], a:2,
+ ex:"7 在百位（hundreds place），所以它的值是 7×100 = 700。位值口诀：从右往左依次是个、十、百、千。"},
+{t:"数感", q:"Which of these numbers is closest to 500?",
+ opts:["468","519","552","439"], a:1,
+ ex:"分别算与 500 的距离：468 差 32；519 差 19；552 差 52；439 差 61。519 最近。“最接近”问题一定要每个都算差，不能只看顺眼的。"},
+{t:"估算", q:"Round 3,861 to the nearest hundred.",
+ opts:["3,800","3,860","3,900","4,000"], a:2,
+ ex:"看十位：61 里的 6 ≥ 5，所以向上进：3,861 → 3,900。四舍五入到百位，只看十位那一个数字。"},
+{t:"组数", q:"Using the digits 2, 5 and 8 once each, how many different 3-digit numbers GREATER THAN 500 can you make?",
+ opts:["3","4","6","2"], a:1,
+ ex:"⚠️ 陷阱题（Lucas 专项）。首位必须让数大于 500 → 首位只能是 5 或 8。首位=5：剩 2,8 排后两位 → 528, 582（2个）；首位=8：→ 825, 852（2个）。共 4 个。直接答 6 的是忘了“大于500”这个条件——条件要圈出来！"},
+{t:"进位", q:"What number is 10 more than 2,995?",
+ opts:["2,905","3,005","2,999","3,015"], a:1,
+ ex:"2,995 + 10 = 3,005。十位 9+1=10 要向百位进位，百位又是 9 继续进到千位。竖式写一遍就不会错——心算容易在连环进位上翻车。"},
+{t:"比较", q:"Which list is ordered from SMALLEST to LARGEST?",
+ opts:["1,909 → 1,099 → 1,990","1,099 → 1,909 → 1,990","1,990 → 1,909 → 1,099","1,099 → 1,990 → 1,909"], a:1,
+ ex:"千位都是 1，比百位：1,099（百位0）< 1,909（百位9）；1,909 和 1,990 百位都是 9，比十位：0 < 9。所以 1,099 < 1,909 < 1,990。"},
+{t:"钱币", q:"Tom buys a book for $12.45 and pays with a $20 note. How much change does he get?",
+ opts:["$8.55","$7.55","$7.45","$8.45"], a:1,
+ ex:"找零 = 20 − 12.45。凑整法：12.45 + 0.55 = 13，13 + 7 = 20，所以找 7.55 元。凑整数往上加，比硬减快且不易错。"},
+{t:"加法", q:"356 + 287 = ?",
+ opts:["533","633","643","543"], a:2,
+ ex:"个位 6+7=13 写3进1；十位 5+8+1=14 写4进1；百位 3+2+1=6。答案 643。两次进位都不能丢。"},
+{t:"退位减法", q:"703 − 268 = ?",
+ opts:["435","445","535","465"], a:0,
+ ex:"个位 3−8 不够，向十位借——但十位是 0，要先向百位借：703 = 6百 + 9十 + 13个。13−8=5，9−6=3，6−2=4 → 435。“中间是0”的连环退位是最高频错点，务必竖式。"},
+{t:"两步应用", q:"Mia saves $15 every week. After 4 weeks, she spends $28 on a game. How much money does she have left?",
+ opts:["$28","$32","$60","$38"], a:1,
+ ex:"第一步：4 周共存 15×4 = 60 元。第二步：60 − 28 = 32 元。两步应用题先写出“步骤计划”再动笔，一步题直接选 60 的就是没读完题。"},
+{t:"巧算", q:"199 + 199 + 199 = ?",
+ opts:["597","587","697","577"], a:0,
+ ex:"巧算：199 接近 200，先算 200×3 = 600，再减多加的 3×1 = 3，得 597。“借来要还”——巧算思想在难题里处处用得上。"},
+{t:"两步应用", q:"A bus is carrying 47 people. At the station, 19 people get off and 8 people get on. How many people are on the bus now?",
+ opts:["36","20","28","44"], a:0,
+ ex:"47 − 19 = 28，28 + 8 = 36。也可以巧算：下车19上车8，净减少 11，47−11=36。"},
+{t:"乘法", q:"6 × 8 = ?",
+ opts:["42","48","54","56"], a:1,
+ ex:"6×8=48。口诀“六八四十八”。如果这题错了，说明乘法表还要每天过一遍——乘法表是后面所有难题的地基。"},
+{t:"除法", q:"72 ÷ 9 = ?",
+ opts:["7","8","9","6"], a:1,
+ ex:"想乘法：9 × ? = 72 → 9×8=72，所以商是 8。除法不熟就倒回乘法表找。"},
+{t:"乘法应用", q:"A hall has 4 rows of chairs with 7 chairs in each row. How many chairs are there altogether?",
+ opts:["11","21","28","24"], a:2,
+ ex:"4 行 × 每行 7 把 = 28 把。看到 “rows of ... each” 就是乘法阵列（array）。选 11 的是把乘法做成了加法。"},
+{t:"除法余数", q:"38 lollies are shared equally among 5 friends. How many lollies are LEFT OVER?",
+ opts:["7","3","5","2"], a:1,
+ ex:"38 ÷ 5 = 7 余 3（5×7=35，38−35=3）。⚠️ 问的是“剩下几颗”（余数），不是“每人几颗”（商）！选 7 的就是答错了问题——先圈出题目到底问什么。"},
+{t:"混合运算", q:"There are 3 boxes with 12 pencils in each box, plus 5 loose pencils. How many pencils in total?",
+ opts:["41","36","20","46"], a:0,
+ ex:"3×12 = 36，36 + 5 = 41。先乘后加。12×3 可拆：10×3=30，2×3=6，30+6=36——拆数乘法要熟练。"},
+{t:"分数", q:"A pizza is cut into 8 equal slices. Ben eats 3 slices. What fraction of the pizza did he eat?",
+ opts:["3/5","5/8","3/8","1/3"], a:2,
+ ex:"分母 = 总份数 8，分子 = 吃掉的 3 → 3/8。选 3/5 的是用“吃的/剩的”做分数——分母永远是“总数”。"},
+{t:"分数比较", q:"Which is MORE of the same cake: 1/2 or 1/4?",
+ opts:["1/4, because 4 is bigger than 2","1/2, because halves are bigger pieces than quarters","They are the same amount","It depends on the cake"], a:1,
+ ex:"同一个蛋糕，切成 2 份每份比切成 4 份的大 → 1/2 > 1/4。⚠️ 分母越大，每份越小——“4比2大所以1/4大”是最经典的分数误区。"},
+{t:"分数求量", q:"What is 1/4 of 20?",
+ opts:["4","5","10","16"], a:1,
+ ex:"1/4 of 20 = 20 ÷ 4 = 5。“几分之一 of 一个数”就是除以分母。"},
+{t:"时间", q:"“Quarter past 7” is the same as:",
+ opts:["7:15","7:45","6:45","7:25"], a:0,
+ ex:"quarter = 一刻钟 = 15 分钟。quarter past 7 = 7 点过一刻 = 7:15。对比：quarter to 7 = 6:45（差一刻到7点）。past 和 to 千万不要混。"},
+{t:"时间推算", q:"A movie starts at 2:40 pm and runs for 50 minutes. When does it finish?",
+ opts:["3:20 pm","3:30 pm","3:40 pm","3:10 pm"], a:1,
+ ex:"拆段法：2:40 先加 20 分钟到 3:00，还剩 50−20=30 分钟 → 3:30 pm。跨整点的时间加法用“先凑整点”最稳。"},
+{t:"日历", q:"Today is Wednesday the 9th. What day of the week will the 16th be?",
+ opts:["Tuesday","Wednesday","Thursday","Friday"], a:1,
+ ex:"16 − 9 = 7 天，正好一整周，星期数不变 → 还是 Wednesday。日历规律：同一星期几的日期相差 7 的倍数。"},
+{t:"时间换算", q:"How many minutes are there in 1 and a half hours?",
+ opts:["60","75","90","110"], a:2,
+ ex:"1 小时 = 60 分钟，半小时 = 30 分钟，共 90 分钟。"},
+{t:"3D图形", q:"How many faces does a rectangular prism (a box shape) have?",
+ opts:["4","6","8","12"], a:1,
+ ex:"长方体：6 个面、8 个顶点、12 条棱。可以看着纸巾盒数：上下 2 + 前后 2 + 左右 2 = 6。面(face)、顶点(vertex)、棱(edge)三件套要背熟。"},
+{t:"2D图形", q:"Which shape has exactly 5 sides?",
+ opts:["hexagon","octagon","pentagon","rhombus"], a:2,
+ ex:"pentagon 五边形（penta=5）。hexagon 六（hexa=6），octagon 八（octo=8，章鱼octopus八条腿同词根！），rhombus 菱形是 4 边。用词根记形状最牢。"},
+{t:"2D图形", q:"I am a shape with 4 equal sides, but I have NO right angles. What am I?",
+ opts:["square","rectangle","rhombus","trapezium"], a:2,
+ ex:"四边相等：square 或 rhombus；但“没有直角”排除 square → rhombus（菱形，像被压斜的正方形）。图形谜语用“排除法”：每读一个条件划掉不符合的。"},
+{t:"单位", q:"Which unit would you use to measure the mass of an apple?",
+ opts:["litres","metres","grams","kilometres"], a:2,
+ ex:"苹果的质量约 150–200 克，用 grams。litres 量液体容积，metres/kilometres 量长度。单位题先判断“量的是什么”：质量/长度/容积。"},
+{t:"周长", q:"A rectangle is 5 cm long and 3 cm wide. What is its perimeter?",
+ opts:["8 cm","15 cm","16 cm","30 cm"], a:2,
+ ex:"周长 = 绕一圈 = (5+3)×2 = 16 cm。选 8 的只加了一长一宽（半圈）；选 15 的算成了面积 5×3。周长(perimeter)和面积(area)是两回事。"},
+{t:"容量", q:"A jug holds 2 litres of water. A cup holds 250 mL. How many cups can the jug fill?",
+ opts:["4","6","8","10"], a:2,
+ ex:"先统一单位：2 L = 2000 mL。2000 ÷ 250 = 8 杯。数数法：250→500→750→1000 是 4 杯半壶，所以整壶 8 杯。"},
+{t:"规律", q:"What is the next number in this pattern?  3, 6, 12, 24, ___",
+ opts:["30","36","48","44"], a:2,
+ ex:"每个数 ×2：3→6→12→24→48。判断规律先试“加减”，差是 3,6,12 在变——差不恒定就试“乘除”。"},
+{t:"交替规律", q:"What is the next number in this pattern?  2, 3, 5, 6, 8, 9, 11, ___",
+ opts:["12","13","14","10"], a:0,
+ ex:"交替规律：+1, +2, +1, +2...（Carlos 专项）。11 是 9+2 得来，下一步是 +1 → 12。规律看不出来就把相邻差写下来：1,2,1,2,1,2 → 一目了然。"},
+{t:"谜语", q:"I am a 2-digit number. I am between 30 and 40. The sum of my digits is 8. I am an odd number. What am I?",
+ opts:["26","35","44","53"], a:1,
+ ex:"排除法三步走（Carlos 专项）：①30–40 之间 → 只剩 35（26太小，44、53超出）。验证：3+5=8 ✓，35 是奇数 ✓。多条件谜语：一次只用一个条件，逐个划掉选项，不要想“一步看出答案”。"},
+{t:"倒推", q:"Emma thinks of a number. She doubles it, then adds 4. The answer is 22. What was her number?",
+ opts:["13","9","8","11"], a:1,
+ ex:"倒推法：从结果往回走，每步做“反运算”。22 先“减4”→ 18，再“除以2”→ 9。正向验算：9×2=18，18+4=22 ✓。倒推题口诀：反着走、反着算。"},
+{t:"逻辑", q:"Four friends each shake hands with every other friend exactly once. How many handshakes happen altogether?",
+ opts:["4","12","6","8"], a:2,
+ ex:"压轴思维题。系统列举（设 A、B、C、D）：A-B, A-C, A-D, B-C, B-D, C-D → 6 次。⚠️ 答 12 的是算了 4×3 但忘了每次握手被两个人各数了一遍，要除以 2：4×3÷2=6。列举时按顺序写，不重不漏。"}
+];
+return {PASSAGES, ENG_QS, VOCAB, VOCAB_QS, WRITING, MATHS_QS};})();
+WEEKS[2] = (function(){
+const WEEK = 2;
+
+/* ---------------- PASSAGES ---------------- */
+const PASSAGES = {
+p1: {
+ title: "The Wombat Under the House",
+ text: [
+"Nobody believed Ellie when she said something was living under the house. \"Possums,\" said Dad, without looking up from his newspaper. \"Rats,\" said her brother Max, mostly to annoy her. But possums didn't snore, and rats didn't leave tunnels the size of basketballs in the vegetable patch.",
+"On Friday night, Ellie decided to solve the mystery herself. She waited until the house was dark and silent, then crept onto the back veranda with a torch and a blanket. The night was cold and still. Somewhere below the floorboards, the snoring continued — deep, slow and strangely peaceful.",
+"Just after midnight, a commotion erupted in the garden. There was a scraping, a shuffling, and then a sound like a small tank reversing through the lettuce. Ellie switched on her torch.",
+"Caught in the beam stood the culprit: a wombat, round as a barrel and completely unbothered. It blinked at her, its whiskers dusted with soil, then calmly returned to digging as if she were the one trespassing.",
+"\"You,\" whispered Ellie, delighted, \"are supposed to live in the bush.\"",
+"The wombat was not interested in her opinion. It was persistent, returning night after night, no matter how many times Dad filled in the burrow entrance with rocks and planks. Wombats, Ellie learned from the library, are nocturnal — they sleep up to sixteen hours a day in their burrows and do their digging, munching and bulldozing after dark. Their burrows can be thirty metres long, with several bedrooms. Under Ellie's house, apparently, was prime real estate.",
+"In the end, it was Mum who surrendered first. \"If we can't beat her, we'll name her,\" she declared. \"Beatrice.\"",
+"So Beatrice stayed. Dad built a low fence to protect the vegetables, which Beatrice inspected with great suspicion before deciding to dig under it anyway. Max stopped saying \"rats\" and started leaving carrots by the burrow entrance, though he told everyone at school it was Ellie who did it.",
+"And on cold nights, when the house was quiet, Ellie would press her ear to the floorboards of her bedroom and listen. Far below, deep in her thirty-metre palace, Beatrice snored on — the loudest, laziest, most beloved secret in the street.",
+"Sometimes, Ellie thought, the best mysteries are the ones you never quite solve — you just learn to share your house with them."
+ ],
+ zh: "【中文大意】艾莉说房子底下住着什么东西，家人都不信——爸爸说是负鼠，哥哥麦克斯说是老鼠。但负鼠不会打呼噜，老鼠也挖不出篮球大的地道。周五夜里艾莉带手电守在后廊，午夜后花园一阵骚动，手电照出“真凶”：一只圆滚滚的袋熊，完全不慌不忙，反而像怪她越界。袋熊非常执着，无论爸爸怎么用石头木板填洞口，它每晚都回来。艾莉查了图书馆资料：袋熊是夜行动物，白天在洞里睡最多16小时，夜里挖洞进食；洞穴可长达30米、有好几个“卧室”。最后妈妈先投降：“打不过就给她起名吧——碧翠丝。”于是袋熊留下了：爸爸修了矮栅栏（袋熊照样从底下挖过去），麦克斯嘴上不承认却偷偷放胡萝卜。寒夜里艾莉趴在卧室地板上听楼下深处的鼾声——全街最响、最懒、最招人爱的秘密。有些谜你不必解开，学会与它同住一个屋檐就好。"
+},
+p2: {
+ title: "The Great Emu War",
+ text: [
+"In 1932, Australia declared war — on birds. It remains one of the strangest chapters in the nation's history, and the story is entirely true.",
+"THE INVASION — After the First World War, many Australian soldiers were given farmland in Western Australia to grow wheat. Life was already hard: prices were low, and the summers were harsh. Then, in the spring of 1932, around twenty thousand emus arrived. The enormous flightless birds were migrating inland after the breeding season, and to an emu, a paddock of ripening wheat is an all-you-can-eat restaurant. They trampled fences, gobbled crops and let rabbits pour in through the broken wire.",
+"CALLING IN THE ARMY — The desperate farmers asked the government for help, and the army agreed to send soldiers armed with machine guns. Major Meredith, who led the operation, expected the battle to be short. After all, how hard could it be to defeat a bird?",
+"Much harder than anyone imagined, as it turned out. The emus refused to fight like an army. Instead of gathering in one convenient crowd, they scattered into small groups the moment the trucks appeared. An emu can sprint at almost fifty kilometres per hour, swerving and zigzagging like a rugby player, and the soldiers' guns jammed in the dust. After more than a month, the army had used ten thousand bullets but defeated fewer than one thousand emus. The birds, one observer joked, had clearly won.",
+"Major Meredith was impressed despite himself. \"If we had a division with the bullet-carrying capacity of these birds,\" he reported, \"it would face any army in the world.\"",
+"THE PEACE — The soldiers withdrew, and the government never tried a military solution again. Instead, it built better fences and paid farmers for the crops they lost. Today the emu appears proudly on Australia's coat of arms, alongside the kangaroo — two animals which, fittingly, cannot easily walk backwards.",
+"Historians still tell the story of the Emu War with a smile, but it carries a serious lesson: nature rarely surrenders, and sometimes the wisest response to a problem is not more force, but a better fence."
+ ],
+ zh: "【中文大意】1932年，澳大利亚向鸟类“宣战”——这是国家历史上最离奇却完全真实的一章。一战后许多退伍军人在西澳获得麦田，日子本就艰难；1932年春，约两万只鸸鹋繁殖季后向内陆迁徙，把成熟的麦田当成自助餐厅：踩烂篱笆、吞吃庄稼，还让兔子从破口涌入。绝望的农民请求政府支援，军队带着机枪出动，指挥官梅雷迪思少校以为对付鸟很简单。结果远比想象的难：鸸鹋不像军队那样集结，卡车一到就散成小群；它们能以近50公里的时速像橄榄球员一样变向狂奔，机枪还在尘土里卡壳。一个多月后，军队用了一万发子弹只“击败”不到一千只鸸鹋——观察者打趣说鸟赢了。少校也不得不佩服：“若有一个师有这些鸟的耐弹力，可以对抗世界上任何军队。”军队撤退后，政府改建更好的围栏并赔偿农民损失。如今鸸鹋和袋鼠一起骄傲地站在澳大利亚国徽上——巧的是，这两种动物都不容易后退。历史学家笑着讲这个故事，但它有严肃的教训：大自然很少投降；解决问题最聪明的办法有时不是更多武力，而是一道更好的篱笆。"
+}
+};
+
+/* ---------------- ENGLISH QUESTIONS ---------------- */
+const ENG_QS = [
+// Passage 1 (8)
+{p:"p1", t:"推理", q:"Why didn't Ellie believe the animal was a possum or a rat?",
+ opts:["She had already seen the wombat","Possums don't snore and rats don't dig huge tunnels","Dad and Max were always wrong","The library book told her so"], a:1,
+ ex:"第一段最后一句：possums 不会打呼噜、老鼠挖不出篮球大的洞——艾莉是根据证据推理的。A 错在她当时还没见到袋熊。"},
+{p:"p1", t:"词义", q:"“A commotion erupted in the garden.” The word “commotion” means:",
+ opts:["a sudden noisy disturbance","a bright light","a cold wind","a bad smell"], a:0,
+ ex:"commotion = 骚动、喧闹（本周词表词）。后文的 scraping（刮擦）、shuffling（窸窣）、像小坦克倒车的声音都是提示。"},
+{p:"p1", t:"技巧手法", q:"“…a sound like a small tank reversing through the lettuce.” Why does the author compare the wombat to a tank?",
+ opts:["Because wombats are made of metal","To show the wombat moves in a heavy, unstoppable, noisy way","To show the wombat is dangerous to people","Because the story happens during a war"], a:1,
+ ex:"明喻（simile）。坦克 = 沉重、结实、挡不住、声音大——一个比喻同时传达了袋熊的体型、力量和幽默感。问“为什么这样比”就是问这个比喻传递了什么特点。"},
+{p:"p1", t:"细节", q:"According to the passage, which fact about wombats is TRUE?",
+ opts:["They sleep about six hours a day","Their burrows can be thirty metres long","They are most active in the morning","They eat mainly insects"], a:1,
+ ex:"第六段：burrows can be thirty metres long, with several bedrooms。它们每天睡“up to sixteen hours”（不是6小时），是 nocturnal（夜行，白天睡觉）。"},
+{p:"p1", t:"词义", q:"The wombat was “persistent”. This means it:",
+ opts:["was easily frightened away","kept coming back and would not give up","grew bigger every night","was angry at the family"], a:1,
+ ex:"persistent = 坚持不懈的（本周词表词）。证据：no matter how many times Dad filled in the burrow entrance（无论爸爸填多少次洞口它都回来）。"},
+{p:"p1", t:"推理", q:"What does Max's behaviour at the end tell us about him?",
+ opts:["He still hates the wombat","He secretly likes Beatrice but doesn't want to admit it","He is scared of the dark","He wants the carrots for himself"], a:1,
+ ex:"人物推断题。麦克斯偷偷放胡萝卜（喜欢），却在学校说是艾莉放的（嘴硬不承认）。行为和言语的矛盾正是作者刻画人物的方式——answer 藏在“做了什么”而不是“说了什么”。"},
+{p:"p1", t:"排序", q:"Put these events in the correct order: 1. Mum names the wombat  2. Ellie waits on the veranda with a torch  3. Dad builds a low fence  4. Ellie hears snoring under the floorboards",
+ opts:["4, 2, 1, 3","2, 4, 1, 3","4, 1, 2, 3","2, 1, 4, 3"], a:0,
+ ex:"时间线：先是听到鼾声起疑（4）→ 周五夜带手电蹲守（2）→ 妈妈投降起名（1）→ 爸爸修栅栏（3）。先发生的是“长期听到鼾声”，蹲守是为了查明原因。"},
+{p:"p1", t:"主旨", q:"What is the main message of the final paragraph?",
+ opts:["Mysteries must always be solved completely","Wild animals should be returned to the bush","Sometimes you learn to live happily with things you can't control","Never trust your brother"], a:2,
+ ex:"主旨题。最后一段：最好的谜有时不必解开，“you just learn to share your house with them”——学会共处。全文的幽默和温情都指向这一句。"},
+// Passage 2 (7)
+{p:"p2", t:"细节", q:"Why did about twenty thousand emus arrive at the farms in 1932?",
+ opts:["Soldiers brought them from the war","They were migrating inland after the breeding season","Farmers imported them to eat rabbits","A drought pushed them out of the cities"], a:1,
+ ex:"第二段：The enormous flightless birds were migrating inland after the breeding season（繁殖季后向内陆迁徙），碰上了成熟的麦田。"},
+{p:"p2", t:"推理", q:"Why was it so difficult for the soldiers to defeat the emus?",
+ opts:["The emus attacked the soldiers' trucks","The emus scattered into small groups and ran fast, and the guns jammed","The farmers refused to help the army","The emus hid inside the wheat silos"], a:1,
+ ex:"第四段给了三个原因：鸸鹋一见卡车就散成小群、能以近50km/h变向狂奔、机枪在尘土中卡壳。考试爱考“多因归纳”——正确选项往往把几个原因合在一起说。"},
+{p:"p2", t:"数字细节", q:"After more than a month, the army had used about ______ bullets and defeated fewer than ______ emus.",
+ opts:["1,000 … 10,000","10,000 … 1,000","20,000 … 50","50 … 20,000"], a:1,
+ ex:"第四段：ten thousand bullets（一万发子弹）对 fewer than one thousand emus（不到一千只）。数字细节题回原文核对，千万别凭印象——两个数字正好容易记反。"},
+{p:"p2", t:"推理", q:"Major Meredith's comment about the emus shows that he:",
+ opts:["was angry and wanted more bullets","respected how tough the birds were","thought the war had been easy","planned to train emus as soldiers"], a:1,
+ ex:"“若有一个师有这些鸟的耐弹力，可以对抗世界上任何军队”——这是败军之将对对手的佩服（impressed despite himself，不由自主地佩服）。语气题看说话人的态度词。"},
+{p:"p2", t:"细节", q:"How did the government finally deal with the emu problem?",
+ opts:["It sent more soldiers with better guns","It moved all the farmers to the city","It built better fences and paid farmers for lost crops","It declared emus a protected species"], a:2,
+ ex:"倒数第二段：built better fences and paid farmers for the crops they lost——放弃武力，改用围栏和赔偿。"},
+{p:"p2", t:"技巧手法", q:"The author calls a paddock of wheat “an all-you-can-eat restaurant” for emus. This is an example of:",
+ opts:["a metaphor, making the scene vivid and funny","a simile, comparing two birds","exaggeration about how much farmers ate","a scientific fact about emu diets"], a:0,
+ ex:"metaphor（暗喻）：直接说麦田“是”自助餐厅，没有用 like/as。和明喻的区别就在有没有比较词——这个考点每周都会出现。"},
+{p:"p2", t:"主旨", q:"What lesson does the author draw from the Emu War?",
+ opts:["Australia should have used more force","Nature rarely surrenders — a clever solution beats a strong one","Emus are the smartest animals in Australia","History is full of mistakes that don't matter"], a:1,
+ ex:"最后一段原文：nature rarely surrenders, and sometimes the wisest response is not more force, but a better fence——用巧办法不用蛮力。主旨题答案常在末段总结句。"}
+];
+
+/* ---------------- VOCABULARY ---------------- */
+const VOCAB = [
+{w:"burrow", ipa:"/ˈbʌrəʊ/", pos:"n./v.", cn:"地洞；挖洞", def:"a hole or tunnel dug by an animal as a home", eg:"The rabbit disappeared into its burrow.", egcn:"兔子钻进了地洞。"},
+{w:"nocturnal", ipa:"/nɒkˈtɜːnl/", pos:"adj.", cn:"夜行的", def:"active at night and asleep during the day", eg:"Owls are nocturnal hunters.", egcn:"猫头鹰是夜行猎手。"},
+{w:"persistent", ipa:"/pəˈsɪstənt/", pos:"adj.", cn:"坚持不懈的", def:"continuing to do something and refusing to give up", eg:"The persistent knocking finally woke him.", egcn:"持续不断的敲门声终于把他吵醒了。"},
+{w:"commotion", ipa:"/kəˈməʊʃn/", pos:"n.", cn:"骚动；喧闹", def:"a sudden, noisy disturbance", eg:"There was a commotion when the goat got into the classroom.", egcn:"山羊闯进教室时引起一阵骚动。"},
+{w:"suspicion", ipa:"/səˈspɪʃn/", pos:"n.", cn:"怀疑", def:"a feeling that something is wrong or someone cannot be trusted", eg:"She eyed the empty biscuit tin with suspicion.", egcn:"她怀疑地盯着空饼干盒。"},
+{w:"drowsy", ipa:"/ˈdraʊzi/", pos:"adj.", cn:"昏昏欲睡的", def:"sleepy and slow", eg:"The warm afternoon made everyone drowsy.", egcn:"温暖的午后让大家昏昏欲睡。"},
+{w:"declare", ipa:"/dɪˈkleə/", pos:"v.", cn:"宣布；声明", def:"to announce something clearly and firmly", eg:"The judges declared her the winner.", egcn:"评委宣布她获胜。"},
+{w:"harsh", ipa:"/hɑːʃ/", pos:"adj.", cn:"严酷的", def:"unpleasantly rough, severe or cruel", eg:"Few plants survive the harsh desert summer.", egcn:"很少有植物能熬过严酷的沙漠夏天。"},
+{w:"desperate", ipa:"/ˈdespərət/", pos:"adj.", cn:"绝望的；孤注一掷的", def:"willing to try anything because the situation is so bad", eg:"The desperate farmers asked the army for help.", egcn:"绝望的农民向军队求助。"},
+{w:"scatter", ipa:"/ˈskætə/", pos:"v.", cn:"四散；散开", def:"to move quickly in different directions", eg:"The pigeons scattered when the dog barked.", egcn:"狗一叫，鸽子四散而飞。"},
+{w:"swerve", ipa:"/swɜːv/", pos:"v.", cn:"急转弯；突然转向", def:"to change direction suddenly", eg:"The cyclist swerved to avoid the pothole.", egcn:"骑车人急转弯躲开坑洞。"},
+{w:"withdraw", ipa:"/wɪðˈdrɔː/", pos:"v.", cn:"撤退；撤回", def:"to move back or leave a place", eg:"The army withdrew from the field.", egcn:"军队从战场撤退。"},
+{w:"surrender", ipa:"/səˈrendə/", pos:"v.", cn:"投降；放弃", def:"to stop fighting and give up", eg:"The castle finally surrendered after a long siege.", egcn:"长期围困后，城堡终于投降。"},
+{w:"trespass", ipa:"/ˈtrespəs/", pos:"v.", cn:"擅自闯入", def:"to enter someone's land without permission", eg:"The sign warned people not to trespass.", egcn:"告示牌警告人们不得擅入。"},
+{w:"beloved", ipa:"/bɪˈlʌvɪd/", pos:"adj.", cn:"深受喜爱的", def:"loved very much", eg:"The beloved old dog slept by the fire.", egcn:"那条深受喜爱的老狗睡在炉火旁。"}
+];
+
+const VOCAB_QS = [
+{t:"词汇", q:"Which word means “active at night and asleep during the day”?",
+ opts:["drowsy","nocturnal","beloved","desperate"], a:1,
+ ex:"nocturnal /nɒkˈtɜːnl/ 夜行的。词根 noct- = 夜（法语 bonne nuit 的 nuit 同源）。drowsy 是困倦的，不是夜行的。"},
+{t:"词汇", q:"“To change direction suddenly” — which word matches?",
+ opts:["scatter","withdraw","swerve","trespass"], a:2,
+ ex:"swerve /swɜːv/ 急转弯。scatter 是（一群）四散，swerve 是（单个）急变向——文中鸸鹋两个动作都有，注意区分。"},
+{t:"词汇", q:"The exhausted army finally decided to ______ from the battlefield.",
+ opts:["withdraw","declare","burrow","scatter"], a:0,
+ ex:"withdraw = 撤退。with-（向后）+ draw（拉）→ 往回拉。declare 是宣布，语义不通。"},
+{t:"词汇", q:"Which word means “a sudden, noisy disturbance”?",
+ opts:["suspicion","commotion","burrow","surrender"], a:1,
+ ex:"commotion /kəˈməʊʃn/ 骚动。co-（一起）+ motion（动）→ 全都动起来 = 乱成一团。"},
+{t:"词汇", q:"After three days without food, the ______ fox crept into the village.",
+ opts:["beloved","drowsy","desperate","nocturnal"], a:2,
+ ex:"desperate = 绝望的、豁出去的——三天没吃东西才敢进村，正是“铤而走险”。drowsy（困）和语境不符。"},
+{t:"词汇", q:"“To enter someone's land without permission” — which word matches?",
+ opts:["trespass","swerve","withdraw","declare"], a:0,
+ ex:"trespass /ˈtrespəs/ 擅自闯入。故事里袋熊看艾莉的眼神就像“她才是 trespassing 的那个”——幽默的反转。"},
+{t:"词汇", q:"The librarian eyed the giggling boys with ______.",
+ opts:["commotion","suspicion","surrender","burrow"], a:1,
+ ex:"with suspicion = 怀疑地。eye sb with suspicion 是高频搭配。commotion 是骚动本身，不能“用骚动看人”。"},
+{t:"词汇", q:"Grandpa grew ______ by the fire and soon began to snore.",
+ opts:["drowsy","harsh","persistent","desperate"], a:0,
+ ex:"drowsy = 昏昏欲睡。grow/become/feel drowsy 常见搭配；后文 snore（打呼噜）是提示。"},
+{t:"词汇", q:"Which word is the OPPOSITE of “give up easily”?",
+ opts:["desperate","drowsy","persistent","beloved"], a:2,
+ ex:"persistent = 坚持不懈 = 不轻易放弃。反义思考是考试常见出题法：题干给反面，选项找对立。"},
+{t:"词汇", q:"The mayor stood on the steps to ______ the fair officially open.",
+ opts:["surrender","declare","trespass","scatter"], a:1,
+ ex:"declare ... open = 宣布……开幕（固定句式）。国徽、宣战（declare war）、宣布获胜都用 declare。"}
+];
+
+/* ---------------- WRITING ---------------- */
+const WRITING = {
+ title: "The Suitcase on Seat 12",
+ timeMin: 25,
+ prompt: "Continue this story:\n\n“The last train home was completely empty — except for a small brown suitcase sitting upright on seat 12. There was no name tag. There was no owner. And then, very softly, it began to tick.”\n\nWrite what happens next. (Aim for at least 150 words.)",
+ checklist: [
+  "接续开头的悬念：先写“我”的反应（身体反应比 I was scared 高级）",
+  "至少 3 个自然段，节奏有快有慢（紧张处用短句！）",
+  "用上至少 3 个本周词表词（如 suspicion, cautiously 上周词也行, commotion...）",
+  "至少一处明喻或暗喻",
+  "结尾要么解开悬念、要么留一个更大的悬念——不要写 “then I woke up”！"
+ ],
+ model: {
+  paras: [
+"<b>Tick. Tick. Tick.</b> I froze halfway down the carriage, one hand still gripping the cold metal pole.",
+"Every sensible part of my brain said: <b>get off at the next station and tell the guard.</b> But the train rattled on through the dark, and the next station was eleven minutes away, and the suitcase sat there ticking like a small, patient heart.",
+"I edged closer, seat by seat. Up close, the case was older than it had looked — the leather scuffed, the corners soft with wear. A luggage label hung from the handle, and although the ink had faded, I could just make out three words: <b>RETURN TO SENDER.</b>",
+"The ticking stopped.",
+"<b>The silence was somehow worse.</b> I held my breath. Then, with a click as gentle as a knuckle cracking, the two brass latches sprang open all by themselves, and the lid lifted the width of a finger.",
+"Golden light leaked out through the gap. Not torchlight — something warmer, softer, like the last minute of a summer evening. And from inside, muffled but unmistakable, came a sound I knew better than my own voice: my grandmother's laugh. <b>My grandmother, who died two years ago.</b>",
+"The train slowed. The doors sighed open at a station whose name I had never seen on any map: <b>REMEMBRANCE.</b>",
+"I looked at the empty platform. I looked at the suitcase, glowing gently now like a lantern. Then I picked it up — it weighed nothing at all — and stepped off the train.",
+"Somewhere behind me, the doors closed, and the last train home went on without me. I wasn't afraid any more. Some deliveries, I decided, you have to make yourself."
+  ],
+  annos: [
+   ["<b>Tick. Tick. Tick.</b>", "用声音开场，三个单词各成一句——短句制造心跳般的节奏，瞬间接住题目给的悬念"],
+   ["<b>get off at the next station and tell the guard</b>", "写出“理智的声音”再违背它——内心冲突让人物真实，也解释了为什么他不逃跑（堵住读者的疑问）"],
+   ["<b>RETURN TO SENDER.</b>", "细节线索推动情节：不直接解释箱子是什么，而是给读者一条会“回收”的伏笔"],
+   ["<b>The silence was somehow worse.</b>", "反直觉的心理描写：滴答声停了反而更可怕——一句话把紧张感翻倍，这是高手常用的“反转感官”"],
+   ["<b>My grandmother, who died two years ago.</b>", "全文最重的一句放在段尾单独爆出——重要信息放句末/段末，冲击力最大（end-focus 原则）"],
+   ["<b>REMEMBRANCE.</b>", "站名一语双关（纪念/回忆），把“鬼故事”转向温情——立意的高度决定作文的档次"],
+   ["<b>Some deliveries, I decided, you have to make yourself.</b>", "结尾句式短而有力，既收束情节又点题，留有余韵——比“这是一个梦”高级一百倍"]
+  ],
+  zhNote: "【给妈妈的评分指引】四维各 0–5 分：①结构（是否接住开头悬念/节奏是否有张弛/结尾是否有力）②词汇（≥3 个词表词，杜绝 scared/nice/very）③句式（短句造紧张、长句造舒缓，是否会切换）④内容（悬念的“解法”是否有新意——写炸弹的 3 分封顶，写出人情味或反转的给 5 分）。流程照旧：写→评分→读范文划“我没想到的表达”→重写。这周重点观察：孩子会不会用短句制造紧张感。"
+ }
+};
+
+/* ---------------- MATHS SET 2 (35 questions) ---------------- */
+const MATHS_QS = [
+{t:"位值", q:"In the number 8,306, what is the value of the digit 3?",
+ opts:["3","30","300","3,000"], a:2,
+ ex:"3 在百位 → 3×100 = 300。注意 0 占了十位——0 也是合法数字，别让它干扰位值判断。"},
+{t:"位值", q:"Which number is “six thousand and forty-two” written in digits?",
+ opts:["6,420","6,042","642","60,042"], a:1,
+ ex:"six thousand（6000）+ forty-two（42）= 6,042。没有 hundreds，百位补 0。英文数字听写是私校考试常客：and 后面直接是十位个位。"},
+{t:"估算", q:"Round 4,449 to the nearest thousand.",
+ opts:["4,000","4,400","4,500","5,000"], a:0,
+ ex:"看百位：4 < 5，向下舍 → 4,000。⚠️ 陷阱：不能“连环四舍五入”（4449→4450→4500→5000 是错的！）只看紧挨着的那一位。"},
+{t:"组数", q:"Using the digits 1, 4 and 9 once each, what is the SMALLEST 3-digit EVEN number you can make?",
+ opts:["149","194","914","419"], a:1,
+ ex:"⚠️ 双条件陷阱（Lucas 专项）：要“最小”又要“偶数”。偶数 → 个位必须是 4（1、9 都是奇数）。剩下 1、9 放前两位，要最小 → 19。答案 194。先满足硬条件（偶数），再优化（最小）。"},
+{t:"进位", q:"What number is 100 more than 7,950?",
+ opts:["7,960","8,050","8,950","7,850"], a:1,
+ ex:"7,950 + 100 = 8,050。百位 9+1=10 进到千位。加 100 只动百位及以上，个位十位不变。"},
+{t:"加法", q:"438 + 495 = ?",
+ opts:["923","933","833","943"], a:1,
+ ex:"个位 8+5=13 写3进1；十位 3+9+1=13 写3进1；百位 4+4+1=9 → 933。或巧算：495 接近 500，438+500=938，多加了 5，938−5=933。"},
+{t:"退位减法", q:"600 − 234 = ?",
+ opts:["366","376","466","364"], a:0,
+ ex:"整百减法巧算：600−234 = 599−233（各减1，避免连环借位）= 366。或竖式连借。这个“同时减1”技巧要教给孩子。"},
+{t:"两步应用", q:"A baker makes 96 muffins. He sells 58 in the morning and 27 in the afternoon. How many are left?",
+ opts:["11","21","38","69"], a:0,
+ ex:"两步：96−58=38，38−27=11。或先合计卖出 58+27=85，96−85=11。两种路径都对——让孩子说出自己用了哪种。"},
+{t:"巧算", q:"25 + 38 + 75 + 62 = ?",
+ opts:["190","200","210","195"], a:1,
+ ex:"凑整配对：25+75=100，38+62=100 → 200。看到一串加法先找“好朋友数”（凑成整十整百的对子），不要从左往右硬算。"},
+{t:"乘法", q:"7 × 9 = ?",
+ opts:["56","63","72","54"], a:1,
+ ex:"七九六十三。手指技巧或口诀都行，但最终要“脱口而出”。"},
+{t:"乘法", q:"What is 60 × 4?",
+ opts:["24","240","2,400","64"], a:1,
+ ex:"6×4=24，再补一个 0 → 240。整十数乘法：先算“去掉0”的乘法，再把 0 补回来。"},
+{t:"除法", q:"56 ÷ 8 = ?",
+ opts:["6","7","8","9"], a:1,
+ ex:"想乘法：8×7=56 → 商 7。"},
+{t:"除法余数", q:"A rope is 50 metres long. It is cut into pieces of 6 metres. How many FULL pieces can be made?",
+ opts:["9","8","7","6"], a:1,
+ ex:"50÷6 = 8 余 2 → 完整的 8 段（剩 2 米不够一段）。⚠️ 问“完整几段”取商；如果问“至少几次运完”一类则要进一——余数题先想清楚取商还是进位。"},
+{t:"乘法应用", q:"Each ticket costs $9. A family buys 2 adult tickets and 3 child tickets (all $9 each). How much do they pay?",
+ opts:["$36","$45","$27","$54"], a:1,
+ ex:"共 2+3=5 张，5×9=45 元。先合并数量再乘，比分开算 2×9+3×9 快（但两种都对，分配律的雏形）。"},
+{t:"混合运算", q:"Which has the same value as 4 × 7?",
+ opts:["4 + 7","7 × 4","4 × 4 + 7","7 + 7 + 7"], a:1,
+ ex:"乘法交换律：4×7 = 7×4 = 28。7+7+7 只有 3 个 7（=21），差一个。交换律是快速心算的地基。"},
+{t:"分数", q:"A chocolate bar has 12 squares. Amy eats 4 squares. What fraction of the bar did she eat?",
+ opts:["4/8","1/4","1/3","4/16"], a:2,
+ ex:"4/12 化简 = 1/3（上下同除4）。选项里没有 4/12，必须化简——等值分数：分子分母同乘除一个数，大小不变。"},
+{t:"等值分数", q:"Which fraction is equal to 1/2?",
+ opts:["2/3","3/6","2/5","3/8"], a:1,
+ ex:"3/6：分子是分母的一半 → =1/2。判断和 1/2 相等：分母是分子的 2 倍即可（2/4, 3/6, 4/8...）。"},
+{t:"分数求量", q:"What is 1/3 of 27?",
+ opts:["3","9","13","24"], a:1,
+ ex:"27÷3 = 9。1/n of X = X÷n。"},
+{t:"分数比较", q:"Which is the LARGEST: 1/2, 1/3, 1/5 or 1/10 (of the same pizza)?",
+ opts:["1/10","1/5","1/3","1/2"], a:3,
+ ex:"分子相同（都是1）时，分母越小份越大 → 1/2 最大。想象披萨切的份数：切 2 份每份最大。"},
+{t:"时间", q:"“Twenty to nine” in the morning is:",
+ opts:["8:40 am","9:20 am","8:20 am","9:40 am"], a:0,
+ ex:"twenty to nine = 差 20 分钟到 9 点 = 8:40。to = 差…到，past = 过。上周考了 quarter past，这周考 to——两个必须都熟。"},
+{t:"时间推算", q:"Soccer practice starts at 4:35 pm and ends at 6:10 pm. How long is practice?",
+ opts:["1 hour 35 minutes","1 hour 45 minutes","2 hours 25 minutes","1 hour 25 minutes"], a:0,
+ ex:"拆段：4:35→5:00 是 25 分钟；5:00→6:00 是 1 小时；6:00→6:10 是 10 分钟。25+10=35 → 共 1 小时 35 分。跨小时的时长计算永远用“搭桥到整点”法。"},
+{t:"日历", q:"March has 31 days. If 1 March is a Friday, what day of the week is 15 March?",
+ opts:["Thursday","Friday","Saturday","Sunday"], a:1,
+ ex:"15−1 = 14 天 = 整两周 → 星期数不变，还是 Friday。差 7 的倍数 → 同一个星期几。"},
+{t:"时间换算", q:"How many minutes are there in 2 hours and 25 minutes?",
+ opts:["125","145","225","165"], a:1,
+ ex:"2×60=120，120+25=145 分钟。"},
+{t:"3D图形", q:"How many edges does a cube have?",
+ opts:["6","8","12","24"], a:2,
+ ex:"正方体：6 面、8 顶点、12 棱。看着骰子数：上面 4 条 + 下面 4 条 + 竖着 4 条 = 12。上周考面，这周考棱——三件套轮着考。"},
+{t:"3D图形", q:"Which 3D shape has a circular base and comes to a point at the top?",
+ opts:["cylinder","sphere","cone","triangular prism"], a:2,
+ ex:"cone = 圆锥（冰淇淋筒）。cylinder 圆柱（罐头）上下两个圆面；sphere 球；prism 棱柱。立体图形的英文名必须过关。"},
+{t:"2D图形", q:"A shape has 6 sides, all the same length. What is it called?",
+ opts:["a regular hexagon","a pentagon","an octagon","a rhombus"], a:0,
+ ex:"六条等边 → regular hexagon（正六边形，蜂巢格）。regular = 边和角都相等。hex=6, pent=5, oct=8。"},
+{t:"角度", q:"Which of these is SMALLER than a right angle?",
+ opts:["the corner of a book","a quarter turn","the hands of a clock at 3:00","the tip of a slice of pizza"], a:3,
+ ex:"直角 = 90°（书角、3:00 的指针、四分之一转都是直角）。披萨尖角明显小于 90° → acute angle（锐角）。用“书角”当随身量角器。"},
+{t:"周长", q:"A square has sides of 8 cm. What is its perimeter?",
+ opts:["16 cm","24 cm","32 cm","64 cm"], a:2,
+ ex:"正方形周长 = 8×4 = 32 cm。选 64 的算成了面积（8×8）——周长是“绕一圈的长度”。"},
+{t:"面积", q:"A rectangle is drawn on grid paper. It covers 5 squares across and 3 squares down. How many grid squares does it cover in total?",
+ opts:["8","15","16","30"], a:1,
+ ex:"5×3 = 15 格。这就是面积的本质：数满格子数 = 长×宽。选 8 的算成了 5+3。"},
+{t:"数据", q:"In a tally chart, the mark “正” style group ‘ HHT | | ’ (a group of five and two singles) stands for:",
+ opts:["5","6","7","52"], a:2,
+ ex:"tally marks：一捆（4竖+1横杠）= 5，再加 2 根 = 7。澳洲学校用“栅栏式”计数（HHT 表示五根一捆），数据题第一步是把 tally 换成数字。"},
+{t:"规律", q:"What is the next number: 2, 6, 18, 54, ___ ?",
+ opts:["108","162","148","112"], a:1,
+ ex:"每次 ×3：54×3 = 162。相邻差是 4, 12, 36——差不恒定且成倍增长 → 一定是乘法规律。"},
+{t:"规律", q:"What number is missing: 100, 91, 82, ___, 64, 55?",
+ opts:["73","74","72","71"], a:0,
+ ex:"每次 −9：82−9 = 73（验证：73−9=64 ✓）。递减规律先算相邻差；−9 还可以看成“−10 再 +1”，所以十位减1个位加1：100→91→82→73→64，数字很有节奏感。"},
+{t:"谜语", q:"I am a 2-digit number. My tens digit is double my ones digit. The sum of my digits is 9. What number am I?",
+ opts:["36","63","81","44"], a:1,
+ ex:"排除法（Carlos 专项）：十位 = 个位×2。检验：36 → 3 是 6 的两倍？不是（反了）。63 → 6 = 3×2 ✓，6+3=9 ✓。⚠️ “tens digit is double the ones digit”方向别读反——36 和 63 就是为这个陷阱准备的。"},
+{t:"倒推", q:"Jack thinks of a number. He halves it, then subtracts 3. The answer is 7. What was Jack's number?",
+ opts:["20","14","8","17"], a:0,
+ ex:"倒推：7 先“+3”→ 10，再“×2”→ 20。验证：20÷2=10, 10−3=7 ✓。反运算顺序也要反着来：最后做的先还原。"},
+{t:"逻辑", q:"Five children are in a queue. Amy is directly behind Ben. Ben is 3rd in the queue. Cara is last. Where is Amy?",
+ opts:["2nd","3rd","4th","5th"], a:2,
+ ex:"压轴逻辑：Ben 第3，Amy 紧跟在 Ben 后面 → 第4。Cara 第5（last）不冲突。画 5 个格子把人填进去——位置题一定要画图，不要在脑子里摆。"}
+];
+return {PASSAGES, ENG_QS, VOCAB, VOCAB_QS, WRITING, MATHS_QS};})();
+WEEKS[3] = (function(){
+const WEEK = 3;
+
+/* ---------------- PASSAGES ---------------- */
+const PASSAGES = {
+p1: {
+ title: "The Girl Who Collected Sounds",
+ text: [
+"Most collectors keep stamps, or shells, or football cards. Nina collected sounds.",
+"It began the winter her family moved to the city, when Nina was given her grandfather's old tape recorder — a heavy silver box with a red button and a leather strap. \"It still works,\" Grandpa said, pressing it into her hands. \"Fill it with things worth keeping.\"",
+"At first she recorded ordinary treasures: rain drumming on the tin roof of the bus shelter, the squeak-squeak-squeak of her neighbour's clothesline, the faint rustle of pigeons taking off all at once in the square. She labelled each cassette in careful capital letters and stacked them like bricks of gold under her bed.",
+"Her brother thought the hobby was ridiculous. \"Sounds are free,\" he scoffed. \"They're everywhere. You can't collect what belongs to everyone.\"",
+"\"That's exactly why,\" said Nina, though she couldn't quite explain what she meant.",
+"Then, in spring, the city announced that the old railway clock tower would be demolished to make way for apartments. Nobody protested. The tower was crumbling, the clock had grown unreliable, and hardly anyone looked up at it any more. But the clock still chimed every evening at six — a deep, cracked, golden BONG that rolled down the high street like a slow wave.",
+"On the tower's final evening, Nina stood beneath it with her recorder held high, the red button pressed down, her arm aching. Six o'clock came. The old clock gathered itself and chimed for the last time — six unhurried notes, each one a little softer than the last, until the sixth hung shimmering in the cold air and slowly dissolved into the sound of traffic.",
+"Years later — long after the apartments went up, long after the tape recorder finally broke — the city built a small museum about the old neighbourhood. In the corner of the main room there is a listening station with a pair of worn headphones. Visitors who put them on hear a recording made by a twelve-year-old girl: six deep, cracked, golden notes, and afterwards, very faintly, a small voice whispering, \"Got it.\"",
+"The label on the exhibit reads: Final chime of the Kingsway clock tower — donated by Nina Alvarez, who understood that some things can only be kept by giving them away."
+ ],
+ zh: "【中文大意】别人收集邮票、贝壳、球星卡，妮娜收集声音。那年冬天全家搬进城里，外公把自己的旧磁带录音机交给她：“还能用，把值得保存的东西装进去。”她先录了些平凡的宝贝：雨点敲公交亭铁皮顶、邻居晾衣绳的吱呀声、广场鸽群齐飞的翅膀声，磁带工整地标好签、像金砖一样堆在床下。哥哥嘲笑她：“声音是免费的，属于所有人，没法收藏。”妮娜回答：“正因为这样才要收。”春天，市政府宣布拆除老火车站钟楼建公寓——钟楼摇摇欲坠、时钟走时不准，没人抗议。但钟每晚六点仍会敲响，深沉、沙哑、金子般的声音像缓慢的波浪滚过大街。钟楼的最后一晚，妮娜举着录音机站在楼下，手臂发酸。六点整，老钟最后一次敲响——六记从容的钟声一记轻过一记，第六记在冷空气里颤动、慢慢溶进车流声。多年后，公寓早已建起、录音机也早已用坏，城市建了一座关于老街区的小博物馆。主展厅角落的试听台里，游客戴上磨旧的耳机能听到一个12岁女孩的录音：六记深沉沙哑的金色钟声，随后是极轻的一句“录到了。”展签写着：金斯威钟楼的最后钟声——妮娜·阿尔瓦雷斯捐赠。她明白：有些东西，只有送出去才能真正留住。"
+},
+p2: {
+ title: "Antarctica: The Frozen Desert",
+ text: [
+"When you hear the word \"desert\", you probably picture burning sand dunes and camels. But the largest desert on Earth is not hot at all. It is Antarctica — and it is a desert of ice.",
+"WHAT MAKES A DESERT? — A desert is not defined by heat, but by dryness. Any place that receives very little rain or snow each year counts as a desert. The inner regions of Antarctica receive less precipitation than the Sahara. The snow that does fall almost never melts; instead, it is pressed down over thousands of years into a sheet of ice that is, in places, nearly five kilometres thick. Almost ninety percent of all the ice on Earth is locked up in this single frozen continent.",
+"THE HARSHEST PLACE ON EARTH — Antarctica is the coldest, windiest and driest continent. The lowest temperature ever recorded on Earth, minus 89 degrees Celsius, was measured at a Russian research station there in 1983. Winds can scream across the ice at over 300 kilometres per hour. In winter, the sun does not rise for months, leaving the continent in continuous darkness.",
+"LIFE FINDS A WAY — Astonishingly, life survives. Emperor penguins huddle together in their thousands through the winter darkness, taking turns to stand on the freezing outer edge of the group so that no single bird bears the cold for too long. Tiny creatures called tardigrades can survive being almost completely frozen solid. Under the ice, the ocean teems with krill — small shrimp-like animals that feed the whales, seals and penguins above.",
+"A CONTINENT FOR SCIENCE — No country owns Antarctica. Since 1959, an agreement called the Antarctic Treaty has set the continent aside for peace and science. Today, scientists from dozens of nations live in research stations there, drilling deep cylinders of ancient ice called ice cores. Each core is like a frozen diary: the air bubbles trapped inside record what Earth's atmosphere was like hundreds of thousands of years ago.",
+"Antarctica may look empty, but to a scientist it is the most valuable library on the planet — one whose pages are made of ice, and whose story is still being written."
+ ],
+ zh: "【中文大意】提到“沙漠”你可能想到滚烫的沙丘和骆驼，但地球上最大的沙漠一点也不热——是南极洲，一片冰的沙漠。沙漠的定义不在于热，而在于干燥：年降水极少的地方都算沙漠，南极内陆的降水比撒哈拉还少。落下的雪几乎不融化，被千万年压成冰盖，最厚处近5公里；地球上近90%的冰都锁在这一块大陆上。南极是最冷、风最大、最干燥的大陆：1983年俄罗斯科考站录得地球最低温零下89℃；风速可超每小时300公里；冬季太阳数月不升起，大陆陷入连续黑暗。但生命依然顽强：帝企鹅成千上万只挤在一起过冬，轮流站到最冷的外圈，不让任何一只长时间受冻；水熊虫几乎冻成固体也能存活；冰下海洋里磷虾成群，喂养着鲸、海豹和企鹅。南极不属于任何国家：1959年《南极条约》把这块大陆留给和平与科学。各国科学家在科考站钻取“冰芯”——像冰冻的日记，冰里的气泡记录着几十万年前地球大气的样子。南极看似空无一物，对科学家却是地球上最珍贵的图书馆——书页由冰做成，故事仍在书写。"
+}
+};
+
+/* ---------------- ENGLISH QUESTIONS ---------------- */
+const ENG_QS = [
+// P1 (8)
+{p:"p1", t:"细节", q:"Where did Nina get her tape recorder?",
+ opts:["She bought it at the city market","Her grandfather gave it to her","She found it in the old clock tower","Her brother lent it to her"], a:1,
+ ex:"第二段：外公把录音机 pressed it into her hands（塞到她手里）并说 “Fill it with things worth keeping”。"},
+{p:"p1", t:"词义", q:"“…the faint rustle of pigeons taking off…” — “faint” means:",
+ opts:["very loud","not clear or strong; slight","frightening","colourful"], a:1,
+ ex:"faint = 微弱的（本周词表词）。rustle（窸窣声）本来就轻，一群鸽子起飞的翅膀声是“轻微的沙沙声”。"},
+{p:"p1", t:"推理", q:"Her brother said, “You can't collect what belongs to everyone.” Nina answered, “That's exactly why.” What did Nina most likely mean?",
+ opts:["She wanted to sell the sounds and become rich","Sounds that belong to everyone disappear unless someone saves them","She planned to give the recorder back","She collected sounds to annoy her brother"], a:1,
+ ex:"深层推理题。声音属于所有人、却没有人保存，所以会消失——这正是要收集它们的理由。结尾的钟声故事印证了这个想法。这类题要用全文的走向验证选项。"},
+{p:"p1", t:"细节", q:"Why did nobody protest when the clock tower was to be demolished?",
+ opts:["The tower was crumbling and the clock was unreliable","The city promised to build a new tower","People hated the sound of the chimes","Nina asked them not to protest"], a:0,
+ ex:"第六段：The tower was crumbling, the clock had grown unreliable, and hardly anyone looked up at it any more——三个理由并列。"},
+{p:"p1", t:"技巧手法", q:"“…a deep, cracked, golden BONG that rolled down the high street like a slow wave.” Which TWO techniques does the author use here?",
+ opts:["onomatopoeia (sound word) and simile","metaphor and rhyme","alliteration and exaggeration","personification and dialogue"], a:0,
+ ex:"BONG 是拟声词（onomatopoeia），“like a slow wave” 是明喻（simile）。一句话叠加两种手法让钟声既听得见又看得见——写作时可以模仿这种“声音+画面”组合。"},
+{p:"p1", t:"细节", q:"What can visitors hear at the museum's listening station?",
+ opts:["Nina's grandfather explaining the recorder","the sound of trains at the old railway","the tower's final six chimes and a girl whispering “Got it.”","modern traffic recorded in the same street"], a:2,
+ ex:"倒数第二段：six deep, cracked, golden notes, and afterwards... a small voice whispering, “Got it.” 那声 “Got it” 是全文最动人的细节——录音里留下了收藏者自己。"},
+{p:"p1", t:"主旨", q:"The exhibit label says Nina “understood that some things can only be kept by giving them away.” What does this mean?",
+ opts:["Selling your collection makes it more valuable","Sharing something with everyone is sometimes the best way to preserve it","Museums should pay children for donations","Keeping secrets is impossible in a city"], a:1,
+ ex:"主旨句解读：她把最珍贵的录音捐给博物馆，钟声因此被所有人听到、永远留存——独自藏在床下反而会随磁带损坏而消失。“给出去才留得住”呼应她对哥哥说的话，首尾闭环。"},
+{p:"p1", t:"排序", q:"Which of these happened LAST in the story's timeline?",
+ opts:["The tape recorder broke","Nina recorded the clashing final chime","The museum opened its listening station","The family moved to the city"], a:2,
+ ex:"时间线：搬家 → 录钟声 → 录音机用坏（long after...finally broke）→ 博物馆开放（Years later 段落里最后发生的事）。抓住 “Years later / long after” 这些时间路标。"},
+// P2 (7)
+{p:"p2", t:"细节", q:"According to the text, what actually makes a place a desert?",
+ opts:["high temperatures all year","very little rain or snow","large amounts of sand","having no people"], a:1,
+ ex:"第二段开头：A desert is not defined by heat, but by dryness——降水极少才是定义。这题考“打破常识的定义”，答案必须来自原文而不是生活印象。"},
+{p:"p2", t:"数字细节", q:"How much of Earth's ice is locked up in Antarctica?",
+ opts:["about half","almost 90 percent","exactly 50 percent","about 9 percent"], a:1,
+ ex:"第二段末：Almost ninety percent of all the ice on Earth。90% 和 9% 就差一个字——数字题回原文逐字核对。"},
+{p:"p2", t:"细节", q:"How do emperor penguins survive the winter cold?",
+ opts:["They fly to warmer places","They sleep under the ice","They huddle together and take turns on the cold outer edge","They grow thicker feathers each night"], a:2,
+ ex:"第四段：huddle together... taking turns to stand on the freezing outer edge——挤团取暖+轮岗制，没有一只鸟长时间挨冻。注意企鹅不会飞，A 直接排除。"},
+{p:"p2", t:"词义", q:"“…the ocean teems with krill.” — “teems with” means:",
+ opts:["is completely empty of","is full of large numbers of","is slowly freezing with","is being cleaned by"], a:1,
+ ex:"teem with = 充满、到处都是。下文说磷虾喂养鲸、海豹、企鹅——量一定极大。生词不慌：用前后文的逻辑推。"},
+{p:"p2", t:"推理", q:"Why does the author call an ice core “a frozen diary”?",
+ opts:["Scientists write notes on the ice","The trapped air bubbles record what the atmosphere was like long ago","The ice is shaped like a book","Penguins leave footprints in the cores"], a:1,
+ ex:"暗喻解读：日记记录过去的日子；冰芯气泡记录几十万年前的大气。B 正是原文的下一句解释。比喻题的答案 = 本体和喻体的共同点。"},
+{p:"p2", t:"篇章结构", q:"What is the purpose of the section “A CONTINENT FOR SCIENCE”?",
+ opts:["to describe Antarctic animals","to explain how nations share Antarctica peacefully for research","to warn readers not to visit Antarctica","to explain what makes a desert"], a:1,
+ ex:"该节讲《南极条约》与各国科考——和平与科学共享。A 是上一节内容，D 是第二节内容。结构题：每节只答“本节”的事。"},
+{p:"p2", t:"主旨", q:"The author ends by calling Antarctica “the most valuable library on the planet”. Why?",
+ opts:["It has the world's largest book collection","Its ice holds records of Earth's past that scientists can read","Libraries are always cold and quiet","Scientists store their books in research stations"], a:1,
+ ex:"又一个暗喻：图书馆藏着知识，南极的冰藏着地球历史（冰芯=书页）。结尾比喻常常是全文主旨的浓缩——读到比喻问一句“它俩共同点是什么”。"}
+];
+
+/* ---------------- VOCABULARY ---------------- */
+const VOCAB = [
+{w:"faint", ipa:"/feɪnt/", pos:"adj.", cn:"微弱的；模糊的", def:"not clear or strong; slight", eg:"They heard a faint knock at the door.", egcn:"他们听到一声微弱的敲门声。"},
+{w:"rustle", ipa:"/ˈrʌsl/", pos:"n./v.", cn:"沙沙声；发出沙沙声", def:"a soft, dry sound like leaves moving", eg:"The rustle of paper gave away her hiding place.", egcn:"纸张的沙沙声暴露了她的藏身处。"},
+{w:"demolish", ipa:"/dɪˈmɒlɪʃ/", pos:"v.", cn:"拆除；摧毁", def:"to knock down a building completely", eg:"The old cinema was demolished last year.", egcn:"那座老电影院去年被拆除了。"},
+{w:"unreliable", ipa:"/ˌʌnrɪˈlaɪəbl/", pos:"adj.", cn:"不可靠的", def:"not able to be trusted or depended on", eg:"The weather forecast is often unreliable.", egcn:"天气预报常常不可靠。"},
+{w:"dissolve", ipa:"/dɪˈzɒlv/", pos:"v.", cn:"溶解；消散", def:"to disappear gradually; to mix into a liquid", eg:"The sugar dissolved in the warm tea.", egcn:"糖在热茶里溶解了。"},
+{w:"donate", ipa:"/dəʊˈneɪt/", pos:"v.", cn:"捐赠", def:"to give something to help others", eg:"She donated her old books to the school library.", egcn:"她把旧书捐给了学校图书馆。"},
+{w:"precipitation", ipa:"/prɪˌsɪpɪˈteɪʃn/", pos:"n.", cn:"降水（雨雪）", def:"rain, snow or hail that falls from the sky", eg:"The desert receives almost no precipitation.", egcn:"这片沙漠几乎没有降水。"},
+{w:"continuous", ipa:"/kənˈtɪnjuəs/", pos:"adj.", cn:"连续不断的", def:"going on without stopping", eg:"Three days of continuous rain flooded the park.", egcn:"连续三天的雨水淹了公园。"},
+{w:"astonishingly", ipa:"/əˈstɒnɪʃɪŋli/", pos:"adv.", cn:"惊人地", def:"in a very surprising way", eg:"Astonishingly, the tiny spider survived the storm.", egcn:"惊人的是，小蜘蛛在暴风雨中活了下来。"},
+{w:"huddle", ipa:"/ˈhʌdl/", pos:"v.", cn:"挤作一团", def:"to crowd close together, usually for warmth", eg:"The hikers huddled around the campfire.", egcn:"徒步者们围着篝火挤在一起。"},
+{w:"treaty", ipa:"/ˈtriːti/", pos:"n.", cn:"条约", def:"a formal written agreement between countries", eg:"The two nations signed a peace treaty.", egcn:"两国签署了和平条约。"},
+{w:"ancient", ipa:"/ˈeɪnʃənt/", pos:"adj.", cn:"古老的", def:"very old; from a long time ago", eg:"The museum displays ancient Egyptian jewellery.", egcn:"博物馆展出古埃及珠宝。"},
+{w:"valuable", ipa:"/ˈvæljuəbl/", pos:"adj.", cn:"珍贵的", def:"worth a lot of money or importance", eg:"The scientist's notebooks proved extremely valuable.", egcn:"这位科学家的笔记本被证明极其珍贵。"},
+{w:"preserve", ipa:"/prɪˈzɜːv/", pos:"v.", cn:"保存；保护", def:"to keep something safe from harm or change", eg:"Cold temperatures preserve the ancient ice.", egcn:"低温保存着古老的冰层。"},
+{w:"ridiculous", ipa:"/rɪˈdɪkjələs/", pos:"adj.", cn:"荒谬可笑的", def:"very silly or unreasonable", eg:"He looked ridiculous in the giant banana costume.", egcn:"他穿着巨大的香蕉服，样子滑稽极了。"}
+];
+
+const VOCAB_QS = [
+{t:"词汇", q:"Which word means “rain, snow or hail that falls from the sky”?",
+ opts:["treaty","precipitation","preservation","condensation"], a:1,
+ ex:"precipitation /prɪˌsɪpɪˈteɪʃn/ 降水——科学课高频词，南极文章的关键概念词。"},
+{t:"词汇", q:"The council voted to ______ the unsafe bridge and build a new one.",
+ opts:["preserve","donate","demolish","dissolve"], a:2,
+ ex:"demolish = 拆除。preserve（保留）正好是反义——这道题把反义词放在一起考辨析。"},
+{t:"词汇", q:"“To keep something safe from harm or change” — which word matches?",
+ opts:["preserve","huddle","rustle","demolish"], a:0,
+ ex:"preserve = 保存。pre-（预先）+ serve（保管）。博物馆、果酱（preserves）、保护区（nature preserve）都用它。"},
+{t:"词汇", q:"The lambs ______ together against the icy wind.",
+ opts:["dissolved","huddled","donated","demolished"], a:1,
+ ex:"huddle together = 挤作一团（取暖）——帝企鹅过冬的标志性动作。"},
+{t:"词汇", q:"Which word describes a clock that sometimes shows the wrong time?",
+ opts:["continuous","ancient","unreliable","valuable"], a:2,
+ ex:"unreliable = 不可靠的。un-（否定）+ rely（依赖）+ -able（可…的）→ 靠不住。前缀后缀拆词是猜词第一利器。"},
+{t:"词汇", q:"The chalk drawing slowly ______ in the rain.",
+ opts:["preserved","huddled","donated","dissolved"], a:3,
+ ex:"dissolve = 溶解、消散。粉笔画被雨水冲淡消失。故事里钟声 “dissolved into the sound of traffic” 也是这个词的比喻用法。"},
+{t:"词汇", q:"“A formal written agreement between countries” is called:",
+ opts:["a diary","a treaty","a label","a station"], a:1,
+ ex:"treaty = 条约（Antarctic Treaty 南极条约）。注意拼写和 treat（款待）区分。"},
+{t:"词汇", q:"______, the little tortoise beat every rabbit in the race.",
+ opts:["Astonishingly","Continuously","Faintly","Anciently"], a:0,
+ ex:"astonishingly = 惊人地（句首副词，修饰整句）。龟兔赛跑的结果正是“令人惊讶的”。"},
+{t:"词汇", q:"Which word means the OPPOSITE of “modern”?",
+ opts:["valuable","ridiculous","ancient","continuous"], a:2,
+ ex:"ancient（古老的）↔ modern（现代的）。ancient Egypt、ancient ice——都是“久远过去”的意思。"},
+{t:"词汇", q:"My brother thinks my idea is ______, but I know it will work.",
+ opts:["valuable","ridiculous","faint","continuous"], a:1,
+ ex:"ridiculous = 荒谬可笑的。but 表转折：哥哥觉得可笑 vs 我知道可行——妮娜的哥哥也说她的爱好 ridiculous，最后被博物馆打脸。"}
+];
+
+/* ---------------- WRITING ---------------- */
+const WRITING = {
+ title: "The Very Unusual Pet",
+ timeMin: 25,
+ prompt: "Everyone said it was impossible to keep one as a pet. Everyone was wrong — mostly.\n\nWrite a story about a character who has a very unusual pet. It could be an unlikely animal, a magical creature, or something no one would ever expect. Show us one day when the pet causes a BIG problem — and how your character fixes it. (Aim for at least 150 words.)",
+ checklist: [
+  "开头直接进入场景或麻烦，不要从“I have a pet”开始介绍",
+  "宠物要“具体”：写出它的一个怪习惯、一种声音、一个细节，别只说 it was cute",
+  "中间的“大麻烦”要有升级过程：小问题 → 变大 → 最糟一刻",
+  "用上至少 3 个本周词表词（commotion 上周的也行：ridiculous, astonishingly, huddle...）",
+  "至少一处明喻/暗喻 + 一处拟声词（BONG、squeak 这种）",
+  "结尾：问题解决后，人物和宠物的关系要有一点点变化（更亲/更了解）"
+ ],
+ model: {
+  paras: [
+"The problem with keeping a cloud as a pet is that you cannot put a lead on it.",
+"I found Nimbus on the hill behind our house after a storm — a small, lost puff of grey, <b>no bigger than a pillow</b>, bumping sadly against the fence like a balloon nobody wanted. Everyone said it was impossible to keep a cloud. Everyone was wrong. Mostly.",
+"For three weeks, Nimbus was the perfect pet. He slept above my wardrobe, ate steam from the kettle, and made <b>a sound like a cat purring inside a seashell</b> when I scratched the place where his rain came out. My sister said the whole thing was ridiculous. Nimbus rained on her homework, <b>which I secretly felt was fair</b>.",
+"Then came the school fete.",
+"I had warned Nimbus to stay home. But halfway through the principal's speech, I heard a familiar rumble. There he was, drifting over the cake stall — except he wasn't pillow-sized any more. He had been drinking from the swimming pool. <b>He was the size of a bus, and he was the colour of a bruise.</b>",
+"\"Nimbus, NO —\"",
+"<b>BOOM.</b> The first thunderclap knocked over the lucky-dip barrel. Parents scattered. Sausage sizzles hissed and died. In the chaos, one small voice — mine — did the only thing that had ever worked.",
+"I sang to him. The song I hummed every night while he fell asleep above my wardrobe. My face burned as the whole school turned to stare, but I kept going, and <b>slowly, wobble by wobble, the great bruise-coloured storm shrank into a small grey puff</b> — which floated down, curled against my shoulder, and began to purr.",
+"Nimbus is still not allowed at school. But now, on sports days, the principal quietly asks me whether my ridiculous, impossible pet <b>might consider</b> raining — just a little — on the visiting team.",
+"Some pets fetch sticks. Mine fetches the weather."
+  ],
+  annos: [
+   ["<b>no bigger than a pillow</b> / <b>the size of a bus</b>", "同一只宠物用两次“大小对比”，前后呼应制造麻烦的“升级感”——描写尺寸永远用参照物，不用数字"],
+   ["<b>a sound like a cat purring inside a seashell</b>", "双层明喻：猫呼噜+海螺，一个声音有了质感和距离感——比 “a nice sound” 高十个档次"],
+   ["<b>which I secretly felt was fair</b>", "插入一句“小心思”让叙述者有性格、有幽默感——考官给内容分时最吃这一套"],
+   ["<b>He was the size of a bus, and he was the colour of a bruise.</b>", "重复句式 he was... he was... 制造压迫感；bruise（淤青）一词同时写出颜色和“要出事”的预感"],
+   ["<b>BOOM.</b>", "拟声词单独成段——最短的段落制造最大的爆点，节奏工具要敢用"],
+   ["<b>slowly, wobble by wobble, ... shrank into a small grey puff</b>", "解决方式呼应前文伏笔（每晚唱歌哄睡），并用 wobble by wobble 这种“逐步”副词组写出缓慢变化的过程"],
+   ["<b>might consider</b>", "结尾的幽默：校长“委婉请求”暴雨攻击客队——身份反转（从闯祸到被需要）让故事收在会心一笑"],
+   ["<b>Some pets fetch sticks. Mine fetches the weather.</b>", "结尾两短句对仗收题：普通宠物 vs 我的宠物——一句话总结全文还留下余味，背下这个句式"]
+  ],
+  zhNote: "【给妈妈的评分指引】四维各 0–5 分。这周重点看两件事：①“麻烦的升级”——是不是从小问题逐步推到最糟一刻（一步到位的扣结构分）；②宠物是否“具体可感”——有没有专属的声音/习惯/细节。写炸弹式流水账（来了→闯祸→解决）内容分 3 分封顶；能写出“人物和宠物关系的变化”给满分。流程照旧：写→评分→划范文亮点→重写。"
+ }
+};
+
+/* ---------------- MATHS SET 3 (35 questions) ---------------- */
+const MATHS_QS = [
+{t:"位值", q:"What is 5,000 + 300 + 7 written as one number?",
+ opts:["5,307","5,370","5,037","53,007"], a:0,
+ ex:"5000+300+7：千位5、百位3、十位0（没有十位就补0）、个位7 → 5,307。展开式合并时“缺位补零”。"},
+{t:"位值", q:"In which number does the digit 6 have the GREATEST value?",
+ opts:["2,614","6,142","4,268","1,436"], a:1,
+ ex:"6,142 里 6 在千位（值6000）；其余分别是600、60、6。比“数字的值”看它站的位置，不看数字本身大小。"},
+{t:"估算", q:"Estimate 396 + 512 by rounding each number to the nearest hundred.",
+ opts:["about 800","about 900","about 1,000","about 700"], a:1,
+ ex:"396≈400，512≈500 → 约900。估算题必须“先四舍五入再相加”，不能先精确算出908再选——方法也在考察范围内。"},
+{t:"组数", q:"How many 3-digit numbers can you make with the digits 0, 3 and 7, using each digit once?",
+ opts:["6","4","5","3"], a:1,
+ ex:"⚠️ 含 0 的组数陷阱（Lucas 专项）：首位不能是 0！首位=3：307, 370；首位=7：703, 730 → 共 4 个。直接算 3×2×1=6 的忘了 0 不能领头。"},
+{t:"加法", q:"1,246 + 1,754 = ?",
+ opts:["2,990","3,000","3,010","2,900"], a:1,
+ ex:"个位 6+4=10、十位 4+5+1=10、百位 2+7+1=10、千位 1+1+1=3 → 3,000。连环进位的“完美风暴”，也可观察 246+754=1000 直接得 3,000。"},
+{t:"退位减法", q:"1,000 − 468 = ?",
+ opts:["532","542","632","468"], a:0,
+ ex:"用“各减1”技巧：1000−468 = 999−467 = 532，完全不用借位。凡是整千整百减法都可以这样躲开连环借位。"},
+{t:"两步应用", q:"A cinema has 250 seats. On Saturday, 178 tickets were sold and 39 people had free passes. How many seats were EMPTY?",
+ opts:["33","72","61","111"], a:0,
+ ex:"进场人数 = 178+39 = 217；空位 = 250−217 = 33。⚠️ 免费票的人也坐座位——读题时圈出所有“占座的人”。"},
+{t:"巧算", q:"Which is the easiest way to calculate 47 + 99 in your head?",
+ opts:["47 + 100 − 1","47 + 90 + 19","40 + 90 + 7","47 + 100 + 1"], a:0,
+ ex:"99 = 100−1，所以 47+99 = 47+100−1 = 146。“借整还零”：接近整百的数先按整百算，再补差。"},
+{t:"乘法", q:"8 × 8 = ?",
+ opts:["16","62","64","72"], a:2,
+ ex:"八八六十四。平方数（1,4,9,16,25,36,49,64,81）建议单独背一遍，规律题里常出现。"},
+{t:"乘法", q:"23 × 4 = ?",
+ opts:["82","92","96","84"], a:1,
+ ex:"拆数：20×4=80，3×4=12，80+12=92。两位数×一位数=拆成整十和个位分别乘再加——这是乘法竖式的原理。"},
+{t:"除法", q:"63 ÷ 7 = ?",
+ opts:["7","8","9","6"], a:2,
+ ex:"七九六十三 → 商9。"},
+{t:"除法应用", q:"48 students travel in minibuses. Each minibus holds 9 students. How many minibuses are needed so that EVERYONE travels?",
+ opts:["5","6","5 remainder 3","4"], a:1,
+ ex:"⚠️ 进一法：48÷9 = 5 余 3。5 辆只装 45 人，剩 3 人也要走 → 需要 6 辆。上周考“取商”（整段绳子），这周考“进一”（人人要走）——余数三兄弟：取商、进一、看余数，由问题决定。"},
+{t:"乘法应用", q:"A gardener plants 7 rows of 6 tomato plants, but 8 plants die. How many plants are left?",
+ opts:["42","34","50","36"], a:1,
+ ex:"7×6=42，42−8=34。乘法+减法两步，先算总数。"},
+{t:"倍数", q:"Which number is a multiple of both 3 and 5?",
+ opts:["10","12","15","20"], a:2,
+ ex:"3 的倍数：3,6,9,12,15…；5 的倍数：5,10,15… → 公共的是 15。公倍数=两张倍数表里都出现的数。"},
+{t:"奇偶", q:"Which statement is always TRUE?",
+ opts:["odd + odd = odd","even + even = odd","odd + odd = even","odd + even = even"], a:2,
+ ex:"奇+奇=偶（如3+5=8）。验证法：随便代两个数试。奇偶规律：同类相加得偶，异类相加得奇。"},
+{t:"分数", q:"A ribbon is 20 cm long. Mia cuts off 3/4 of it. How many centimetres did she cut off?",
+ opts:["5 cm","10 cm","15 cm","12 cm"], a:2,
+ ex:"3/4 of 20：先算 1/4 = 20÷4 = 5，再 ×3 = 15 cm。“几分之几”两步走：除以分母，乘以分子。"},
+{t:"等值分数", q:"Which fraction is NOT equal to 1/2?",
+ opts:["2/4","4/8","5/10","3/5"], a:3,
+ ex:"3/5：分母不是分子的2倍（5≠6）→ 不等于1/2。其余 2/4、4/8、5/10 都满足“分母=分子×2”。"},
+{t:"分数比较", q:"Tom ate 2/8 of a pizza and Jerry ate 1/4 of the same pizza. Who ate more?",
+ opts:["Tom","Jerry","They ate the same amount","Cannot tell"], a:2,
+ ex:"2/8 化简 = 1/4 → 一样多。⚠️ 长得不一样的分数可能相等——先化简再比较。"},
+{t:"时间", q:"A film starts at 10:45 am and goes for 1 hour and 30 minutes. When does it end?",
+ opts:["12:15 pm","11:15 am","12:45 pm","11:45 am"], a:0,
+ ex:"10:45 + 1小时 = 11:45，再 +30分：11:45 → 12:15。跨过中午 12 点，am 变 pm。分段加+注意午线。"},
+{t:"时间", q:"The clock shows 6:52. Which is the best way to say this time?",
+ opts:["eight to seven","six fifty-two, or eight minutes to seven","ten past six","fifty-two to six"], a:1,
+ ex:"6:52 = six fifty-two，或“差8分到7点”= eight (minutes) to seven。60−52=8。to 前面是“还差的分钟数”。"},
+{t:"日历", q:"A school camp starts on Tuesday 12 May and ends on Friday 15 May. How many NIGHTS do the students stay?",
+ opts:["4","3","2","5"], a:1,
+ ex:"⚠️ 天数vs夜数：12、13、14、15 是 4 天，但只睡 12、13、14 三晚（15号回家）。夜数=天数−1。露营题的经典陷阱。"},
+{t:"时间换算", q:"Which is the LONGEST time?",
+ opts:["100 minutes","1 hour 45 minutes","1.5 hours","95 minutes"], a:1,
+ ex:"统一换成分钟：100分；1h45m=105分；1.5h=90分；95分 → 最长是 105 分钟。比较题先统一单位。"},
+{t:"3D图形", q:"How many vertices (corners) does a square pyramid have?",
+ opts:["4","5","6","8"], a:1,
+ ex:"四棱锥（金字塔形）：底面正方形 4 个顶点 + 塔尖 1 个 = 5。面：4三角+1方=5面；棱：8条。金字塔三件套 5-5-8。"},
+{t:"3D图形", q:"Which 3D object rolls AND stacks?",
+ opts:["sphere","cube","cylinder","cone"], a:2,
+ ex:"圆柱：侧面能滚（曲面），上下是平面能叠放（罐头堆）。球只滚不叠，立方体只叠不滚，圆锥能滚但难叠。考“性质组合”。"},
+{t:"2D图形", q:"How many lines of symmetry does a square have?",
+ opts:["2","4","1","8"], a:1,
+ ex:"正方形 4 条对称轴：横、竖、两条对角线。长方形只有 2 条（对角线不是！对折后对不上）——下周可能就考这个陷阱。"},
+{t:"角度", q:"A full turn is 360 degrees. How many degrees is a half turn?",
+ opts:["90","120","180","270"], a:2,
+ ex:"整圈360° → 半圈180°（掉头）。四分之一圈=90°（直角）。转向和角度挂钩：quarter turn=90°, half turn=180°。"},
+{t:"周长", q:"An equilateral triangle has a perimeter of 27 cm. How long is each side?",
+ opts:["7 cm","8 cm","9 cm","24 cm"], a:2,
+ ex:"等边三角形三边相等：27÷3 = 9 cm。周长反求边长=除以边数。equilateral = equal（相等）+ lateral（边）。"},
+{t:"面积", q:"Two rectangles: A is 6 cm × 2 cm, B is 4 cm × 3 cm. Which has the bigger AREA?",
+ opts:["A","B","They are equal","Cannot tell"], a:2,
+ ex:"A: 6×2=12 cm²；B: 4×3=12 cm² → 相等！但周长不同（A=16, B=14）。面积相等≠形状相同——这组数字请记住，反过来考周长时别中招。"},
+{t:"测量", q:"Which is the best estimate for the length of a school bus?",
+ opts:["1 metre","12 metres","120 metres","12 centimetres"], a:1,
+ ex:"校车约 12 米。估计题用参照物：门高约2米，校车约6扇门长。1米太短，120米是操场跑道级别。"},
+{t:"数据", q:"A pictograph uses ● = 4 books. Ella's row shows ●●●◐ (three and a half circles). How many books did Ella read?",
+ opts:["14","12","16","7"], a:0,
+ ex:"3.5 个 ● × 4 = 14 本。⚠️ 图例（key）是 1 图=4 本，半个图=2本。象形图第一步永远是看 key，不数图形个数。"},
+{t:"规律", q:"What comes next: 1, 4, 9, 16, 25, ___ ?",
+ opts:["30","35","36","49"], a:2,
+ ex:"平方数列：1²,2²,3²,4²,5² → 下一个 6²=36。相邻差 3,5,7,9（连续奇数）也能推出 +11=36。两条路都通。"},
+{t:"规律", q:"A pattern of shapes repeats: ○ △ △ ○ △ △ ○ … What is the 12th shape?",
+ opts:["○","△","cannot tell","both"], a:1,
+ ex:"周期为 3（○△△）。12÷3=4 整除 → 第12个是周期里最后一个 = △。周期题：除以周期长度看余数，余0取末位。"},
+{t:"谜语", q:"I am a number between 20 and 30. When you divide me by 4, the remainder is 1. When you divide me by 5, the remainder is 0. What am I?",
+ opts:["21","24","25","29"], a:2,
+ ex:"排除法（Carlos 专项）：÷5 余 0 → 20–30 里只有 20、25、30；再验 ÷4 余 1：25÷4=6余1 ✓。先用“最挑剔”的条件缩小范围，再逐个验证。"},
+{t:"倒推", q:"A number machine does: × 3, then − 5. If the output is 16, what was the input?",
+ opts:["7","11","6","8"], a:0,
+ ex:"倒推：16 先“+5”→ 21，再“÷3”→ 7。验证：7×3=21, 21−5=16 ✓。数字机器题=倒推法标准型：反顺序+反运算。"},
+{t:"逻辑", q:"Three boxes hold 24 apples in total. Box B has twice as many as Box A. Box C has the same as Box A. How many apples are in Box B?",
+ opts:["6","8","12","10"], a:2,
+ ex:"压轴：设 A=1份，则 B=2份、C=1份，共 4 份 = 24 → 每份 6。B = 2×6 = 12。“份数法”是解 twice/half 应用题的万能钥匙——画条形图更直观。"}
+];
+return {PASSAGES, ENG_QS, VOCAB, VOCAB_QS, WRITING, MATHS_QS};})();
+WEEKS[4] = (function(){
+const WEEK = 4;
+
+/* ---------------- PASSAGES ---------------- */
+const PASSAGES = {
+p1: {
+ title: "The Kite Contest",
+ text: [
+"The rules of the Westport Kite Contest had not changed in forty years: build your own kite, fly it from the dunes, and keep it in the air longer than anyone else. The prize had not changed either — a small brass cup and the right to boast about it for exactly one year.",
+"Tom had lost three years in a row, and every time to the same person: Priya Sharma, whose kites were famous. They were sleek, scientific machines, built with her father's tools and tested, it was said, in a wind tunnel made from a vacuum cleaner and a cardboard box.",
+"This year, Tom had a plan. He had spent his savings on carbon rods and ripstop nylon, and he had copied — as closely as he could from library books — the exact diamond design that had won Priya the last three contests. If you can't beat her, he reasoned, become her.",
+"Contest morning arrived wild and blustery. The dunes were crowded, and the wind came off the sea in great uneven shoves, flattening the beach grass one second and dying away the next. Gulls hung in the air without flapping, as if pinned there.",
+"One by one, the kites went up. And one by one, the sleek, scientific kites began to fail. The gusts were too strong and too sudden; tight, rigid designs snapped their lines or dived nose-first into the sand. Tom's beautiful copy lasted four minutes before it folded like a deckchair and speared into a dune.",
+"He trudged over to collect the wreckage — and stopped. Nearby, far above the chaos, one kite rode the storm as if it had been born there. It was, without question, the ugliest kite Tom had ever seen: a lopsided hexagon of garbage bags and garden stakes, with a tail made of knotted supermarket bags that must have been five metres long.",
+"It belonged to Priya Sharma.",
+"\"I don't understand,\" Tom said, when he found her at the top of the dune, the line steady in her hands. \"Your real kites are perfect. That thing is—\"",
+"\"Perfect for today,\" Priya interrupted, without taking her eyes off the sky. \"I checked the forecast at five this morning. Gusty, unstable, shifting south-west. A stiff kite fights wind like this and loses. Something loose and floppy just... shrugs and rides it out. Dad calls it choosing the boat to fit the sea.\"",
+"She glanced at the splintered remains under Tom's arm, and her voice softened. \"Your build was better than mine, you know. Cleaner lines. Tighter stitching. You built last year's winner — for last year's wind.\"",
+"Tom looked at the wreckage of his perfect, borrowed design, and then up at the ridiculous bag-kite dancing in the storm, and he began, slowly, to laugh. Next year, he decided, he would stop studying Priya's kites — and start studying the sky."
+ ],
+ zh: "【中文大意】西港风筝赛四十年规则不变：自己做风筝，在沙丘上放飞，留空最久者赢——奖品是小铜杯和“吹牛一年权”。汤姆连输三年，都输给普莉娅：她的风筝是精密的“科学机器”，据说还在用吸尘器和纸箱自制的风洞里测试过。今年汤姆花光积蓄买了碳杆和防撕尼龙，照图书馆的书原样复刻了普莉娅连赢三年的菱形设计——“打不过她，就变成她”。比赛日狂风大作，海风一阵阵乱推乱撞。风筝一只只升空，那些流线型的“科学风筝”却一只只坠毁：刚硬的结构在阵风里绷断线、扎进沙里。汤姆的完美复制品撑了四分钟，“像折叠躺椅一样折起来”插进沙丘。他去捡残骸时惊呆了：高空中有一只风筝稳稳骑在暴风上——那是他见过最丑的风筝：歪歪扭扭的六边形，垃圾袋和园艺木条做的，尾巴是打结的超市袋，足有五米长。它属于普莉娅。“我不懂，”汤姆说，“你真正的风筝那么完美，这玩意儿——”“对今天来说才是完美，”普莉娅盯着天空说，“我早上五点查了预报：阵风、不稳定、转西南。硬风筝跟这种风较劲会输；松松垮垮的东西反而'耸耸肩'就骑过去了。爸爸管这叫'看海选船'。”她看着汤姆怀里的碎片，语气软下来：“其实你做工比我好——线条更干净，缝得更紧。你造出了去年的冠军——可惜配的是去年的风。”汤姆看看怀里完美却折戟的复制品，再看看天上那只可笑的垃圾袋风筝，慢慢笑出声。明年，他决定不再研究普莉娅的风筝——改研究天空。"
+},
+p2: {
+ title: "The Boy Who Read With His Fingers",
+ text: [
+"In a small French town in 1812, a three-year-old boy was playing in his father's leather workshop when an awl — a sharp tool for punching holes — slipped and injured his eye. Infection spread, and by the age of five, Louis Braille was completely blind. No one in the village could have guessed that this accident would one day help millions of people around the world to read.",
+"A DIFFERENT KIND OF SCHOOL — Louis was clever and determined, and at ten he won a scholarship to the Royal Institute for Blind Youth in Paris. The school owned a few special books with huge raised letters that students traced with their fingers. But the books were enormous, heavy and rare — each one cost a fortune to make, and reading a single sentence took minutes. Louis realised that blind readers needed something better than ordinary letters made touchable. They needed a completely new alphabet.",
+"A CODE FROM THE ARMY — The idea arrived in 1821, when a soldier named Charles Barbier visited the school. Barbier had invented \"night writing\", a system of raised dots that soldiers could read by touch in the dark, without lighting a match and giving away their position. The army had rejected it: the code was far too complicated, using twelve dots for every sound. But where the soldiers saw a failure, twelve-year-old Louis saw a beginning.",
+"SIX DOTS — Louis spent every spare hour simplifying the system, often working late into the night, pricking dots into paper with an awl — the very same kind of tool that had blinded him. By the age of fifteen, he had done it: an alphabet of just six dots per cell, small enough to fit under a single fingertip. A trained reader could now sweep along a line of dots almost as fast as a sighted person could read print.",
+"A SLOW VICTORY — Strangely, the school at first refused to adopt the new system; some teachers feared that if blind students could read and write by themselves, teachers of the blind would no longer be needed. Louis became a beloved teacher at the Institute, and his students used his dots in secret. Official approval came only in 1854, two years after his death.",
+"Today, braille appears on lift buttons, medicine boxes, bank notes and computer keyboards in almost every country on Earth. The boy who lost his sight to a sharp tool used that same tool to give the blind something no accident could ever take away: the power to read in the dark."
+ ],
+ zh: "【中文大意】1812年，法国小镇上一个三岁男孩在父亲的皮革作坊玩耍时，被锥子（打孔的尖工具）伤了眼睛，感染蔓延，五岁时路易·布莱叶完全失明。十岁时他凭奖学金进入巴黎皇家盲人学校。学校有几本凸起大字母的特制书，但又大又重又稀少、造价高昂，摸读一句话要几分钟。路易意识到：盲人需要的不是“能摸的普通字母”，而是一套全新的字母系统。1821年，士兵巴比耶来学校展示他发明的“夜间书写”——用凸点让士兵摸黑读信息、不必点火柴暴露位置。军队否决了它：每个音要12个点，太复杂。但士兵眼里的失败，12岁的路易看到的是起点。他利用一切空余时间简化系统，常常熬夜用锥子在纸上扎点——正是弄瞎他的那种工具。15岁时他成功了：每格只用6个点的字母表，小到一个指尖能盖住；熟练的读者摸读速度几乎赶上明眼人看印刷文字。奇怪的是，学校起初拒绝采用：有些老师担心盲生能自己读写后，盲人教师就没用了。路易成了学校深受爱戴的老师，学生们偷偷用他的点字。官方承认迟至1854年——他去世两年后。如今，盲文出现在几乎每个国家的电梯按钮、药盒、纸币和键盘上。被尖锥夺去视力的男孩，用同一种工具送给盲人一件任何事故都夺不走的礼物：在黑暗中阅读的能力。"
+}
+};
+
+/* ---------------- ENGLISH QUESTIONS ---------------- */
+const ENG_QS = [
+// P1 (8)
+{p:"p1", t:"细节", q:"What was the prize for winning the Westport Kite Contest?",
+ opts:["a large gold trophy and prize money","a small brass cup and a year of boasting rights","a new kite built by the judges","a trip to a real wind tunnel"], a:1,
+ ex:"第一段：a small brass cup and the right to boast about it for exactly one year（小铜杯+吹牛一年权）。幽默的细节也会考——认真读第一段。"},
+{p:"p1", t:"词义", q:"“Contest morning arrived wild and blustery.” — “blustery” describes weather that is:",
+ opts:["calm and sunny","foggy and still","very windy with strong gusts","freezing cold"], a:2,
+ ex:"blustery = 狂风阵阵的（本周词表词）。下文整段都在写 uneven shoves（乱推）、gusts（阵风）——语境全是提示。"},
+{p:"p1", t:"技巧手法", q:"“Gulls hung in the air without flapping, as if pinned there.” What picture does this create?",
+ opts:["The birds were injured and falling","The wind was so strong it held the birds still in the air","The birds were made of paper","The sky was full of kites shaped like birds"], a:1,
+ ex:"as if pinned（像被钉住）——海鸥不扇翅膀也悬着，说明顶头风大到能把鸟“托住”。作者不直接说 the wind was strong，而是让一个画面替他说：这就是 show, don't tell。"},
+{p:"p1", t:"推理", q:"Why did Tom's kite fail in the contest?",
+ opts:["He built it carelessly with cheap materials","Priya sabotaged it before the flight","Its rigid design was wrong for that day's gusty wind","The line was too short to reach the wind"], a:2,
+ ex:"普莉娅点破：A stiff kite fights wind like this and loses——刚硬设计遇上乱阵风必败。⚠️ A 是陷阱：普莉娅明确说汤姆做工比她还好（cleaner lines, tighter stitching），败因不在工艺在选型。"},
+{p:"p1", t:"细节", q:"How did Priya know what kind of kite to bring?",
+ opts:["She checked the weather forecast at five in the morning","Her father built the kite for her","She tested every kite in her wind tunnel that day","She copied the design from a library book"], a:0,
+ ex:"原文：I checked the forecast at five this morning——提前研究条件，再选工具。B 错：爸爸只提供了那句“看海选船”的道理，风筝是她自己的。"},
+{p:"p1", t:"词义", q:"“Something loose and floppy just... shrugs and rides it out.” The kite “shrugs” — this is an example of:",
+ opts:["simile","personification","alliteration","onomatopoeia"], a:1,
+ ex:"personification（拟人）：风筝“耸耸肩”——把人的动作给了物。本周已集齐三大手法：明喻（like a deckchair）、拟人（shrugs）、对比。写作里也要轮着用。"},
+{p:"p1", t:"主旨", q:"“You built last year's winner — for last year's wind.” What lesson is Priya teaching Tom?",
+ opts:["Never copy other people's designs because it is cheating","A perfect copy of an old answer can fail when conditions change","Expensive materials always beat cheap ones","Winning is less important than building beautiful things"], a:1,
+ ex:"主旨句：完美复制“去年的正确答案”，输给“今年的新条件”。方法要配环境（choosing the boat to fit the sea）。A 是道德说教，文中普莉娅根本没批评复制行为——别把自己的想法安到作者头上。"},
+{p:"p1", t:"推理", q:"At the end, Tom decides to “stop studying Priya's kites — and start studying the sky.” This shows that Tom:",
+ opts:["has given up kite flying forever","finally understood that success comes from understanding conditions, not copying winners","plans to buy a weather station to cheat","is angry with Priya for winning again"], a:1,
+ ex:"结尾人物成长题：从“模仿赢家”转向“研究环境”——他把普莉娅的道理内化成自己的行动。他还 began to laugh（释然），排除 A、D 的消极情绪。"},
+// P2 (7)
+{p:"p2", t:"细节", q:"How did Louis Braille become blind?",
+ opts:["He was born blind","An illness spread from village to village","A sharp tool slipped in his father's workshop and infection spread","He injured his eyes reading huge books"], a:2,
+ ex:"第一段：awl（锥子）滑落伤眼，感染蔓延，五岁完全失明。注意顺序：先受伤，后感染——不是天生失明。"},
+{p:"p2", t:"细节", q:"What was wrong with the school's raised-letter books?",
+ opts:["They were enormous, expensive and very slow to read","The letters were too small to feel","They were written in the wrong language","Students were not allowed to touch them"], a:0,
+ ex:"第二段三连击：enormous, heavy and rare / cost a fortune / reading a single sentence took minutes。正确选项常是原文几个缺点的“打包概括”。"},
+{p:"p2", t:"推理", q:"“But where the soldiers saw a failure, twelve-year-old Louis saw a beginning.” This sentence shows that Louis:",
+ opts:["did not understand the army's code","could recognise the hidden value in a rejected idea","wanted to become a soldier himself","thought Barbier was a failure"], a:1,
+ ex:"同一事物，士兵看到失败，路易看到起点——发明家的眼光是“废料里看见原料”。这种 A看到X、B看到Y 的对照句是作者塑造人物的高光句，常考。"},
+{p:"p2", t:"细节", q:"Why is it significant that Louis used an awl to create his dot alphabet?",
+ opts:["It was the cheapest tool available","It was the same kind of tool that had blinded him","The school only allowed students to use awls","Soldiers gave him the awl as a gift"], a:1,
+ ex:"the very same kind of tool that had blinded him——毁掉他视力的工具，被他用来创造盲文。首尾又呼应一次（结尾段再次点题）。这种“命运回环”是传记文的灵魂细节。"},
+{p:"p2", t:"推理", q:"Why did some teachers at first refuse to adopt Louis's system?",
+ opts:["They thought six dots were too complicated","They feared blind students reading independently would make teachers of the blind unnecessary","The school could not afford the paper","The army forbade the use of night writing"], a:1,
+ ex:"第五段：teachers feared... teachers of the blind would no longer be needed——担心自己失业而阻挠进步。这是全文最“讽刺”的转折：帮助盲人的学校反而拦住了盲文。"},
+{p:"p2", t:"数字细节", q:"Barbier's night writing used ______ dots per sound; Louis's system used just ______ dots per cell.",
+ opts:["6 … 12","12 … 6","12 … 3","20 … 6"], a:1,
+ ex:"军用码 12 点太复杂 → 路易简化成 6 点，一个指尖能盖住。两个数字方向别记反：简化=从多到少。"},
+{p:"p2", t:"主旨", q:"Which sentence best sums up the message of this passage?",
+ opts:["Accidents in workshops should be prevented","A determined person can turn their greatest misfortune into a gift for millions","The French army made many mistakes in the 1820s","Reading with fingers is faster than reading with eyes"], a:1,
+ ex:"全文弧线：事故失明 → 发现问题 → 简化废弃点码 → 送给世界“黑暗中阅读的能力”。最后一句就是主旨的诗意版。传记类主旨=人物精神+对世界的影响。"}
+];
+
+/* ---------------- VOCABULARY ---------------- */
+const VOCAB = [
+{w:"blustery", ipa:"/ˈblʌstəri/", pos:"adj.", cn:"狂风阵阵的", def:"with strong, gusty winds", eg:"They cancelled the picnic on the blustery afternoon.", egcn:"狂风大作的下午，他们取消了野餐。"},
+{w:"sleek", ipa:"/sliːk/", pos:"adj.", cn:"流线型的；光滑的", def:"smooth, shiny and elegantly shaped", eg:"The sleek racing car cut through the air.", egcn:"流线型赛车破风而行。"},
+{w:"rigid", ipa:"/ˈrɪdʒɪd/", pos:"adj.", cn:"僵硬的；刚性的", def:"stiff and not able to bend", eg:"The tent poles were too rigid to fold.", egcn:"帐篷杆太硬，折不起来。"},
+{w:"gust", ipa:"/ɡʌst/", pos:"n.", cn:"阵风", def:"a sudden strong rush of wind", eg:"A gust of wind snatched the map from his hands.", egcn:"一阵狂风把地图从他手中卷走。"},
+{w:"trudge", ipa:"/trʌdʒ/", pos:"v.", cn:"步履沉重地走", def:"to walk slowly with heavy steps", eg:"They trudged home through the deep snow.", egcn:"他们拖着沉重的脚步踏雪回家。"},
+{w:"lopsided", ipa:"/ˌlɒpˈsaɪdɪd/", pos:"adj.", cn:"歪斜的；不对称的", def:"leaning to one side; uneven", eg:"He gave a lopsided grin and shrugged.", egcn:"他歪嘴一笑，耸了耸肩。"},
+{w:"forecast", ipa:"/ˈfɔːkɑːst/", pos:"n./v.", cn:"预报", def:"a statement about what is expected to happen", eg:"The forecast warned of storms by evening.", egcn:"预报警告傍晚有暴风雨。"},
+{w:"wreckage", ipa:"/ˈrekɪdʒ/", pos:"n.", cn:"残骸", def:"the broken remains of something destroyed", eg:"Divers explored the wreckage of the old ship.", egcn:"潜水员探索旧船的残骸。"},
+{w:"scholarship", ipa:"/ˈskɒləʃɪp/", pos:"n.", cn:"奖学金", def:"money given to a talented student to pay for study", eg:"She won a scholarship to the music academy.", egcn:"她赢得了音乐学院的奖学金。"},
+{w:"institute", ipa:"/ˈɪnstɪtjuːt/", pos:"n.", cn:"学院；研究所", def:"an organisation for education or research", eg:"He studies at the national science institute.", egcn:"他在国家科学研究所学习。"},
+{w:"complicated", ipa:"/ˈkɒmplɪkeɪtɪd/", pos:"adj.", cn:"复杂的", def:"difficult because of having many parts", eg:"The instructions were too complicated to follow.", egcn:"说明书太复杂，没法照着做。"},
+{w:"simplify", ipa:"/ˈsɪmplɪfaɪ/", pos:"v.", cn:"简化", def:"to make something easier or less complex", eg:"The teacher simplified the rules for the younger students.", egcn:"老师为低年级学生简化了规则。"},
+{w:"adopt", ipa:"/əˈdɒpt/", pos:"v.", cn:"采用；收养", def:"to accept and start using something new", eg:"The school adopted a new timetable.", egcn:"学校采用了新课表。"},
+{w:"approval", ipa:"/əˈpruːvl/", pos:"n.", cn:"批准；认可", def:"official agreement or permission", eg:"The plan needs the principal's approval.", egcn:"这个计划需要校长批准。"},
+{w:"misfortune", ipa:"/ˌmɪsˈfɔːtʃuːn/", pos:"n.", cn:"不幸", def:"bad luck, or an unlucky event", eg:"He faced every misfortune with a smile.", egcn:"他微笑面对每一次不幸。"}
+];
+
+const VOCAB_QS = [
+{t:"词汇", q:"Which word describes wind that comes in sudden strong rushes?",
+ opts:["sleek","blustery","rigid","lopsided"], a:1,
+ ex:"blustery = 狂风阵阵的。近义词 gusty（gust 阵风的形容词形式）也在本周词表——一起记。"},
+{t:"词汇", q:"“To make something easier or less complex” — which word matches?",
+ opts:["complicate","simplify","adopt","forecast"], a:1,
+ ex:"simplify = 简化。simple（简单）+ -ify（使…化）。路易·布莱叶做的正是把 12 点 simplify 成 6 点。"},
+{t:"词汇", q:"The old bridge was ______ ; one end sat much lower than the other.",
+ opts:["lopsided","sleek","complicated","blustery"], a:0,
+ ex:"lopsided = 歪斜的、一边低一边高。普莉娅的垃圾袋风筝就是 a lopsided hexagon。"},
+{t:"词汇", q:"After the storm, the beach was covered in the ______ of fishing boats.",
+ opts:["approval","forecast","wreckage","scholarship"], a:2,
+ ex:"wreckage = 残骸。wreck（失事）+ -age（集合名词后缀）。汤姆坠毁的风筝也是 wreckage。"},
+{t:"词汇", q:"Which word means “stiff and unable to bend”?",
+ opts:["rigid","sleek","loose","floppy"], a:0,
+ ex:"rigid = 刚硬的。文章的核心对立正是 rigid（硬）vs loose and floppy（松软）——单词也可以用“反义配对”记。"},
+{t:"词汇", q:"Maya won a ______ that paid for her place at the academy.",
+ opts:["misfortune","scholarship","wreckage","gust"], a:1,
+ ex:"scholarship = 奖学金。scholar（学者）+ -ship。路易十岁 won a scholarship 进的巴黎盲校。"},
+{t:"词汇", q:"The committee finally gave its ______ , and building work began.",
+ opts:["approval","institute","forecast","misfortune"], a:0,
+ ex:"give approval = 给予批准。盲文的官方 approval 迟到了三十多年——词和故事一起记。"},
+{t:"词汇", q:"“Bad luck, or an unlucky event” — which word matches?",
+ opts:["approval","wreckage","misfortune","gust"], a:2,
+ ex:"misfortune = 不幸。mis-（坏）+ fortune（运气）。主旨句里就有：turn misfortune into a gift。"},
+{t:"词汇", q:"Snails ______ across the garden path after the rain.",
+ opts:["simplify","trudge","adopt","forecast"], a:1,
+ ex:"trudge = 拖着沉重脚步走（这里拟人化地形容蜗牛慢吞吞）。汤姆 trudged over to collect the wreckage——垂头丧气的动作描写。"},
+{t:"词汇", q:"Which word means “to accept and start using something new”?",
+ opts:["adopt","approve","simplify","institute"], a:0,
+ ex:"adopt = 采用（adopt a system/plan/idea）；也有“收养”义。学校 refused to adopt Louis's system——同一个词。"}
+];
+
+/* ---------------- WRITING ---------------- */
+const WRITING = {
+ title: "The Market at Dawn",
+ timeMin: 25,
+ prompt: "This week is a DESCRIPTION, not a story.\n\nDescribe a busy market just as it wakes up at dawn — the stalls opening, the first customers arriving, the smells, sounds and colours coming to life.\n\nYour goal: make the reader feel they are standing in the middle of it. Use all five senses. You do not need a plot — paint with words instead. (Aim for at least 150 words.)",
+ checklist: [
+  "五感清单：视觉✓ 听觉✓ 嗅觉✓ 触觉✓ 味觉✓ ——写完自查，缺哪补哪",
+  "至少 3 个自然段：可以按“光线变化”或“从街口走到市场深处”来组织",
+  "用上至少 3 个本周词表词（sleek, gust, trudge, blustery...）",
+  "至少一处拟人（让某样东西“活”起来：the market yawned...）+ 一处明喻",
+  "不要写成流水账清单（There were apples. There were fish.）——把每样东西和一个动作、声音或人物连起来",
+  "结尾定格在一个画面或一种感受上，不要写 “I went home”"
+ ],
+ model: {
+  paras: [
+"At five o'clock, the market is still asleep under its blanket of grey tarpaulins. <b>The street lamps hum their last pale notes</b>, and the only footsteps belong to the stallholders, trudging out of the dark with crates stacked up to their chins.",
+"Then, one by one, the stalls open their eyes. Canvas covers are dragged back with a <b>whumph</b>; metal poles clang against the cold like slow bells. Old Mr Georgiou stacks his oranges into a <b>gleaming pyramid</b>, each one polished on his apron until it shines, while beside him the fishmonger shovels ice that <b>hisses and glitters like crushed stars</b>.",
+"The smells arrive next, layer upon layer. First the sharp green smell of wet lettuce, then warm bread from the bakery van, then — riding over everything like a king — <b>the dark, roasted river of coffee</b> from Rosa's little red cart. A gust of wind carries it down the whole street, and sleepy shopkeepers lift their noses <b>like dogs hearing a whistle</b>.",
+"By six, the first customers appear: nurses coming off night shifts, joggers, one small boy in pyjama bottoms and gumboots gripping a five-dollar note <b>as if it were a treasure map</b>. The market swallows them all. Coins rattle into tins. Scales squeak. Somebody laughs too loudly for six o'clock, and nobody minds.",
+"And above it all, as the sun finally climbs over the rooftops, the striped awnings catch the light one after another — red, gold, green, blue — until the whole street glows <b>like a spilled box of crayons</b>.",
+"The market is awake now. It will roar and haggle and sing until dark. But this hour — <b>this soft, half-lit, coffee-scented hour</b> — belongs only to the people who saw it open its eyes."
+  ],
+  annos: [
+   ["<b>The street lamps hum their last pale notes</b>", "开篇拟人+通感：路灯的嗡嗡声写成“唱完最后几个音”，声音里带上了颜色（pale）——描写文的第一句就要定气氛"],
+   ["<b>whumph</b>", "自造拟声词——帆布掀开的声音没有现成单词，作者就造一个。考官喜欢这种大胆而准确的声音捕捉"],
+   ["<b>gleaming pyramid</b> / <b>hisses and glitters like crushed stars</b>", "平凡事物的高级写法：橙子堆=发光的金字塔，碎冰=碾碎的星星。描写文的本事就是把菜市场写出诗意"],
+   ["<b>the dark, roasted river of coffee</b>", "暗喻：咖啡香是一条“流过整条街的河”——气味有了形状和流动感，紧接着 gust 把它吹下街，静物动了起来"],
+   ["<b>like dogs hearing a whistle</b>", "写“闻到”的反应而不是气味本身——店主们齐齐抬鼻子，比 it smelled good 生动一百倍"],
+   ["<b>as if it were a treasure map</b>", "细节人物：穿睡裤雨靴、攥着五块钱的小男孩——大场面里给一个小人物特写，画面立刻有了温度"],
+   ["<b>like a spilled box of crayons</b>", "颜色的总收束：不逐一形容每种颜色，而用一个孩子气的比喻打包全部——和市场的烟火气完美匹配"],
+   ["<b>this soft, half-lit, coffee-scented hour</b>", "结尾三连形容词定格“这一小时”，把描写升华成情感（只属于早起的人）——描写文的结尾要收在感受上"]
+  ],
+  zhNote: "【给妈妈的评分指引】这周是描写文（description），评分侧重变化：①结构分看“组织逻辑”——按时间（灯灭→日出）或空间（街口→深处）推进，杂乱堆砌的扣分；②内容分看“五感覆盖+细节具体度”——五感各出现≥1次给满，只有视觉的最多2分；③句式分看长短句和拟人/比喻的使用；④词汇分标准照旧。常见毛病：写成“There were... There were...”的清单——让孩子每写一样东西必须搭配一个动词或声音。"
+ }
+};
+
+/* ---------------- MATHS SET 4 (35 questions) ---------------- */
+const MATHS_QS = [
+{t:"位值", q:"What number is shown by 7 thousands, 0 hundreds, 4 tens and 9 ones?",
+ opts:["7,049","7,409","7,490","70,449"], a:0,
+ ex:"7千0百4十9个 = 7,049。0 占位不能省。"},
+{t:"位值", q:"Round 6,555 to the nearest ten.",
+ opts:["6,550","6,560","6,500","6,600"], a:1,
+ ex:"看个位：5 → 五入 → 6,560。只看个位这一位，别被后面成串的 5 吓到。"},
+{t:"数感", q:"Which number sentence is TRUE?",
+ opts:["4,099 > 4,101","3,987 < 3,978","5,432 > 5,423","2,222 < 2,222"], a:2,
+ ex:"5,432 vs 5,423：千百位相同，十位 3>2 → 成立。逐位比较，从高位开始。"},
+{t:"组数", q:"Using the digits 2, 5, 6 and 8 once each, what is the LARGEST 4-digit ODD number you can make?",
+ opts:["8,652","8,625","8,265","6,825"], a:1,
+ ex:"⚠️ 双条件（Lucas 专项）：要“最大”又要“奇数”。奇数 → 个位必须是 5（唯一的奇数字）。剩下 8,6,2 从大到小排前三位 → 862。答案 8,625。硬条件优先，再最大化。"},
+{t:"加法", q:"2,678 + 1,345 = ?",
+ opts:["4,023","4,013","3,923","4,123"], a:0,
+ ex:"个位 8+5=13 进1；十位 7+4+1=12 进1；百位 6+3+1=10 进1；千位 2+1+1=4 → 4,023。三连进位，竖式最稳。"},
+{t:"退位减法", q:"5,002 − 1,647 = ?",
+ opts:["3,355","3,455","3,365","4,645"], a:0,
+ ex:"“各减3”避开连环借位：5,002−1,647 = 4,999−1,644 = 3,355。中间有两个 0 的减法，先把被减数退到全 9。"},
+{t:"两步应用", q:"A shop had 500 comic books. It sold 126 on Monday and twice as many on Tuesday. How many were left?",
+ opts:["122","248","374","252"], a:0,
+ ex:"周二卖 126×2 = 252；两天共卖 126+252 = 378；剩 500−378 = 122。三步连环：先算“twice as many”，再合计，再从总数减。选 374 的只减了周一，选 248 的只减了周二——每个条件都要用上。"},
+{t:"巧算", q:"49 × 3 = ?",
+ opts:["147","149","137","157"], a:0,
+ ex:"巧算：49≈50，50×3=150，多算了 1×3=3 → 150−3=147。“借1还3”。"},
+{t:"乘法", q:"9 × 6 = ?",
+ opts:["45","54","56","63"], a:1,
+ ex:"六九五十四。9 的口诀技巧：9×6 = 60−6 = 54（乘9=乘10再减一次自己）。"},
+{t:"乘法", q:"38 × 5 = ?",
+ opts:["180","185","190","195"], a:2,
+ ex:"乘 5 技巧：先 ×10 再 ÷2：38×10=380，380÷2=190。或拆：30×5+8×5=150+40=190。"},
+{t:"除法", q:"84 ÷ 4 = ?",
+ opts:["21","22","24","28"], a:0,
+ ex:"拆数除法：80÷4=20，4÷4=1 → 21。两位数除法先拆成“整十+零头”。"},
+{t:"除法应用", q:"A librarian shares 75 stickers equally among 6 classes and keeps the remainder. How many stickers does she KEEP?",
+ opts:["12","3","6","5"], a:1,
+ ex:"75÷6 = 12 余 3 → 她留下余数 3 张。这次问的是“余数”本身——余数三兄弟第三种。每班 12 张是商，别选错对象。"},
+{t:"因数", q:"Which of these is a factor of 24?",
+ opts:["5","7","8","9"], a:2,
+ ex:"24÷8=3 整除 → 8 是因数。因数=能整除它的数：1,2,3,4,6,8,12,24。倍数向上数，因数向下找。"},
+{t:"倍数", q:"Counting by 25s from 0, which number will you say?",
+ opts:["115","165","175","190"], a:2,
+ ex:"25 的倍数尾数只有 00/25/50/75 → 175 ✓。25 数数和钱（25分硬币）、时间（一刻钟）都相通。"},
+{t:"分数", q:"Which fraction is the largest: 2/3, 1/2, 3/4 or 1/4?",
+ opts:["2/3","1/2","3/4","1/4"], a:2,
+ ex:"和 1 比较：3/4 只差 1/4 满；2/3 差 1/3 满；差得越少越大 → 3/4 最大。异分母比较的巧法：看“离 1 还差多少”。"},
+{t:"分数求量", q:"There are 32 students in a class. 3/8 of them wear glasses. How many students wear glasses?",
+ opts:["4","8","12","24"], a:2,
+ ex:"1/8 of 32 = 4，×3 = 12 人。分数求量标准两步：÷分母、×分子。"},
+{t:"小数", q:"Which decimal is the same as 1/2?",
+ opts:["0.2","0.5","1.2","0.15"], a:1,
+ ex:"1/2 = 0.5。常用分数-小数对照要背：1/2=0.5，1/4=0.25，3/4=0.75，1/10=0.1。钱是最好的教具：半元=50分。"},
+{t:"小数", q:"Which is the largest: 0.7, 0.09, 0.65 or 0.8?",
+ opts:["0.7","0.09","0.65","0.8"], a:3,
+ ex:"补齐位数比较：0.70 / 0.09 / 0.65 / 0.80 → 0.8 最大。⚠️ 0.09 不是“九”而是“百分之九”——位数多不等于大。"},
+{t:"时间推算", q:"A plane takes off at 11:20 am and lands at 1:05 pm the same day. How long is the flight?",
+ opts:["1 hour 45 minutes","2 hours 15 minutes","1 hour 85 minutes","2 hours 45 minutes"], a:0,
+ ex:"搭桥：11:20→12:00 是 40 分；12:00→1:05 是 1小时5分。40+65=105分 = 1小时45分。跨正午必拆段，1 hour 85 minutes 这种“没进位的时间”是钓鱼选项。"},
+{t:"时间", q:"A TV show is 40 minutes long. It ends at 7:15 pm. When did it start?",
+ opts:["6:35 pm","6:45 pm","7:55 pm","6:25 pm"], a:0,
+ ex:"倒推时间：7:15 往回 15 分到 7:00，再往回 25 分到 6:35。结束时间−时长=开始时间，倒推同样用搭桥法。"},
+{t:"日历", q:"Which of these years is a leap year?",
+ opts:["2025","2026","2027","2028"], a:3,
+ ex:"闰年能被 4 整除：2028÷4=507 ✓。闰年 2 月 29 天、全年 366 天。快速判断：末两位能否被4整除（28÷4=7 ✓）。"},
+{t:"测量", q:"How many centimetres are in 2.5 metres?",
+ opts:["25 cm","205 cm","250 cm","2,500 cm"], a:2,
+ ex:"1 m = 100 cm → 2.5×100 = 250 cm。米变厘米小数点右移两位。"},
+{t:"测量", q:"A recipe needs 1 kg of flour. Ben has 350 g. How much MORE flour does he need?",
+ opts:["650 g","750 g","350 g","1,350 g"], a:0,
+ ex:"1 kg = 1000 g；1000−350 = 650 g。单位不同先统一，再相减。"},
+{t:"3D图形", q:"Which net will fold into a cube?",
+ opts:["six squares in one straight row","a cross shape made of six squares","five squares in an L shape","four squares in a square block"], a:1,
+ ex:"十字形六个正方形能折成正方体（经典 net）。六个一排折不拢（会重叠），五个缺一面，四个田字更不行。家里可以剪纸验证——动手折过一次终身不忘。"},
+{t:"2D图形", q:"How many lines of symmetry does a rectangle (not a square) have?",
+ opts:["4","2","1","0"], a:1,
+ ex:"⚠️ 上周预告的陷阱来了：长方形只有 2 条对称轴（横中线、竖中线）。对角线不是——沿对角线对折两半对不上。可以用长方形纸当场折给孩子看。"},
+{t:"角度", q:"The minute hand of a clock moves from 12 to 3. Through how many degrees has it turned?",
+ opts:["45°","60°","90°","120°"], a:2,
+ ex:"12→3 是四分之一圈 = 360÷4 = 90°（直角）。钟面就是最好的角度教具：每大格 30°。"},
+{t:"位置", q:"On a grid map, the treasure is at D4. Starting from A1, you move 3 squares right and 3 squares up. Where are you?",
+ opts:["D4","C3","D3","E4"], a:0,
+ ex:"A1 右移3格：A→B→C→D（字母管横向）；上移3格：1→2→3→4 → D4，正好是宝藏！坐标=字母+数字，先横后竖。"},
+{t:"周长", q:"A rectangle has a perimeter of 20 cm. Its length is 7 cm. What is its width?",
+ opts:["3 cm","6 cm","13 cm","10 cm"], a:0,
+ ex:"周长20 → 长+宽 = 10 → 宽 = 10−7 = 3 cm。反求边长：先“周长÷2”得半圈，再减去已知边。选13的忘了除以2。"},
+{t:"面积", q:"A square has sides of 9 cm. What is its area?",
+ opts:["36 cm²","18 cm²","81 cm²","72 cm²"], a:2,
+ ex:"面积 = 9×9 = 81 cm²。选 36 的算成了周长（9×4）。面积用平方厘米 cm²，周长用 cm——看单位自查。"},
+{t:"容量", q:"A medicine spoon holds 5 mL. The bottle contains 200 mL. How many full spoons is that?",
+ opts:["40","20","25","45"], a:0,
+ ex:"200÷5 = 40 勺。容量除法，联系生活：一瓶药水喝多少次。"},
+{t:"数据", q:"The bar graph shows books read: Ann 8, Ben 5, Cam 11, Dee 8. Which statement is TRUE?",
+ opts:["Ben read the most","Ann and Dee read the same number","Cam read fewer than Ben","Dee read exactly 10"], a:1,
+ ex:"Ann=8, Dee=8 → 相同 ✓。数据题把每个选项当判断题逐一核对，全对才选。"},
+{t:"规律", q:"What is the next number: 80, 40, 20, 10, ___ ?",
+ opts:["0","5","2","8"], a:1,
+ ex:"每次 ÷2：10÷2=5。递减又不是等差（差是40,20,10）→ 试除法。"},
+{t:"规律", q:"The rule is “double, then add 1”. Starting from 3, what are the next two numbers?",
+ opts:["7 and 15","6 and 13","7 and 14","8 and 17"], a:0,
+ ex:"3→ 3×2+1=7 → 7×2+1=15。两步规则（乘再加）是 Year 4-5 规律题主力——先乘后加，顺序不能换。"},
+{t:"谜语", q:"Two numbers add to make 15. Their difference is 3. What are the two numbers?",
+ opts:["8 and 7","9 and 6","10 and 5","12 and 3"], a:1,
+ ex:"和差问题（压轴经典）：验证 9+6=15 ✓，9−6=3 ✓。快解公式：大数=(和+差)÷2=(15+3)÷2=9。也可以从选项逐个验证——两个条件都要过关。"},
+{t:"倒推", q:"Lily buys a book and a pen. The book costs 3 times as much as the pen. Together they cost $24. How much is the BOOK?",
+ opts:["$6","$12","$18","$8"], a:2,
+ ex:"份数法：笔=1份，书=3份，共4份=$24 → 每份$6 → 书=3×6=$18。⚠️ 问的是书（3份），选$6的答成了笔。份数法+看清问谁。"}
+];
+return {PASSAGES, ENG_QS, VOCAB, VOCAB_QS, WRITING, MATHS_QS};})();
+WEEKS[5] = (function(){
+const WEEK = 5;
+
+/* ---------------- PASSAGES ---------------- */
+const PASSAGES = {
+p1: {
+ title: "The Locked Room in the Library",
+ text: [
+"Every school has its legends. At Marlow Primary, the legend was the locked room at the back of the library — a narrow green door behind the atlas shelf, with a brass keyhole and no key. Ask a teacher what was inside and you would get a different answer every time: old exam papers, broken chairs, the lost property of children who had grown up and moved away.",
+"Priya and Sam, the library monitors, had a Friday-lunchtime ritual: they would press one eye each to the keyhole and report what they saw. This was, always, nothing. The keyhole was black as a full stop.",
+"Until the Friday it wasn't.",
+"\"There's light,\" whispered Sam, jerking back. \"Moving light. Like someone's walking around with a lamp.\"",
+"Priya looked. A warm yellow glow swayed gently on the other side, and with it came a smell — dust and paper and something sweeter, like vanilla. Librarians will tell you that old books, as they age, actually release that smell; the two of them only knew it made their hearts thump.",
+"They should have reported it. Instead — because mysteries are a kind of gravity — Sam fetched the enormous ring of spare keys from the peg in the office while Mrs Okafor was busy at the returns desk. The seventh key fitted. The lock turned with a soft, well-oiled click, which was strange in itself: rusty locks are stiff, and this door was supposed to have been shut for fifty years.",
+"The room behind the green door was small and round, with a ceiling that rose to a point like a wizard's hat. Bookshelves curved around the walls, and every book on them was handwritten. Diaries. Hundreds and hundreds of diaries, each spine labelled with a name and two dates.",
+"On a desk in the centre of the room, a lamp was burning. Beside it lay an open notebook, its pages still blank, and a card in curling ink:",
+"\"Every child who has ever loved this library has left a story in this room, whether they knew it or not. The shelves keep what the heart cannot. One day this book will be yours — but not yet. Lock the door behind you, and come back when you have a story worth keeping.\"",
+"They never told anyone. They locked the door, returned the keys, and went back to stamping books as if the world had not quietly changed shape during lunchtime.",
+"But if you visit Marlow Primary today, many years later, you will find two things worth noticing. The atlas shelf has been moved slightly, so that the green door is easier to reach. And the library is run by two head librarians — a Ms Sharma and a Mr Field — who are famous for one strange rule: no student is ever, ever asked what they are scribbling in the back of their notebook.",
+"Some doors, once opened, stay open somewhere inside you."
+ ],
+ zh: "【中文大意】每所学校都有传说。马洛小学的传说是图书馆最里面那扇上锁的绿门——黄铜钥匙孔、没有钥匙，老师们的说法五花八门（旧试卷、坏椅子、长大离开的孩子们的失物）。图书管理员小助手普莉娅和萨姆每周五午休都有个仪式：轮流贴着钥匙孔看一眼，汇报“什么都没有”——钥匙孔黑得像个句号。直到某个周五不再如此：“有光，”萨姆说，“移动的光，像有人提着灯在走。”普莉娅也看到了暖黄的光晕，还闻到一种气味：灰尘、纸张，还有一丝甜，像香草——图书馆员会告诉你，老书变旧时真的会释放这种气味。他们本该报告老师，但“谜团是一种引力”——萨姆趁管理员忙碌时取来备用钥匙串，第七把插进去就开了。锁转动的声音顺滑得反常：生锈的锁应该很涩，而这扇门据说锁了五十年。门后是个小圆屋，屋顶尖得像巫师帽，环形书架上全是手写的书——日记，成百上千本，书脊上写着名字和两个日期。屋中央的桌上亮着一盏灯，旁边摊着一本空白笔记本和一张字迹卷曲的卡片：“每个爱过这座图书馆的孩子，都在这间屋里留下过一个故事，无论他们自己知不知道。书架替心留住留不住的东西。有一天这本本子会属于你——但不是现在。锁好门，等你有了值得保存的故事再回来。”他们守住秘密：锁门、还钥匙、回去盖借书章，仿佛世界没有在午休时悄悄改变形状。但如果你今天造访马洛小学，会注意到两件事：地图册书架被挪开了一点，绿门变得容易靠近了；图书馆由两位馆长共同管理——夏尔马女士和菲尔德先生，他们以一条怪规矩闻名：永远不问任何学生在笔记本背面涂写什么。有些门，一旦打开，就永远开在你心里的某个地方。"
+},
+p2: {
+ title: "The Dance Language of Honeybees",
+ text: [
+"Imagine finding a brilliant new restaurant and having no words to tell your friends where it is. For honeybees, this problem is a matter of life and death — a hive may starve if its foragers cannot share the location of food. Bees solved the problem millions of years ago, and their solution is one of the wonders of the animal kingdom: they dance.",
+"THE WAGGLE DANCE — When a forager bee discovers a rich patch of flowers, she flies home and performs a figure-eight dance on the vertical honeycomb, surrounded by her sisters. The heart of the dance is the \"waggle run\": the bee walks in a straight line while shaking her body rapidly from side to side, then circles back and repeats. Packed into this simple movement is a precise set of directions.",
+"A LIVING COMPASS — The direction of the waggle run tells the other bees which way to fly. Straight up the comb means \"fly towards the sun\". Thirty degrees to the right of vertical means \"fly thirty degrees to the right of the sun\". The duration of the waggle tells them the distance: roughly, each second of waggling means about one kilometre of flight. A long, enthusiastic waggle means a long journey; a short buzz means the flowers are practically next door.",
+"HOW DO WE KNOW? — The code was cracked by an Austrian scientist named Karl von Frisch, who spent decades watching bees in glass-walled observation hives, patiently marking individual bees with tiny dots of paint. Many scientists at first refused to believe him — an insect with a brain smaller than a grass seed, giving compass directions? But experiment after experiment proved him right, and in 1973 his work won a Nobel Prize.",
+"MORE THAN A MAP — Later researchers discovered the dance is also a debate. Scout bees searching for a new home will dance for different locations, and bees gradually join the dance they find most convincing, until the swarm reaches an agreement and moves house together. In other words, bees do not just give directions — they vote.",
+"The next time you see a bee bumping clumsily against a flower, remember: she may look like a simple creature, but she belongs to a society with maps, elections and a language written entirely in movement — no words required."
+ ],
+ zh: "【中文大意】想象你发现了一家好餐厅，却没有语言告诉朋友位置——对蜜蜂来说这是生死问题：采集蜂若不能分享食物地点，蜂巢可能饿死。蜜蜂几百万年前就解决了：它们跳舞。采集蜂发现丰盛花田后飞回巢，在垂直的蜂巢面上跳“8字舞”，核心是“摇摆直线段”：直线行走同时快速左右摆动身体，然后绕回重复。这个简单动作里装着精确的方向指令：直线段的方向告诉同伴往哪飞——垂直向上=朝太阳飞；偏右30度=朝太阳偏右30度飞。摇摆的时长表示距离：大约每摇1秒=飞1公里。破解这套密码的是奥地利科学家卡尔·冯·弗里施：他用几十年时间观察玻璃观察巢，耐心给单只蜜蜂点上颜料标记。起初很多科学家拒绝相信——脑子比草籽还小的昆虫会报罗盘方位？但一次次实验证明他是对的，1973年他因此获诺贝尔奖。后来的研究者发现，舞蹈还是一场辩论：侦察蜂为不同的新家地点各自起舞，其他蜜蜂逐渐加入自己觉得最有说服力的舞，直到蜂群达成一致、集体搬家——蜜蜂不只指路，它们投票。下次看到蜜蜂笨拙地撞向花朵，请记住：它属于一个有地图、有选举的社会，使用一种完全由动作书写、不需要一个单词的语言。"
+}
+};
+
+/* ---------------- ENGLISH QUESTIONS ---------------- */
+const ENG_QS = [
+// P1 (8)
+{p:"p1", t:"技巧手法", q:"“The keyhole was black as a full stop.” Why is this an effective comparison?",
+ opts:["Full stops are found in libraries, which suits the setting","It suggests the keyhole showed a tiny, dark ‘nothing’ — an ending with nothing beyond it","It shows the keyhole was perfectly round","Both B and, fittingly for a story about books, A"], a:3,
+ ex:"高阶手法题：这个明喻一石二鸟——句号是“小而黑的终点”（每周五看到的都是“没有下文”），而句号又属于书的世界，和图书馆场景暗暗呼应。两层都对 → 选 D。遇到“Both“选项要分别验证每一半。"},
+{p:"p1", t:"细节", q:"What did the card on the desk ask Priya and Sam to do?",
+ opts:["report the room to Mrs Okafor immediately","take the blank notebook home and fill it","lock the door and return when they had a story worth keeping","move the atlas shelf away from the door"], a:2,
+ ex:"卡片原文：Lock the door behind you, and come back when you have a story worth keeping。B 相反（notebook 要留下，one day... but not yet）。"},
+{p:"p1", t:"词义", q:"“…because mysteries are a kind of gravity…” — the author means that mysteries:",
+ opts:["are usually dangerous and heavy","pull people towards them in a way that is hard to resist","only exist in libraries","make people fall over"], a:1,
+ ex:"暗喻：引力把物体拉向自己，谜团把好奇的人“拉”过去——解释了两人为何明知该报告却去开门。比喻题永远找本体喻体的共同点：拉力。"},
+{p:"p1", t:"推理", q:"Why was the lock's “soft, well-oiled click” strange?",
+ opts:["The door was supposed to have been shut for fifty years, so the lock should have been rusty and stiff","Spare keys never work on old locks","Mrs Okafor had forbidden oiling the locks","The door usually creaked loudly"], a:0,
+ ex:"原文自己解释：rusty locks are stiff, and this door was supposed to have been shut for fifty years——锁太顺滑说明有人一直在用/维护这扇门。这是“有大人知道秘密”的伏笔，与结尾呼应。"},
+{p:"p1", t:"推理", q:"Who are “Ms Sharma and Mr Field” at the end of the story most likely to be?",
+ opts:["two new teachers who found the room later","Priya and Sam, who grew up and returned to run the library","the children whose diaries are on the shelves","the school's first librarians, still working after fifty years"], a:1,
+ ex:"推理拼图：普莉娅的姓是 Sharma（第2段 library monitors → Priya and Sam）；Sam 的姓没直接给，但“两位馆长+那条怪规矩+挪开的书架”都指向长大后的他们。⚠️ 需要跨段联系首尾——这类“隐藏身份”题是高分段孩子的分水岭。"},
+{p:"p1", t:"推理", q:"Why do the two head librarians never ask students what they are scribbling in their notebooks?",
+ opts:["They are too busy to care about student notebooks","They know those scribbles may be the ‘stories worth keeping’ that the room collects","School rules forbid reading student property","They think scribbling is bad for handwriting"], a:1,
+ ex:"呼应卡片的话：每个爱图书馆的孩子都会留下故事。他们保护孩子们“正在生长的故事”——这条怪规矩就是他们守护绿门秘密的方式。"},
+{p:"p1", t:"排序", q:"Put these events in order: 1. The seventh key fits the lock  2. Sam sees moving light  3. They read the card  4. They fetch the spare keys",
+ opts:["2, 4, 1, 3","4, 2, 1, 3","2, 1, 4, 3","2, 4, 3, 1"], a:0,
+ ex:"看到光（2）→ 取钥匙串（4）→ 第七把打开（1）→ 读卡片（3）。按情节推进排列，注意取钥匙在开锁前。"},
+{p:"p1", t:"主旨", q:"“Some doors, once opened, stay open somewhere inside you.” What does the final line mean?",
+ opts:["The green door was never locked again","Powerful experiences keep influencing us long after they end","You should always leave doors open in a library","Priya and Sam forgot to lock the door"], a:1,
+ ex:"结尾双关：字面的门锁上了，心里的门永远开着——那次经历塑造了他们的一生（回来当馆长）。字面义 vs 比喻义，主旨题选比喻义。"},
+// P2 (7)
+{p:"p2", t:"细节", q:"Why is sharing food locations “a matter of life and death” for bees?",
+ opts:["Bees fight over flowers","A hive may starve if foragers cannot share where food is","Dancing uses up all the bees' energy","Flowers only bloom for one day"], a:1,
+ ex:"第一段：a hive may starve if its foragers cannot share the location of food。开头的“为什么重要”常设一题。"},
+{p:"p2", t:"细节", q:"In the waggle dance, what does dancing straight UP the honeycomb mean?",
+ opts:["fly away from the sun","fly towards the sun","the food is directly above the hive","danger is near"], a:1,
+ ex:"第三段：Straight up the comb means “fly towards the sun”。向上=朝太阳，偏角=对应偏离太阳的角度——蜂巢面是一张以太阳为北的地图。"},
+{p:"p2", t:"数字细节", q:"Roughly how far away is the food if a bee waggles for THREE seconds?",
+ opts:["about 3 metres","about 30 metres","about 3 kilometres","about 300 kilometres"], a:2,
+ ex:"each second of waggling ≈ one kilometre → 3秒 ≈ 3公里。数字细节+小换算，考的是把规则应用到新数字。"},
+{p:"p2", t:"推理", q:"Why did many scientists at first refuse to believe von Frisch?",
+ opts:["He had no experiments to show them","They could not believe an insect with such a tiny brain could give compass directions","He refused to let anyone watch his bees","His observation hives were made of glass"], a:1,
+ ex:"原文反问句：an insect with a brain smaller than a grass seed, giving compass directions? 科学史套路：颠覆认知的发现总先被怀疑，再被“experiment after experiment“证实。"},
+{p:"p2", t:"细节", q:"What did later researchers discover about the dance?",
+ opts:["It is also a debate — bees join the most convincing dance until the swarm agrees on a new home","It only works on sunny days","Only the queen is allowed to dance","The dance changes every year like fashion"], a:0,
+ ex:"MORE THAN A MAP 一节：侦察蜂为不同地点起舞，其他蜂逐渐加入最有说服力的舞 → 蜂群“投票”搬家。"},
+{p:"p2", t:"篇章结构", q:"What is the purpose of the section “HOW DO WE KNOW?”",
+ opts:["to describe the waggle run in more detail","to explain the scientific evidence behind the discovery and who found it","to argue that bees are smarter than humans","to describe how honey is made"], a:1,
+ ex:"科普文的标准板块：先讲现象（舞蹈），再讲“我们怎么知道的”（科学家+方法+证据+诺奖）。识别每一节的功能是篇章结构题的核心。"},
+{p:"p2", t:"主旨", q:"What is the main idea of the whole passage?",
+ opts:["Bees are clumsy but beautiful insects","Honeybees have a precise movement-based language for sharing directions — and even making group decisions","Karl von Frisch was the greatest scientist of his century","Animals cannot really communicate"], a:1,
+ ex:"主旨=舞蹈语言（指路）+ 升级发现（投票）。A 只是结尾的修辞，C 只是其中一节——主旨必须罩住全文所有段落。"}
+];
+
+/* ---------------- VOCABULARY ---------------- */
+const VOCAB = [
+{w:"legend", ipa:"/ˈledʒənd/", pos:"n.", cn:"传说", def:"an old story that may not be true", eg:"The legend of the lake monster drew many visitors.", egcn:"湖怪的传说吸引了许多游客。"},
+{w:"ritual", ipa:"/ˈrɪtʃuəl/", pos:"n.", cn:"仪式；惯例", def:"something done regularly in the same way", eg:"Hot chocolate on Friday night was a family ritual.", egcn:"周五晚喝热可可是家里的固定仪式。"},
+{w:"forbidden", ipa:"/fəˈbɪdn/", pos:"adj.", cn:"被禁止的", def:"not allowed", eg:"The tower was forbidden to visitors.", egcn:"这座塔禁止游客进入。"},
+{w:"gleam", ipa:"/ɡliːm/", pos:"n./v.", cn:"微光；闪烁", def:"to shine softly", eg:"A gleam of gold showed through the dust.", egcn:"灰尘中透出一点金光。"},
+{w:"vertical", ipa:"/ˈvɜːtɪkl/", pos:"adj.", cn:"垂直的", def:"standing straight up", eg:"The climbers faced a vertical cliff.", egcn:"登山者面对垂直的峭壁。"},
+{w:"precise", ipa:"/prɪˈsaɪs/", pos:"adj.", cn:"精确的", def:"exact and accurate", eg:"A watchmaker's work must be precise.", egcn:"钟表匠的工作必须精确。"},
+{w:"duration", ipa:"/djuˈreɪʃn/", pos:"n.", cn:"持续时间", def:"the length of time something lasts", eg:"The duration of the flight is two hours.", egcn:"航班时长为两小时。"},
+{w:"enthusiastic", ipa:"/ɪnˌθjuːziˈæstɪk/", pos:"adj.", cn:"热情的", def:"showing great excitement and interest", eg:"The enthusiastic crowd cheered every goal.", egcn:"热情的观众为每个进球欢呼。"},
+{w:"observation", ipa:"/ˌɒbzəˈveɪʃn/", pos:"n.", cn:"观察", def:"watching something carefully to learn about it", eg:"Careful observation revealed the bird's nest.", egcn:"仔细观察后发现了鸟巢。"},
+{w:"convincing", ipa:"/kənˈvɪnsɪŋ/", pos:"adj.", cn:"有说服力的", def:"able to make people believe something", eg:"Her argument was so convincing that everyone agreed.", egcn:"她的论证很有说服力，大家都同意了。"},
+{w:"swarm", ipa:"/swɔːm/", pos:"n./v.", cn:"蜂群；成群移动", def:"a large moving group of insects or people", eg:"A swarm of bees settled in the old oak.", egcn:"一群蜜蜂落在老橡树上。"},
+{w:"clumsily", ipa:"/ˈklʌmzɪli/", pos:"adv.", cn:"笨拙地", def:"in an awkward, uncoordinated way", eg:"The puppy clumsily chased its own tail.", egcn:"小狗笨拙地追着自己的尾巴。"},
+{w:"agreement", ipa:"/əˈɡriːmənt/", pos:"n.", cn:"一致；协议", def:"when people share the same opinion or decision", eg:"After a long debate, they finally reached an agreement.", egcn:"长时间辩论后，他们终于达成一致。"},
+{w:"patiently", ipa:"/ˈpeɪʃntli/", pos:"adv.", cn:"耐心地", def:"calmly, without getting annoyed while waiting", eg:"She patiently untangled every knot in the kite string.", egcn:"她耐心地解开风筝线上的每一个结。"},
+{w:"scribble", ipa:"/ˈskrɪbl/", pos:"v./n.", cn:"涂写；潦草地写", def:"to write quickly and untidily", eg:"He scribbled the idea on the back of his hand.", egcn:"他把灵感潦草地写在手背上。"}
+];
+
+const VOCAB_QS = [
+{t:"词汇", q:"“Something done regularly in the same way” — which word matches?",
+ opts:["legend","ritual","duration","swarm"], a:1,
+ ex:"ritual = 仪式、固定做法。普莉娅和萨姆的 Friday-lunchtime ritual 就是每周五贴钥匙孔。"},
+{t:"词汇", q:"The bee's waggle run tells other bees the ______ of the flight — how long it will take.",
+ opts:["observation","duration","agreement","legend"], a:1,
+ ex:"duration = 持续时间。dur-（持续）词根：during、durable（耐用）同源。"},
+{t:"词汇", q:"Entry to the locked room was strictly ______.",
+ opts:["forbidden","convincing","precise","vertical"], a:0,
+ ex:"forbidden = 被禁止的（forbid 的过去分词作形容词）。the Forbidden City = 紫禁城——就是这个词。"},
+{t:"词汇", q:"A ladder leans against the wall, but a flagpole stands ______.",
+ opts:["clumsily","patiently","vertical","precise"], a:2,
+ ex:"vertical = 垂直的（旗杆直立）。反义词 horizontal（水平的）一起记。蜜蜂在 vertical honeycomb 上跳舞。"},
+{t:"词汇", q:"Which word means “exact and accurate”?",
+ opts:["enthusiastic","precise","convincing","forbidden"], a:1,
+ ex:"precise = 精确的。蜜蜂舞蹈是 a precise set of directions；数学答案也要 precise。"},
+{t:"词汇", q:"The detective's explanation was so ______ that even the doubters believed him.",
+ opts:["vertical","clumsy","convincing","forbidden"], a:2,
+ ex:"convincing = 有说服力的（convince 说服 + -ing）。蜜蜂加入“最有说服力的舞”用的正是这个词。"},
+{t:"词汇", q:"A ______ of locusts darkened the afternoon sky.",
+ opts:["ritual","swarm","gleam","scribble"], a:1,
+ ex:"swarm = 成群的昆虫（蝗群、蜂群）。a swarm of bees/locusts 固定搭配；swarm 也可作动词：tourists swarmed into the square。"},
+{t:"词汇", q:"Von Frisch ______ marked each bee with a tiny dot of paint, year after year.",
+ opts:["patiently","clumsily","vertically","enthusiastically"], a:0,
+ ex:"patiently = 耐心地——几十年、一只只标记，正是耐心的极致。clumsily（笨拙地）与科学家的精细操作相反。"},
+{t:"词汇", q:"“To write quickly and untidily” — which word matches?",
+ opts:["gleam","observe","scribble","swarm"], a:2,
+ ex:"scribble = 涂写。故事结尾馆长们从不问学生在本子上 scribbling 什么——因为那可能是“值得保存的故事”的开头。"},
+{t:"词汇", q:"Through the keyhole they saw a faint ______ of lamplight.",
+ opts:["duration","gleam","agreement","ritual"], a:1,
+ ex:"gleam = 微光。faint gleam（微弱的光）是高频搭配；上周词 faint 回归复现——旧词会在新卷里反复出现，这是刻意安排。"}
+];
+
+/* ---------------- WRITING ---------------- */
+const WRITING = {
+ title: "The Photograph That Should Not Exist",
+ timeMin: 25,
+ prompt: "While clearing out a drawer, your character finds a photograph that is impossible. Perhaps it shows them in a place they have never been. Perhaps it shows something that has not happened yet. Perhaps someone in it should not be there at all.\n\nWrite the story. Your ending MUST contain a twist — something the reader does not see coming, but which makes perfect sense afterwards. (Aim for at least 150 words.)",
+ checklist: [
+  "开头从“发现照片的瞬间”写起，第一段就让读者看到照片上不对劲的地方",
+  "中间至少埋 2 个伏笔（细节线索），结尾反转时读者能“回想起来”",
+  "反转要“意外但合理”——不能是做梦、不能凭空冒出新人物",
+  "用上至少 3 个本周词表词（precise, gleam, scribble, patiently...）",
+  "短句制造紧张，长句铺垫回忆——两种节奏都要出现",
+  "结尾反转后加一句“余味”收尾，不要在反转句戛然而止"
+ ],
+ model: {
+  paras: [
+"The photograph was at the bottom of Dad's desk drawer, under the spare batteries and a scribble of old receipts — and it was of me.",
+"That was not the impossible part. There are hundreds of photos of me. The impossible part was the background: I was standing, grinning, gap-toothed, in front of a lighthouse — <b>a red-and-white striped lighthouse I had never visited in my life.</b>",
+"I turned it over. On the back, in Dad's small, precise handwriting, was a date. <b>This summer. Six weeks from now.</b>",
+"My first thought was: a joke. Dad loved editing photos; last year he had put Grandma on the moon for her birthday card. But something stopped me. In the photo, my left arm was in a plaster cast, signed all over in green marker. <b>I have never broken a bone.</b>",
+"At dinner I watched Dad patiently saw his potatoes and said nothing. The photo hummed in my pocket <b>like a small trapped wasp.</b>",
+"The next morning, it happened. Rollerblades, the driveway, a moment of showing off — then the world tipped, the ground swung up, and I heard the crack before I felt it. At the hospital, a nurse with kind eyes and a green marker was the first to sign my brand-new plaster cast.",
+"\"Bad luck, mate,\" said Dad, strangely calm. \"Tell you what — when the cast comes off, we'll celebrate. Road trip. Anywhere you like.\"",
+"I already knew, with a certainty that made my stomach float, exactly where we would go. But that is still not the twist.",
+"The twist came at the lighthouse, six weeks later, when Dad raised his old camera and told me to smile. Because just before the shutter clicked, he lowered the camera, looked at me for a long moment, and said quietly:",
+"<b>\"When I was your age, I found a photo like this in MY father's drawer. One day, in your own drawer, your kid will find this one. Try not to leave it under the batteries — it took me years to find mine.\"</b>",
+"I smiled. Gap-toothed. The shutter clicked.",
+"<b>Somewhere in the future, a drawer is already waiting.</b>"
+  ],
+  annos: [
+   ["<b>a red-and-white striped lighthouse I had never visited in my life</b>", "第一段末就亮出“不可能”——描写具体（红白条纹）才让“没去过”有冲击力。开头任务：让读者立刻看见谜"],
+   ["<b>This summer. Six weeks from now.</b>", "两个残缺短句单独成段——信息炸弹用最少的字投放。日期是伏笔①"],
+   ["<b>I have never broken a bone.</b>", "伏笔②：石膏+绿色马克笔签名。此刻是谜，滚轴事故后读者恍然大悟——好伏笔=第一次读是细节，第二次读是线索"],
+   ["<b>like a small trapped wasp.</b>", "口袋里的照片“嗡嗡作响像困住的黄蜂”——把心理压力写成体感，比 I was nervous 高级得多"],
+   ["<b>“When I was your age, I found a photo like this in MY father's drawer...”</b>", "真正的反转：这不是一张预言照片，而是一个代代相传的循环——爸爸一直都知道。意外（读者以为谜已解开）但合理（爸爸的“strangely calm“早已埋下）"],
+   ["<b>Somewhere in the future, a drawer is already waiting.</b>", "反转后的“余味句”：把循环推向未来，一句话让故事在合上后仍在读者脑中继续——这就是 checklist 最后一条的示范"]
+  ],
+  zhNote: "【给妈妈的评分指引】本周核心考“反转+伏笔”：①结构分重点查伏笔——让孩子自己圈出埋了哪几个伏笔、反转时是否回收（没有伏笔的“硬反转”结构分≤2）；②内容分看反转是否“意外但合理”（做梦结尾/外星人突降=1分）；③句式看短句爆点与长句铺垫的切换；④词汇照旧。这是第一阶段前 5 周的最后一篇——对比 Week 1 的作文，给孩子看自己的进步，然后把 5 篇作文+错题表一起发 Claude 做第一次复盘。"
+ }
+};
+
+/* ---------------- MATHS SET 5 (35 questions) — 5套复盘前的小模考 ---------------- */
+const MATHS_QS = [
+{t:"位值", q:"What is the value of the digit 9 in 29,406?",
+ opts:["9","900","9,000","90,000"], a:2,
+ ex:"9 在千位 → 9,000。五位数登场：从右往左个、十、百、千、万。29,406 读作 twenty-nine thousand, four hundred and six。"},
+{t:"数感", q:"Which number is exactly halfway between 300 and 500?",
+ opts:["350","400","450","405"], a:1,
+ ex:"中点 = (300+500)÷2 = 400。数轴上找中点：两端相加除以2。"},
+{t:"估算", q:"A stadium holds 18,750 people. Round this to the nearest thousand.",
+ opts:["18,000","19,000","18,700","20,000"], a:1,
+ ex:"看百位：7 ≥ 5 → 进 → 19,000。"},
+{t:"组数", q:"Using digits 3, 6 and 9 once each, how many 3-digit numbers can you make that are LESS THAN 600?",
+ opts:["6","4","2","3"], a:2,
+ ex:"⚠️ 条件筛选（Lucas 专项）：小于600 → 首位只能是 3（6、9 开头都 ≥600）。首位=3：369, 396 → 只有 2 个。全排列 6 个里筛出 2 个——条件先行，再数个数。"},
+{t:"加法", q:"3,456 + 2,544 = ?",
+ opts:["5,990","6,000","6,010","5,900"], a:1,
+ ex:"观察：456+544 = 1,000 → 3,000+2,000+1,000 = 6,000。先看个位十位能否凑整，凑整意识是速算的核心。"},
+{t:"退位减法", q:"8,000 − 3,275 = ?",
+ opts:["4,725","4,735","5,275","4,825"], a:0,
+ ex:"各减1法：7,999−3,274 = 4,725。或验算：4,725+3,275 = 8,000 ✓。减法验算用加法。"},
+{t:"两步应用", q:"Ella has $50. She buys 3 books at $9 each and a bookmark for $4. How much money does she have left?",
+ opts:["$19","$23","$27","$37"], a:0,
+ ex:"3×9=27，27+4=31，50−31=19。三步：乘法→加法→减法。列个竖式清单：花费合计再一次性减。"},
+{t:"巧算", q:"What is 4 × 17 × 25?",
+ opts:["1,700","425","1,600","1,800"], a:0,
+ ex:"重排：4×25=100（好朋友数！），100×17=1,700。乘法交换律+结合律：先把凑整的对子结合。见到 4 和 25、2 和 5，条件反射先配对。"},
+{t:"乘法", q:"47 × 6 = ?",
+ opts:["242","272","282","292"], a:2,
+ ex:"拆：40×6=240，7×6=42，240+42=282。"},
+{t:"除法", q:"96 ÷ 8 = ?",
+ opts:["11","12","13","14"], a:1,
+ ex:"拆：80÷8=10，16÷8=2 → 12。"},
+{t:"除法应用", q:"A farmer packs 130 eggs into cartons of 12. How many cartons can he fill COMPLETELY?",
+ opts:["11","10","12","9"], a:1,
+ ex:"130÷12 = 10 余 10 → 装满 10 盒（剩10个不够一盒）。“完整装满”取商。下一问如果是“全部装走要几盒”就要进一=11。同一情境两种问法，审题定生死。"},
+{t:"混合运算", q:"12 + 8 × 5 = ?",
+ opts:["100","52","60","45"], a:1,
+ ex:"⚠️ 运算顺序：先乘后加！8×5=40，12+40=52。从左往右算成 20×5=100 是最经典的顺序错误。Year 5 内容提前渗透。"},
+{t:"分数", q:"What is 2/5 of 35?",
+ opts:["7","14","21","10"], a:1,
+ ex:"1/5 of 35 = 7，×2 = 14。"},
+{t:"分数加法", q:"3/8 + 2/8 = ?",
+ opts:["5/16","5/8","6/8","1/2"], a:1,
+ ex:"同分母分数相加：分子相加、分母不变 → 5/8。⚠️ 分母不相加！3/8+2/8=5/16 是最高频的分数错误。披萨图想一想：3块+2块=5块，饼没变还是切8块。"},
+{t:"小数", q:"0.25 + 0.5 = ?",
+ opts:["0.30","0.75","0.255","1.25"], a:1,
+ ex:"对齐小数点：0.25+0.50 = 0.75。用钱想：25分+50分=75分。0.5 就是 0.50——末尾补 0 再加。"},
+{t:"小数", q:"Which number is between 3.2 and 3.8?",
+ opts:["3.09","3.55","3.85","2.9"], a:1,
+ ex:"3.2 < 3.55 < 3.8 ✓。3.09 < 3.2（0.09<0.2）；3.85 > 3.8。小数比大小先补齐位数再逐位比。"},
+{t:"钱", q:"Apples cost $4 per kg. Pears cost $6 per kg. Mum buys 2 kg of apples and 1.5 kg of pears. How much does she pay?",
+ opts:["$17","$15","$19","$16"], a:0,
+ ex:"苹果 2×4=8；梨 1.5×6=9；共 8+9=17 元。1.5×6 = 6+3（1公斤6元+半公斤3元）。半公斤的处理是本题考点。"},
+{t:"时间推算", q:"A bakery opens at 6:30 am and closes at 2:15 pm. How long is it open?",
+ opts:["7 hours 45 minutes","8 hours 15 minutes","7 hours 15 minutes","8 hours 45 minutes"], a:0,
+ ex:"6:30→12:00 是 5小时30分；12:00→2:15 是 2小时15分；合计 7小时45分。跨午两段式，分和分相加（30+15=45 不进位）。"},
+{t:"时间", q:"A train leaves every 15 minutes. The first train is at 6:05 am. What time is the FOURTH train?",
+ opts:["6:50 am","6:35 am","7:05 am","6:45 am"], a:0,
+ ex:"⚠️ 第1班 6:05，第4班 = 再过 3 个间隔（不是4个！）：6:05+45分 = 6:50。栅栏问题：n 班车之间只有 n−1 个间隔——和“夜数=天数−1“同源。"},
+{t:"日历", q:"Lily's birthday is on 28 August. Today is 9 August. How many days until her birthday?",
+ opts:["19","18","20","21"], a:0,
+ ex:"28−9 = 19 天。检验：9号过19天是28号 ✓（不含今天、含生日当天）。“从A日到B日”直接相减即可；若问“包含两端共几天”才 +1。"},
+{t:"测量", q:"Which unit is best for measuring the distance between two cities?",
+ opts:["centimetres","metres","kilometres","millimetres"], a:2,
+ ex:"城市间距离用 kilometres（公里）。mm→cm→m→km 每级换算：10, 100, 1000。悉尼到墨尔本约 880 km。"},
+{t:"测量", q:"A jug contains 1.5 litres of juice. Ben pours out 3 glasses of 250 mL each. How much juice is LEFT?",
+ opts:["750 mL","1,250 mL","500 mL","1 litre"], a:0,
+ ex:"倒出 3×250 = 750 mL；1.5 L = 1,500 mL；剩 1,500−750 = 750 mL。单位统一→乘法→减法，三步连环。"},
+{t:"3D图形", q:"A triangular prism has how many faces, edges and vertices?",
+ opts:["5 faces, 9 edges, 6 vertices","4 faces, 6 edges, 4 vertices","6 faces, 12 edges, 8 vertices","5 faces, 8 edges, 5 vertices"], a:0,
+ ex:"三棱柱（帐篷形）：2三角+3长方=5面；棱9条；顶点6个。验证欧拉公式：面+顶点−棱 = 5+6−9 = 2 ✓——所有多面体都满足，检验神器。"},
+{t:"2D图形", q:"Which triangle has ALL sides of different lengths?",
+ opts:["equilateral triangle","isosceles triangle","scalene triangle","right triangle"], a:2,
+ ex:"scalene = 不等边三角形。equilateral 三边等，isosceles 两边等，scalene 全不等。right triangle 说的是角不是边——分类标准不同，可以叠加（可以是 right scalene）。"},
+{t:"对称", q:"Which capital letter has exactly ONE line of symmetry?",
+ opts:["H","O","A","N"], a:2,
+ ex:"A 只有竖直一条对称轴。H 有 2 条（横+竖），O 有无数条，N 一条都没有（只有旋转对称）。字母对称是澳洲考试常客——把26个字母分分类。"},
+{t:"角度", q:"An angle measures 120 degrees. It is:",
+ opts:["an acute angle","a right angle","an obtuse angle","a straight angle"], a:2,
+ ex:"120° 在 90° 和 180° 之间 → obtuse（钝角）。acute <90°，right =90°，obtuse 90°-180°，straight =180°。角度四分类+英文名必背。"},
+{t:"位置", q:"Sam walks 2 blocks north, 3 blocks east, then 2 blocks south. Where is he now compared to his start?",
+ opts:["3 blocks east","2 blocks north","3 blocks west","back at the start"], a:0,
+ ex:"北2 和 南2 抵消 → 只剩东3。位移抵消思想：相反方向互相消掉。画十字坐标走一遍最直观。"},
+{t:"周长", q:"An L-shaped figure is made by joining two rectangles. Its outside edges measure 6, 4, 2, 2, 4, and 2 cm. What is its perimeter?",
+ opts:["20 cm","18 cm","22 cm","16 cm"], a:0,
+ ex:"周长=所有外边之和：6+4+2+2+4+2 = 20 cm。不规则图形周长=沿边走一圈全加。检验：L形的对边关系 6=4+2, 4=2+2 ✓。"},
+{t:"面积", q:"A rectangle has an area of 24 cm². Its length is 8 cm. What is its width?",
+ opts:["3 cm","4 cm","16 cm","6 cm"], a:0,
+ ex:"面积÷长 = 24÷8 = 3 cm。面积反求边：除法。周长反求用减法（先÷2），面积反求用除法——两个“反求”别混。"},
+{t:"数据", q:"Ava rolled a dice 20 times: she rolled ‘6’ five times. Which statement is TRUE?",
+ opts:["She rolled a 6 exactly a quarter of the time","She rolled a 6 more than half the time","She rolled a 6 one fifth of the time","She never rolled a 6"], a:0,
+ ex:"5/20 = 1/4（四分之一）✓。分数和数据结合：次数/总数再化简。1/5 是 4 次，不是 5 次——化简要准确。"},
+{t:"可能性", q:"A bag holds 3 red, 3 blue and 3 green marbles. Which word describes the chance of pulling out a yellow marble?",
+ opts:["certain","likely","unlikely","impossible"], a:3,
+ ex:"袋里根本没有黄色 → impossible（不可能）。可能性语言五级：impossible → unlikely → even chance → likely → certain。有 0 个就是 impossible，别选 unlikely。"},
+{t:"规律", q:"Look at the pattern: 5, 6, 8, 11, 15, ___ . What comes next?",
+ opts:["19","20","18","21"], a:1,
+ ex:"相邻差：+1, +2, +3, +4 → 下一步 +5 → 20。“差自己也在长”的二阶规律，Year 5 风格——差写出来规律就现形。"},
+{t:"谜语", q:"I am a 2-digit number. I am a multiple of 6. The sum of my digits is 9. I am between 40 and 60. What am I?",
+ opts:["36","54","63","72"], a:1,
+ ex:"三条件排除（Carlos 专项）：40–60 之间 → 只剩 54（36 太小，63、72 太大）。验证另两条：54÷6=9 ✓ 是6的倍数；5+4=9 ✓。先用“范围”这个最狠的条件把选项砍到只剩一个，再逐条验证——排除法三步走。"},
+{t:"倒推", q:"A number machine does: ÷ 2, then + 7. The output is 19. What was the input?",
+ opts:["24","12","26","13"], a:0,
+ ex:"倒推：19−7 = 12，12×2 = 24。验证：24÷2=12, 12+7=19 ✓。"},
+{t:"逻辑", q:"Four friends sit in a row at the cinema. Mia is at the right end. Kim is not at either end. Leo is directly left of Kim. Jack is NOT next to Mia. Where is Jack?",
+ opts:["at the left end","second from left","third from left","next to Kim on the right"], a:0,
+ ex:"压轴排位（画4个座位！）：Mia 在4号。Kim 只能在2或3号（不在两端）。情况A：Kim=2, Leo=1 → Jack=3，但3号挨着 Mia，违反“Jack 不挨 Mia”✗。情况B：Kim=3, Leo=2 → Jack=1（最左端），不挨 Mia ✓。答案：最左端。多条件排位题：列出所有可能，逐条件淘汰，剩下的就是答案。"}
+];
+return {PASSAGES, ENG_QS, VOCAB, VOCAB_QS, WRITING, MATHS_QS};})();
+
+/* ================= APP ENGINE (combined Weeks 1-5) ================= */
+const WEEKNUMS=[1,2,3,4,5];
+let curWeek=null, D=null, TESTS=null, ALLQ=null;
+let session=null, tickHandle=null;
+
+const LSKEY="sgp_combined_v1";
+let store=loadStore();
+let player=store.lastPlayer||null;
+
+function newWeekData(){ return {results:{}, mistakes:{}, writing:{started:false,finished:false,scores:null}}; }
+function loadStore(){
+  try{ const s=JSON.parse(localStorage.getItem(LSKEY)); if(s&&s.players) return s; }catch(e){}
+  return {lastPlayer:null, players:{carlos:{weeks:{}}, lucas:{weeks:{}}}};
+}
+function saveStore(){ localStorage.setItem(LSKEY, JSON.stringify(store)); }
+function PW(p,w){ const pl=store.players[p]; if(!pl.weeks[w]) pl.weeks[w]=newWeekData(); return pl.weeks[w]; }
+function P(){ return PW(player,curWeek); }
+function app(){ return document.getElementById("app"); }
+function setBadge(){
+  const b=document.getElementById("playerBadge");
+  b.textContent = player ? (player==="carlos"?"🦂 Carlos":"🐉 Lucas")+(curWeek?" · Week "+curWeek:"") : "choose player";
+}
+function stopTimer(){ if(tickHandle){clearInterval(tickHandle); tickHandle=null;} }
+function fmt(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+
+function loadWeek(n){
+  curWeek=n; D=WEEKS[n];
+  TESTS={
+    eng1:{name:"English Set "+n, emoji:"📖", time:45*60, qs:[], desc:"2 reading passages + vocabulary · 25 questions · 45 min"},
+    maths1:{name:"Maths Set "+n, emoji:"🔢", time:45*60, qs:[], desc:"35 questions · 45 min"}
+  };
+  D.ENG_QS.concat(D.VOCAB_QS).forEach((q,i)=>{ q.qid="E"+(i+1); TESTS.eng1.qs.push(q); });
+  D.MATHS_QS.forEach((q,i)=>{ q.qid="M"+(i+1); TESTS.maths1.qs.push(q); });
+  ALLQ={}; Object.values(TESTS).forEach(t=>t.qs.forEach(q=>ALLQ[q.qid]=q));
+}
+
+/* ---------- speech ---------- */
+let voices=[];
+function loadVoices(){ voices = speechSynthesis.getVoices(); }
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const pref = voices.find(v=>/en[-_]AU/i.test(v.lang)) || voices.find(v=>/en[-_]GB/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
+  if(pref) u.voice=pref;
+  u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- screens ---------- */
+function showPlayers(){
+  stopTimer(); session=null; curWeek=null; setBadge();
+  app().innerHTML = `
+   <div class="card player-card" onclick="pickPlayer('carlos')"><div class="big">🦂</div><b>Carlos</b></div>
+   <div class="card player-card" onclick="pickPlayer('lucas')"><div class="big">🐉</div><b>Lucas</b></div>
+   <p class="footer-note">Grammar Prep · Weeks 1–5 · progress is saved separately for each player and week</p>`;
+}
+function pickPlayer(p){ player=p; store.lastPlayer=p; saveStore(); setBadge(); showWeeks(); }
+
+function weekTicks(p,w){
+  const pd=PW(p,w);
+  const e=pd.results.eng1?"📖✓":"", m=pd.results.maths1?"🔢✓":"", wr=pd.writing.finished?"✍️✓":"";
+  const open=Object.values(pd.mistakes).filter(x=>!x.done).length;
+  return {done:[e,m,wr].filter(Boolean).join(" "), open};
+}
+function showWeeks(){
+  stopTimer(); session=null; curWeek=null; setBadge();
+  if(!player){ showPlayers(); return; }
+  let h=`<h1>${player==="carlos"?"Carlos 🦂":"Lucas 🐉"} — choose your week</h1>
+   <p class="sub">Do the weeks in order: Saturday = English + Writing · Sunday = Maths + redo mistakes</p>`;
+  WEEKNUMS.forEach(n=>{
+    const t=weekTicks(player,n);
+    h+=`<div class="menu-item" onclick="openWeek(${n})">
+      <div class="emoji">${["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣"][n-1]}</div>
+      <div class="info"><b>Week ${n}</b><span>${WEEKS[n].WRITING.title} · ${WEEKS[n].PASSAGES.p1.title}</span></div>
+      <div class="tick">${t.done||""} ${t.open?'<span class="pill r">'+t.open+' 错题</span>':""}</div></div>`;
+  });
+  h+=`<div class="menu-item" onclick="parentGate()">
+     <div class="emoji">👩‍👦</div><div class="info"><b>Parent Zone 家长区</b><span>全部周进度 · 中文大意 · 备份 · 数据管理</span></div></div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function openWeek(n){ loadWeek(n); setBadge(); showHome(); }
+
+function doneTick(id){ return P().results[id] ? "✅" : ""; }
+function mistakeCount(){ return Object.values(P().mistakes).filter(m=>!m.done).length; }
+
+function showHome(){
+  stopTimer(); session=null;
+  if(!player){ showPlayers(); return; }
+  if(!curWeek){ showWeeks(); return; }
+  const w=P().writing;
+  const wTick = w.finished ? "✅" : (w.started?"✏️":"");
+  app().innerHTML = `
+   <button class="btn ghost small" onclick="showWeeks()">← All weeks</button>
+   <h1>Week ${curWeek} · ${player==="carlos"?"Carlos 🦂":"Lucas 🐉"}</h1>
+   <p class="sub">Set A on Saturday (English + Writing) · Set B on Sunday (Maths + Redo mistakes)</p>
+   <div class="menu-item" onclick="showVocabStudy()">
+     <div class="emoji">🔊</div><div class="info"><b>Word List</b><span>15 words · tap the speaker to hear each word · study BEFORE the English set</span></div></div>
+   <div class="menu-item" onclick="confirmStart('eng1')">
+     <div class="emoji">📖</div><div class="info"><b>English Set ${curWeek}</b><span>${TESTS.eng1.desc}</span></div><div class="tick">${doneTick("eng1")}</div></div>
+   <div class="menu-item" onclick="showWritingIntro()">
+     <div class="emoji">✍️</div><div class="info"><b>Writing Task</b><span>${D.WRITING.title} · ${D.WRITING.timeMin} min on paper · model essay unlocks after</span></div><div class="tick">${wTick}</div></div>
+   <div class="menu-item" onclick="confirmStart('maths1')">
+     <div class="emoji">🔢</div><div class="info"><b>Maths Set ${curWeek}</b><span>${TESTS.maths1.desc}</span></div><div class="tick">${doneTick("maths1")}</div></div>
+   <div class="menu-item" onclick="showMistakes()">
+     <div class="emoji">🔁</div><div class="info"><b>Mistake Bank 错题重做</b><span>answer each mistake correctly TWICE in a row to clear it</span></div>
+     <div class="tick">${mistakeCount()? '<span class="pill r">'+mistakeCount()+'</span>':'✨'}</div></div>
+   <div class="menu-item" onclick="showResults()">
+     <div class="emoji">📊</div><div class="info"><b>My Results</b><span>scores, review with explanations, copy results for Mum</span></div></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- vocab study ---------- */
+function showVocabStudy(){
+  let h = `<button class="btn ghost small" onclick="showHome()">← Back</button><h1>🔊 Word List · Week ${curWeek}</h1>
+    <p class="sub">Tap 🔊 to hear the word. Read the example aloud. These words appear in this week's reading and quiz — and you should use some in your writing!</p>`;
+  D.VOCAB.forEach(v=>{
+    h+=`<div class="word-card">
+      <span class="w">${v.w}</span><button class="speak" onclick="speak('${v.w}')">🔊</button>
+      <span class="ipa">${v.ipa}</span><span class="pos">${v.pos}</span><span class="cn">${v.cn}</span>
+      <div class="def">💡 ${v.def}</div>
+      <div class="eg">“${v.eg}” <button class="speak" style="width:28px;height:28px;font-size:12px" onclick="speak('${v.eg.replace(/'/g,"\\'")}')">🔊</button><br>${v.egcn}</div>
+    </div>`;
+  });
+  h+=`<button class="btn ghost small" onclick="showHome()">← Back</button>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+
+/* ---------- test flow ---------- */
+function confirmStart(testId){
+  const t=TESTS[testId];
+  if(P().results[testId]){
+    app().innerHTML=`<div class="card center"><h2>${t.emoji} ${t.name}</h2>
+      <p>You have already completed this set (score ${P().results[testId].score}/${t.qs.length}).</p>
+      <button class="btn" onclick="showReview('${testId}')">Review my answers</button>
+      <button class="btn amber" onclick="startTest('${testId}')">Do it again</button>
+      <button class="btn ghost" onclick="showHome()">Back</button></div>`;
+    return;
+  }
+  app().innerHTML=`<div class="card center"><h2>${t.emoji} ${t.name}</h2>
+    <p class="sub">${t.desc}</p>
+    <p>⏱ The timer starts as soon as you press GO.<br>You can move back and forward and change answers before submitting.</p>
+    <button class="btn green" onclick="startTest('${testId}')">GO! 🚀</button>
+    <button class="btn ghost" onclick="showHome()">Not yet</button></div>`;
+}
+function startTest(testId){
+  const t=TESTS[testId];
+  session={testId, idx:0, answers:new Array(t.qs.length).fill(null), endsAt:Date.now()+t.time*1000, startedAt:Date.now()};
+  renderQ();
+  stopTimer();
+  tickHandle=setInterval(()=>{
+    const el=document.getElementById("timeLeft");
+    if(!session){stopTimer();return;}
+    const left=Math.max(0,Math.round((session.endsAt-Date.now())/1000));
+    if(el){el.textContent=fmt(left); el.className="timer"+(left<300?" low":"");}
+    if(left<=0){ submitTest(true); }
+  },500);
+}
+
+function renderQ(){
+  const t=TESTS[session.testId]; const i=session.idx; const q=t.qs[i];
+  const answered=session.answers.filter(a=>a!==null).length;
+  let h=`<div class="card" style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+     <span>${t.emoji} <b>${t.name}</b></span><span>⏱ <span id="timeLeft" class="timer">${fmt(Math.max(0,Math.round((session.endsAt-Date.now())/1000)))}</span></span></div>
+   <div class="progressbar"><div style="width:${(answered/t.qs.length)*100}%"></div></div>`;
+  if(q.p){
+    const pas=D.PASSAGES[q.p];
+    h+=`<div class="passage-box"><h3>${pas.title}</h3>${pas.text.map(p=>"<p>"+p+"</p>").join("")}</div>`;
+  }
+  h+=`<div class="card"><div class="qnum">QUESTION ${i+1} of ${t.qs.length}</div>
+    <div class="qtext">${q.q}</div>`;
+  q.opts.forEach((o,oi)=>{
+    h+=`<button class="opt ${session.answers[i]===oi?'sel':''}" onclick="pickAns(${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`;
+  });
+  h+=`<div style="margin-top:10px; display:flex; justify-content:space-between;">
+    <button class="btn ghost" onclick="nav(-1)" ${i===0?"disabled":""}>← Prev</button>`;
+  if(i<t.qs.length-1) h+=`<button class="btn" onclick="nav(1)">Next →</button>`;
+  else h+=`<button class="btn green" onclick="submitTest(false)">Finish ✅</button>`;
+  h+=`</div></div>
+  <p class="footer-note">${answered}/${t.qs.length} answered · <a href="#" onclick="submitTest(false);return false;">submit now</a></p>`;
+  app().innerHTML=h;
+  if(!q.p) window.scrollTo(0,0);
+}
+function pickAns(oi){ session.answers[session.idx]=oi;
+  if(session.idx < TESTS[session.testId].qs.length-1){ session.idx++; }
+  renderQ();
+}
+function nav(d){ session.idx=Math.max(0,Math.min(TESTS[session.testId].qs.length-1,session.idx+d)); renderQ(); }
+
+function submitTest(auto){
+  if(!session) return;
+  const t=TESTS[session.testId];
+  const unanswered=session.answers.filter(a=>a===null).length;
+  if(!auto && unanswered>0 && !confirm(unanswered+" question(s) not answered yet. Submit anyway?")) return;
+  stopTimer();
+  let score=0; const wrong=[];
+  t.qs.forEach((q,i)=>{ if(session.answers[i]===q.a) score++; else wrong.push(q.qid); });
+  const timeUsed=Math.round((Date.now()-session.startedAt)/1000);
+  P().results[session.testId]={score, total:t.qs.length, date:new Date().toLocaleDateString(), timeUsed,
+    answers:session.answers.slice(), wrong:wrong.slice()};
+  wrong.forEach(qid=>{
+    const m=P().mistakes[qid]||{streak:0,done:false,wrongCount:0};
+    m.streak=0; m.done=false; m.wrongCount++;
+    P().mistakes[qid]=m;
+  });
+  saveStore();
+  const testId=session.testId; session=null;
+  const pct=Math.round(score/t.qs.length*100);
+  app().innerHTML=`<div class="card center"><h1>${pct>=85?"🌟":pct>=70?"💪":"📚"} ${score} / ${t.qs.length}</h1>
+    <p class="sub">${t.name} · time used ${fmt(timeUsed)}</p>
+    <p>${wrong.length? wrong.length+" question(s) went into your Mistake Bank. Review them now while your brain is warm!":"Perfect! Nothing for the Mistake Bank. 🎉"}</p>
+    <button class="btn purple" onclick="showReview('${testId}')">Review answers 🔍</button>
+    <button class="btn ghost" onclick="showHome()">Home</button></div>`;
+  window.scrollTo(0,0);
+}
+
+function showReview(testId){
+  const t=TESTS[testId]; const r=P().results[testId];
+  if(!r){ showHome(); return; }
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button>
+   <h1>🔍 Review · ${t.name}</h1><p class="sub">Score ${r.score}/${r.total} · ${r.date} · wrong answers show the full explanation.</p>`;
+  let lastP=null;
+  t.qs.forEach((q,i)=>{
+    if(q.p && q.p!==lastP){ lastP=q.p;
+      h+=`<div class="card"><b>📖 ${D.PASSAGES[q.p].title}</b>
+        <button class="btn ghost small" onclick="togglePassage('${q.p}')">show / hide passage</button>
+        <div id="pass-${q.p}" style="display:none" class="passage-box">${D.PASSAGES[q.p].text.map(p=>"<p>"+p+"</p>").join("")}</div></div>`;
+    }
+    const given=r.answers[i]; const ok=given===q.a;
+    h+=`<div class="card review-item">
+      <div class="qnum">Q${i+1} <span class="tag">${q.t}</span> ${ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</div>
+      <div class="qtext" style="font-size:15.5px">${q.q}</div>
+      <div style="font-size:14.5px; margin-top:4px;">
+        ${ok? "Your answer: <b>"+String.fromCharCode(65+given)+". "+q.opts[given]+"</b> ✓"
+            : "Your answer: <span class='no'>"+(given===null?"(blank)":String.fromCharCode(65+given)+". "+q.opts[given])+"</span><br>Correct: <b>"+String.fromCharCode(65+q.a)+". "+q.opts[q.a]+"</b>"}
+      </div>
+      ${ok? "" : `<div class="explain">💡 ${q.ex}</div>`}
+    </div>`;
+  });
+  h+=`<button class="btn ghost small" onclick="showHome()">← Home</button>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function togglePassage(pid){ const el=document.getElementById("pass-"+pid); el.style.display = el.style.display==="none"?"block":"none"; }
+
+/* ---------- mistake bank / redo ---------- */
+let redo=null;
+function showMistakes(){
+  const items=Object.entries(P().mistakes);
+  const open=items.filter(([id,m])=>!m.done);
+  const cleared=items.filter(([id,m])=>m.done);
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button><h1>🔁 Mistake Bank · Week ${curWeek}</h1>
+   <p class="sub">Answer a mistake correctly <b>twice in a row</b> to clear it. Cleared mistakes stay in the record for Mum.</p>`;
+  if(!items.length) h+=`<div class="card center">✨ No mistakes recorded yet in this week. Do a set first!</div>`;
+  if(open.length){
+    h+=`<div class="card"><h2>To redo (${open.length})</h2>`;
+    open.forEach(([id,m])=>{ const q=ALLQ[id];
+      h+=`<div style="padding:6px 0; border-bottom:1px solid var(--line); font-size:14.5px;">
+        <b>${id}</b> <span class="tag">${q.t}</span> ${q.q.slice(0,70)}${q.q.length>70?"…":""}
+        <span class="pill ${m.streak===1?'a':'r'}">${m.streak===1?"1 more ✓ needed":"streak 0/2"}</span></div>`;
+    });
+    h+=`<div style="margin-top:12px"><button class="btn green" onclick="startRedo()">Start redo 🔁</button></div></div>`;
+  }
+  if(cleared.length){
+    h+=`<div class="card"><h2>Cleared 🎉 (${cleared.length})</h2>`;
+    cleared.forEach(([id,m])=>{ const q=ALLQ[id];
+      h+=`<div style="padding:4px 0; font-size:14px; color:var(--sub);">✅ <b>${id}</b> ${q.q.slice(0,60)}…（错过 ${m.wrongCount} 次）</div>`;});
+    h+=`</div>`;
+  }
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function startRedo(){
+  const ids=Object.entries(P().mistakes).filter(([id,m])=>!m.done).map(([id])=>id);
+  if(!ids.length){ showMistakes(); return; }
+  redo={ids, i:0};
+  renderRedo();
+}
+function renderRedo(){
+  if(redo.i>=redo.ids.length){
+    const left=Object.values(P().mistakes).filter(m=>!m.done).length;
+    app().innerHTML=`<div class="card center"><h1>🔁 Round finished!</h1>
+      <p>${left? left+" mistake(s) still need one more correct answer — do another round!" : "ALL mistakes cleared! 🎉🎉"}</p>
+      ${left?'<button class="btn green" onclick="startRedo()">Another round</button>':""}
+      <button class="btn ghost" onclick="showMistakes()">Mistake Bank</button>
+      <button class="btn ghost" onclick="showHome()">Home</button></div>`;
+    return;
+  }
+  const qid=redo.ids[redo.i]; const q=ALLQ[qid]; const m=P().mistakes[qid];
+  let h=`<div class="card" style="padding:12px 16px;"><b>🔁 Redo ${redo.i+1}/${redo.ids.length}</b>
+    <span class="pill ${m.streak===1?'a':'r'}" style="float:right">${m.streak===1?"1 more ✓ to clear!":"need 2 ✓ in a row"}</span></div>`;
+  if(q.p){ const pas=D.PASSAGES[q.p];
+    h+=`<div class="passage-box"><h3>${pas.title}</h3>${pas.text.map(p=>"<p>"+p+"</p>").join("")}</div>`; }
+  h+=`<div class="card"><div class="qnum">${qid} <span class="tag">${q.t}</span></div>
+    <div class="qtext">${q.q}</div><div id="redoOpts">`;
+  q.opts.forEach((o,oi)=>{ h+=`<button class="opt" id="ropt${oi}" onclick="redoAnswer(${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`; });
+  h+=`</div><div id="redoFb"></div></div>`;
+  app().innerHTML=h; if(!q.p) window.scrollTo(0,0);
+}
+function redoAnswer(oi){
+  const qid=redo.ids[redo.i]; const q=ALLQ[qid]; const m=P().mistakes[qid];
+  q.opts.forEach((_,k)=>{ const el=document.getElementById("ropt"+k); el.disabled=true;
+    if(k===q.a) el.classList.add("correct"); else if(k===oi) el.classList.add("wrong"); });
+  const fb=document.getElementById("redoFb");
+  if(oi===q.a){
+    m.streak++; if(m.streak>=2){ m.done=true; }
+    fb.innerHTML=`<div class="explain">✅ Correct! ${m.done?"<b>Cleared from the Mistake Bank! 🎉</b>":"One more correct answer (next round) and it's cleared."}</div>
+      <button class="btn green" onclick="redo.i++;renderRedo()">Next →</button>`;
+  }else{
+    m.streak=0;
+    fb.innerHTML=`<div class="explain">❌ Not yet. 正确答案：<b>${String.fromCharCode(65+q.a)}. ${q.opts[q.a]}</b><br><br>💡 ${q.ex}</div>
+      <button class="btn amber" onclick="redo.i++;renderRedo()">Got it, next →</button>`;
+  }
+  saveStore();
+}
+
+/* ---------- writing ---------- */
+let wTimer=null;
+function showWritingIntro(){
+  const w=P().writing;
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button>
+   <h1>✍️ Writing Task · ${D.WRITING.title}</h1>
+   <div class="card"><div class="qtext" style="white-space:pre-line">${D.WRITING.prompt}</div></div>
+   <div class="card"><h2>✅ Checklist（写之前读一遍）</h2>${D.WRITING.checklist.map(c=>`<div style="padding:4px 0; font-size:14.5px;">• ${c}</div>`).join("")}</div>`;
+  if(w.finished){
+    h+=`<div class="card center"><p>You have finished this task. 🎉</p>
+      <button class="btn purple" onclick="showModel()">Read the model essay again 📖</button></div>`;
+  }else{
+    h+=`<div class="card center">
+      <p><b>Write on paper.</b> Press start, write for ${D.WRITING.timeMin} minutes, pens down when the timer rings.</p>
+      <button class="btn green" onclick="startWriting()">Start ${D.WRITING.timeMin}-minute timer ⏱</button>
+      ${w.started?'<p class="sub" style="margin-top:8px">…or if you already wrote it:</p><button class="btn purple" onclick="finishWriting()">I finished — unlock model essay 🔓</button>':""}
+    </div>`;
+  }
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function startWriting(){
+  P().writing.started=true; saveStore();
+  let left=D.WRITING.timeMin*60;
+  app().innerHTML=`<h1 class="center">✍️ ${D.WRITING.title}</h1>
+   <div class="card center">
+     <div class="bigTimer" id="wClock">${fmt(left)}</div>
+     <p class="sub">Write on paper. Keep going — don't stop to erase too much!</p>
+     <div class="card" style="background:#fffbeb"><div class="qtext" style="font-size:15px; white-space:pre-line">${D.WRITING.prompt}</div></div>
+     <button class="btn purple" onclick="finishWriting()">I finished early 🔓</button>
+   </div>`;
+  if(wTimer) clearInterval(wTimer);
+  wTimer=setInterval(()=>{
+    left--;
+    const el=document.getElementById("wClock");
+    if(!el){ clearInterval(wTimer); return; }
+    el.textContent=fmt(Math.max(0,left));
+    if(left<=0){ clearInterval(wTimer); el.textContent="0:00 ⏰"; finishWriting(); }
+  },1000);
+}
+function finishWriting(){
+  if(wTimer){clearInterval(wTimer); wTimer=null;}
+  P().writing.finished=true; saveStore();
+  showModel();
+}
+function showModel(){
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button>
+   <h1>📖 Model Essay · ${D.WRITING.title}</h1>
+   <p class="sub">先自己读一遍 → 用荧光笔在你的作文上标出“范文里有、我没想到”的表达 → 然后重写一遍你的故事。</p>
+   <div class="card model-essay">${D.WRITING.model.paras.map(p=>"<p>"+p+"</p>").join("")}</div>
+   <div class="card"><h2>✨ 好句解析（黄色高亮处）</h2>
+   ${D.WRITING.model.annos.map(([ph,note])=>`<div class="anno" style="padding:6px 0; border-bottom:1px solid var(--line);">${ph}<br><span style="color:var(--sub)">→ ${note}</span></div>`).join("")}
+   </div>
+   <div class="card"><h2>👩‍👦 妈妈评分（四维 · 每项 0–5）</h2>
+   <div class="zh">${D.WRITING.model.zhNote}</div>
+   <div class="scorebox" style="margin-top:10px">
+     ${["结构","词汇","句式","内容"].map((d,i)=>`<div><b>${d}</b><select id="ws${i}">${[0,1,2,3,4,5].map(n=>`<option ${P().writing.scores&&P().writing.scores[i]===n?"selected":""}>${n}</option>`).join("")}</select></div>`).join("")}
+   </div>
+   <button class="btn green" style="margin-top:10px" onclick="saveWScores()">Save scores 💾</button>
+   <span id="wsMsg" class="sub"></span>
+   </div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function saveWScores(){
+  P().writing.scores=[0,1,2,3].map(i=>parseInt(document.getElementById("ws"+i).value));
+  saveStore();
+  document.getElementById("wsMsg").textContent=" 已保存 ✓ 总分 "+P().writing.scores.reduce((a,b)=>a+b,0)+"/20";
+}
+
+/* ---------- results & copy ---------- */
+function showResults(){
+  let h=`<button class="btn ghost small" onclick="showHome()">← Home</button><h1>📊 My Results · Week ${curWeek}</h1>`;
+  const r=P().results;
+  h+=`<div class="card"><table><tr><th>Set</th><th>Score</th><th>Date</th><th>Time</th><th></th></tr>`;
+  Object.entries(TESTS).forEach(([id,t])=>{
+    const res=r[id];
+    h+=`<tr><td>${t.emoji} ${t.name}</td>
+      <td>${res? res.score+"/"+res.total+" ("+Math.round(res.score/res.total*100)+"%)":"—"}</td>
+      <td>${res? res.date:"—"}</td><td>${res? fmt(res.timeUsed):"—"}</td>
+      <td>${res? `<button class="btn ghost small" onclick="showReview('${id}')">review</button>`:""}</td></tr>`;
+  });
+  const w=P().writing;
+  h+=`<tr><td>✍️ Writing</td><td>${w.scores? w.scores.reduce((a,b)=>a+b,0)+"/20":(w.finished?"done, not scored":"—")}</td>
+    <td colspan="3">${w.scores? "结构 "+w.scores[0]+" · 词汇 "+w.scores[1]+" · 句式 "+w.scores[2]+" · 内容 "+w.scores[3]:""}</td></tr>`;
+  h+=`</table></div>
+  <div class="card center"><button class="btn purple" onclick="copyResults(false)">📋 Copy Week ${curWeek} results</button>
+  <button class="btn amber" onclick="copyResults(true)">📋 Copy ALL weeks（发给妈妈→Claude）</button>
+  <div id="copyMsg" class="sub" style="margin-top:6px"></div>
+  <textarea id="copyBox" style="margin-top:10px; height:140px; display:none"></textarea></div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function weekResultsText(p,n){
+  const name=p.charAt(0).toUpperCase()+p.slice(1);
+  const pd=PW(p,n); const wk=WEEKS[n];
+  const engQs=wk.ENG_QS.concat(wk.VOCAB_QS), mathQs=wk.MATHS_QS;
+  const lookup=qid=> qid[0]==="E" ? engQs[parseInt(qid.slice(1))-1] : mathQs[parseInt(qid.slice(1))-1];
+  let s=`--- Week ${n} · ${name} ---\n`;
+  [["eng1","English"],["maths1","Maths"]].forEach(([id,label])=>{
+    const res=pd.results[id];
+    if(!res){ s+=`[${label}] not done\n`; return; }
+    s+=`[${label}] ${res.score}/${res.total} · time ${fmt(res.timeUsed)} · ${res.date}\n`;
+    if(res.wrong.length){ res.wrong.forEach(qid=>{ const q=lookup(qid); s+=`  ✗ ${qid} [${q.t}] ${q.q.slice(0,55)}\n`; }); }
+    else s+=`  No mistakes 🎉\n`;
+  });
+  const w=pd.writing;
+  s+=`[Writing] ${w.finished?"finished":"not done"}${w.scores? " · 结构"+w.scores[0]+" 词汇"+w.scores[1]+" 句式"+w.scores[2]+" 内容"+w.scores[3]+" = "+w.scores.reduce((a,b)=>a+b,0)+"/20":""}\n`;
+  const open=Object.entries(pd.mistakes).filter(([id,m])=>!m.done);
+  s+=`[Mistake Bank] ${open.length} open${open.length? " → "+open.map(([id,m])=>id+"(x"+m.wrongCount+")").join(", "):""}\n`;
+  return s;
+}
+function copyResults(allWeeks){
+  let txt=`=== Grammar Prep · ${player} · ${new Date().toLocaleDateString()} ===\n`;
+  if(allWeeks){ WEEKNUMS.forEach(n=>{ if(Object.keys(PW(player,n).results).length||PW(player,n).writing.finished) txt+=weekResultsText(player,n)+"\n"; }); }
+  else txt+=weekResultsText(player,curWeek);
+  const box=document.getElementById("copyBox");
+  box.style.display="block"; box.value=txt;
+  const done=()=>{ document.getElementById("copyMsg").textContent="Copied ✓ 微信/短信粘贴发给妈妈即可"; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>{ box.select(); document.execCommand("copy"); done(); });
+  }else{ box.select(); document.execCommand("copy"); done(); }
+}
+
+/* ---------- parent zone ---------- */
+function parentGate(){
+  const pairs=[[72,8],[63,7],[56,8],[81,9],[48,6],[54,9],[64,8],[42,7]];
+  const [prod,div]=pairs[Math.floor(Math.random()*pairs.length)];
+  const ans=prompt("家长区 · Parents only\n\n"+prod+" ÷ "+div+" = ?");
+  if(ans===null) return;
+  if(parseInt(ans)===prod/div) showParent();
+  else alert("Not quite! 😄");
+}
+function showParent(){
+  let h=`<button class="btn ghost small" onclick="showWeeks()">← Back</button><h1>👩‍👦 家长区</h1>
+   <div class="card"><h2>📊 全部周进度</h2><table><tr><th>Week</th><th colspan="3">🦂 Carlos（英/数/写）</th><th colspan="3">🐉 Lucas（英/数/写）</th></tr>`;
+  WEEKNUMS.forEach(n=>{
+    h+=`<tr><td><b>W${n}</b></td>`;
+    ["carlos","lucas"].forEach(p=>{
+      const pd=PW(p,n);
+      const e=pd.results.eng1, m=pd.results.maths1, w=pd.writing;
+      h+=`<td>${e? e.score+"/"+e.total:"—"}</td><td>${m? m.score+"/"+m.total:"—"}</td>
+        <td>${w.scores? w.scores.reduce((a,b)=>a+b,0)+"/20":(w.finished?"✍️":"—")}</td>`;
+    });
+    h+=`</tr>`;
+  });
+  h+=`</table><p class="sub">错题未清：Carlos ${WEEKNUMS.reduce((s,n)=>s+Object.values(PW("carlos",n).mistakes).filter(x=>!x.done).length,0)} · Lucas ${WEEKNUMS.reduce((s,n)=>s+Object.values(PW("lucas",n).mistakes).filter(x=>!x.done).length,0)}</p></div>
+   <div class="card"><h2>📖 阅读文章中文大意（辅导用）</h2><p class="sub">点开当周即可查看。</p>`;
+  WEEKNUMS.forEach(n=>{
+    h+=`<button class="btn ghost small" onclick="toggleZh(${n})">Week ${n}</button>`;
+  });
+  WEEKNUMS.forEach(n=>{
+    h+=`<div id="zh-${n}" style="display:none">
+      <h3>W${n} · ${WEEKS[n].PASSAGES.p1.title}</h3><div class="zh">${WEEKS[n].PASSAGES.p1.zh}</div>
+      <h3>W${n} · ${WEEKS[n].PASSAGES.p2.title}</h3><div class="zh">${WEEKS[n].PASSAGES.p2.zh}</div></div>`;
+  });
+  h+=`</div>
+   <div class="card"><h2>✍️ 写作辅导流程</h2><div class="zh">①孩子限时25分钟在纸上写完 → ②进当周 Writing 的范文页按四维评分（0–5）并保存 → ③孩子朗读范文，荧光笔标出“我没想到的表达” → ④重写一遍（用上范文2–3个技巧）→ ⑤每5套复盘时，把 My Results 里 “Copy ALL weeks” 的文字 + 作文照片发给 Claude。</div></div>
+   <div class="card"><h2>💾 备份 / 恢复</h2>
+     <p class="sub">每周把备份码复制存到备忘录，防止清缓存丢进度。备份包含两个孩子全部周的数据。</p>
+     <button class="btn small" onclick="exportBackup()">导出备份码</button>
+     <button class="btn small amber" onclick="importBackup()">粘贴恢复</button>
+     <textarea id="bkBox" style="margin-top:8px; height:80px;" placeholder="备份码出现在这里 / 或把备份码粘贴到这里再点恢复"></textarea></div>
+   <div class="card"><h2>⚠️ 数据管理</h2>
+     <button class="btn small red" onclick="resetPlayer('carlos')">重置 Carlos（全部周）</button>
+     <button class="btn small red" onclick="resetPlayer('lucas')">重置 Lucas（全部周）</button></div>`;
+  app().innerHTML=h; window.scrollTo(0,0);
+}
+function toggleZh(n){ const el=document.getElementById("zh-"+n); el.style.display = el.style.display==="none"?"block":"none"; }
+function exportBackup(){
+  const box=document.getElementById("bkBox");
+  box.value=btoa(unescape(encodeURIComponent(JSON.stringify(store))));
+  box.select(); try{document.execCommand("copy");}catch(e){}
+  alert("备份码已生成并复制，请粘贴保存到备忘录。");
+}
+function importBackup(){
+  const box=document.getElementById("bkBox");
+  try{
+    const s=JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));
+    if(!s.players) throw 0;
+    store=s; saveStore(); alert("恢复成功 ✓"); showParent();
+  }catch(e){ alert("备份码无效，请检查是否完整粘贴。"); }
+}
+function resetPlayer(p){
+  if(!confirm("确定清空 "+p+" 的全部进度（所有周）？此操作不可撤销。")) return;
+  store.players[p]={weeks:{}};
+  saveStore(); showParent();
+}
+
+/* ---------- boot ---------- */
+setBadge();
+if(player) showWeeks(); else showPlayers();
+</script>
+</body>
+</html>
